@@ -115,7 +115,7 @@ class ScriptedClient(FakeClient):
             def __enter__(self): return self
             def __exit__(self, *a): return False
             def get_final_message(self):
-                outer.requests.append(self.kw["messages"])
+                outer.requests.append(list(self.kw["messages"]))  # snapshot: the agent keeps appending
                 outer.n += 1
                 content = outer.script.pop(0) if outer.script else [{"type": "tool_use", "id": f"s{outer.n}", "name": "submit_answer",
                     "input": {"answer": "a", "data": None, "confidence": "low", "unanswerable": True, "citations": []}}]

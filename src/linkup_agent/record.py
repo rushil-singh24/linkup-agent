@@ -65,8 +65,8 @@ def from_linkup(res: dict, task_id: str | None = None, schema: dict | None = Non
                                "cached": c.get("cached"), "error": c.get("error")})
         if not c.get("error"):
             seen.update(u for u in urls if u)
-    citations = [{"field": c.get("field"), "url": c.get("url"), "quote": c.get("quote"), "confidence": None}
-                 for c in res.get("citations") or []]
+    citations = [{"field": c.get("field"), "url": c.get("url"), "quote": c.get("quote"), "confidence": None,
+                  "id": c.get("id")} for c in res.get("citations") or []]
     stop = t.get("stop")
     return {
         "agent": "linkup", "task_id": task_id, "query": res["query"], "effort": res["effort"],
@@ -76,7 +76,8 @@ def from_linkup(res: dict, task_id: str | None = None, schema: dict | None = Non
         "unanswerable": bool(res.get("unanswerable")), "confidence": res.get("confidence"),
         "latency_s": t["latency_s"],
         "cost_usd": t["cost_usd"]["total"],
-        "cost_breakdown": {"llm": t["cost_usd"]["llm"], "search_and_fetch": t["cost_usd"]["linkup"]},
+        "cost_breakdown": {"llm": round(t["cost_usd"]["llm"] + t["cost_usd"].get("reader", 0.0), 6),
+                           "search_and_fetch": t["cost_usd"]["linkup"]},
         "n_searches": t["n_searches"], "n_search_calls_traced": sum(1 for c in tool_calls if c["tool"] == "search"),
         "n_fetches": t["n_fetches"], "n_sources_seen": len(seen),
         "tokens": t["tokens"], "compute_units": None,
@@ -121,7 +122,8 @@ def from_exa(r: Any, query: str, task_id: str | None = None, schema: dict | None
         if field in ("", "text", "output.text"):
             field = "answer"
         for c in g.get("citations") or []:
-            citations.append({"field": field, "url": c.get("url"), "quote": None, "confidence": g.get("confidence")})
+            citations.append({"field": field, "url": c.get("url"), "quote": None, "confidence": g.get("confidence"),
+                              "id": None})
     usage = r.raw.get("usage") or {}
     cost = r.raw.get("costDollars") or {}
     return {

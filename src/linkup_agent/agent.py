@@ -5,9 +5,15 @@ Linkup /search and /fetch.
 
 Loop: Claude plans and calls linkup_search / linkup_fetch (in parallel when it wants),
 the harness enforces per-effort caps, and the run ends when Claude calls submit_answer.
-The harness validates that answer before accepting it: the data must match outputSchema,
-every non-null field needs a citation, and every cited URL must be a page the agent actually
-saw this run. A failed check goes back to Claude as a tool error (bounded repair attempts).
+
+Evidence ids: every search result (S#), reader passage (E#) and raw page (P#) has an id; the
+agent cites ids and the harness resolves them to URL + quote. At medium/high a Haiku reader
+turns each fetched page into verbatim, field-tagged passages, so the main model never reads
+raw pages, and after each round the harness tells the agent which fields still lack evidence.
+
+The harness validates the answer before accepting it: data must match outputSchema, every
+non-null field needs a citation, and every cited id must exist (or cited URL be retrieved).
+A failed check goes back to Claude as a tool error (bounded repair attempts).
 """
 
 from __future__ import annotations
@@ -27,6 +33,8 @@ from anthropic.types.beta import BetaMessage
 
 from . import cache
 from .linkup_tools import LinkupTools
+from .reader import make_reader
+from .pricing import PRICES, usage_cost as _usage_cost
 from .spend import record_anthropic
 
 load_dotenv()
@@ -45,6 +53,9 @@ class EffortConfig:
     fetch_chars: int
     verify: bool
     max_tokens: int
+    reader: bool = False    # Haiku reads fetched pages, main model sees passages only
+    coverage: bool = False  # after each round, tell the agent which fields lack evidence
+    max_raw: int = 0        # raw-page escape hatch when the reader is on
 
 
 EFFORTS: dict[str, EffortConfig] = {
@@ -54,21 +65,12 @@ EFFORTS: dict[str, EffortConfig] = {
     # 8 searches vs the $0.10 Exa-price cap; normal tasks used <=5 turns and <=2 searches, so they are unaffected.
     "medium": EffortConfig("claude-sonnet-5-5", "medium", max_turns=7, max_searches=6, max_fetches=4, max_deep=0,
                            depths=("fast", "standard"), result_chars=1200, fetch_chars=15000, verify=False,
-                           max_tokens=16000),
+                           max_tokens=16000, reader=True, coverage=True),
     "high": EffortConfig("claude-opus-5-5", "high", max_turns=20, max_searches=20, max_fetches=12, max_deep=3,
                          depths=("fast", "standard", "deep"), result_chars=1500, fetch_chars=30000, verify=True,
-                         max_tokens=32000),
+                         max_tokens=32000, reader=True, coverage=True, max_raw=2),
 }
 
-# $ per 1M tokens: input, output, cache read, cache write (5-min, 1.25x input)
-PRICES = {
-    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
-    "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50),
-    "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00),
-    "claude-sonnet-5": (2.00, 10.00, 0.20, 2.50),
-    "claude-opus-5": (5.00, 25.00, 0.50, 6.25),
-    "claude-opus-4-8": (5.00, 25.00, 0.50, 6.25),
-}
 SERVER_FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5"}
 MAX_REPAIRS = 2
 # Sonnet 5.5 repeatedly called "fetch" instead of "linkup_fetch" in early runs (tasks 2 and 14, medium);
@@ -93,13 +95,17 @@ How to research:
 - Write specific, keyword-rich search queries. Search in the language of the source most likely to hold the answer (e.g. French for a French company registry, German for a German address).
 - Prefer primary and official sources (company sites, filings, regulators, registries, official statistics) over aggregators, and prefer the most recent dated source for anything that changes over time.
 - Search snippets are partial. When a field depends on an exact figure, date or name, fetch the page that states it.
+{reader_note}
 - Issue independent searches/fetches in parallel in one turn when you can.
 {verify}
 Finishing:
 - End by calling submit_answer exactly once with your final answer. Never answer in plain text.
-- Every claim needs a citation: a URL you actually received from a tool this run plus a short verbatim quote from that page that supports it.
+- Every claim needs a citation by evidence id. Each search result, extracted passage and page you receive is labeled with an id like [S3], [E7] or [P2]; cite that id for each field. When citing a whole page (P#), also give a short verbatim quote from it.
 - If the information is not publicly available or you could not find reliable evidence, set unanswerable=true and explain briefly. Do not guess; a confident wrong answer is worse than no answer.
 - Your effort level is {effort}; you have {budget}. Spend it on what the answer needs, not more."""
+
+READER_NOTE = """- linkup_fetch does not return the raw page: a reader extracts the verbatim passages relevant to your task, labeled [E#] and tagged with the fields they support. If it found nothing relevant, try another source.{raw}
+"""
 
 VERIFY = """- Thoroughness is required at this effort level: before submitting, corroborate each field with a second independent source or with the primary source itself, and check that you have the most recent value. Note conflicts between sources and resolve them by recency and authority.
 """
@@ -115,6 +121,16 @@ def _tools(cfg: EffortConfig, output_schema: dict | None) -> list[dict]:
     if cfg.model != "claude-haiku-5-5":
         search_props["include_domains"] = {"type": "array", "items": {"type": "string"},
                                            "description": "Optional: restrict results to these domains, e.g. ['sec.gov']."}
+    fetch_props: dict[str, Any] = {"url": {"type": "string"}, "render_js": {"type": "boolean"}}
+    if cfg.reader:
+        fetch_desc = ("Fetch a web page with Linkup. Returns the verbatim passages relevant to your task, each with an "
+                      "evidence id [E#]. Set render_js=true for JavaScript-heavy pages that come back empty.")
+        if cfg.max_raw:
+            fetch_props["raw"] = {"type": "boolean", "description": f"Return the raw page instead of extracted passages "
+                                                                   f"(limited to {cfg.max_raw} per run)."}
+    else:
+        fetch_desc = ("Fetch a web page with Linkup and return its content as markdown, labeled with an evidence id [P#]. "
+                      "Set render_js=true for JavaScript-heavy pages that come back empty.")
     data_desc = ("The structured result. MUST validate against this JSON Schema: " + json.dumps(output_schema)
                  if output_schema else "Leave null when no output schema was requested.")
     return [
@@ -125,10 +141,8 @@ def _tools(cfg: EffortConfig, output_schema: dict | None) -> list[dict]:
         },
         {
             "name": "linkup_fetch",
-            "description": "Fetch a web page with Linkup and return its content as markdown. Use for pages whose snippet "
-                           "was not enough. Set render_js=true for JavaScript-heavy pages that come back empty.",
-            "input_schema": {"type": "object", "properties": {
-                "url": {"type": "string"}, "render_js": {"type": "boolean"}}, "required": ["url"]},
+            "description": fetch_desc,
+            "input_schema": {"type": "object", "properties": fetch_props, "required": ["url"]},
         },
         {
             "name": "submit_answer",
@@ -141,11 +155,11 @@ def _tools(cfg: EffortConfig, output_schema: dict | None) -> list[dict]:
                     "citations": {
                         "type": "array",
                         "description": "One or more per field. field = the key path in data (e.g. 'ceo' or 'people.0.email'), "
-                                       "or 'answer' when there is no schema.",
+                                       "or 'answer' when there is no schema. id = the evidence id that supports it.",
                         "items": {"type": "object", "properties": {
-                            "field": {"type": "string"}, "url": {"type": "string"},
-                            "quote": {"type": "string", "description": "Short verbatim text from the page."}},
-                            "required": ["field", "url", "quote"]},
+                            "field": {"type": "string"}, "id": {"type": "string", "description": "Evidence id, e.g. S3, E7, P2."},
+                            "quote": {"type": "string", "description": "Short verbatim text from that evidence. Required for P# ids."}},
+                            "required": ["field", "id"]},
                     },
                     "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
                     "unanswerable": {"type": "boolean"},
@@ -193,6 +207,15 @@ def validate_submission(sub: dict, output_schema: dict | None, tools: LinkupTool
             if missing:
                 errors.append(f"These fields have no citation: {missing}")
     for c in cites:
+        if c.get("id"):
+            ev = tools.get(c["id"])
+            if ev is None:
+                errors.append(f"Unknown evidence id {c['id']!r} (field {c.get('field')}). Cite ids shown in tool results.")
+            elif ev.kind == "page" and not c.get("quote"):
+                errors.append(f"Citing a raw page ({ev.id}) needs a short verbatim quote (field {c.get('field')}).")
+            elif c.get("quote") and not tools.quote_in(ev, c["quote"]):
+                warnings.append(f"quote not found verbatim in {ev.id}: field={c.get('field')}")
+            continue
         url = c.get("url", "")
         if not tools.was_seen(url):
             errors.append(f"Citation URL was not returned by any tool this run: {url}. Cite only URLs you retrieved.")
@@ -201,13 +224,22 @@ def validate_submission(sub: dict, output_schema: dict | None, tools: LinkupTool
     return errors, warnings
 
 
-def _usage_cost(model: str, u: Any) -> tuple[dict, float]:
-    inp, out = getattr(u, "input_tokens", 0) or 0, getattr(u, "output_tokens", 0) or 0
-    cr = getattr(u, "cache_read_input_tokens", 0) or 0
-    cw = getattr(u, "cache_creation_input_tokens", 0) or 0
-    p = PRICES.get(model, PRICES["claude-opus-5-5"])
-    cost = (inp * p[0] + out * p[1] + cr * p[2] + cw * p[3]) / 1e6
-    return {"input": inp, "output": out, "cache_read": cr, "cache_write": cw}, cost
+def resolve_citations(cites: list[dict], tools: LinkupTools) -> list[dict]:
+    """Evidence ids -> {field, id, url, quote}. The quote is the agent's if given, else the evidence text."""
+    out = []
+    for c in cites or []:
+        ev = tools.get(c.get("id", "")) if c.get("id") else None
+        if ev is not None:
+            out.append({"field": c.get("field"), "id": ev.id, "url": ev.url,
+                        "quote": c.get("quote") or ev.text[:400], "kind": ev.kind})
+        else:
+            out.append({"field": c.get("field"), "id": c.get("id"), "url": c.get("url"), "quote": c.get("quote"), "kind": None})
+    return out
+
+
+def schema_fields(output_schema: dict | None) -> list[str]:
+    props = (output_schema or {}).get("properties")
+    return list(props) if isinstance(props, dict) and props else ["answer"]
 
 
 def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, dict]:
@@ -221,22 +253,38 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
 
 
 def _run_single(query: str, effort: str, output_schema: dict | None, client: anthropic.Anthropic,
-                tools_factory=None, cost_cap: float | None = None) -> dict:
+                tools_factory=None, cost_cap: float | None = None, reader: bool | None = None,
+                coverage: bool | None = None) -> dict:
     cfg = EFFORTS[effort]
+    use_reader = cfg.reader if reader is None else reader
+    use_coverage = (cfg.coverage if coverage is None else coverage) and use_reader  # tags come from the reader
+    fields = schema_fields(output_schema)
     cap = COST_CAP[effort] if cost_cap is None else cost_cap
     soft_t, hard_t = SOFT_TIMEOUT_S[effort], SOFT_TIMEOUT_S[effort] * HARD_TIMEOUT_FACTOR
     safety: dict[str, Any] = {"cap_usd": cap, "soft_fired": None, "hard_fired": None}
     lt = (tools_factory or LinkupTools)(max_searches=cfg.max_searches, max_fetches=cfg.max_fetches,
                                         max_deep=cfg.max_deep, allowed_depths=list(cfg.depths),
-                                        result_chars=cfg.result_chars, fetch_chars=cfg.fetch_chars)
+                                        result_chars=cfg.result_chars, fetch_chars=cfg.fetch_chars,
+                                        max_raw=cfg.max_raw if use_reader else 0)
+
+    def open_fields() -> list[str]:
+        return [f for f, ids in lt.field_coverage(fields).items() if not ids]
+
+    if use_reader:
+        lt.reader = make_reader(client, query, fields, open_fields)
+    cfg_eff = cfg if use_reader == cfg.reader else EffortConfig(**{**cfg.__dict__, "reader": use_reader,
+                                                                   "max_raw": cfg.max_raw if use_reader else 0})
     budget = f"{cfg.max_searches} searches ({cfg.max_deep} deep), {cfg.max_fetches} fetches and {cfg.max_turns} turns"
+    raw_note = (f" To read a whole page instead, call linkup_fetch with raw=true (max {cfg.max_raw} per run)."
+                if cfg_eff.max_raw else "")
     system = SYSTEM.format(today=date.today().isoformat(), verify=VERIFY if cfg.verify else "",
-                           effort=effort, budget=budget)
+                           effort=effort, budget=budget,
+                           reader_note=READER_NOTE.format(raw=raw_note) if use_reader else "")
     user = f"Research task:\n{query}"
     if output_schema:
         user += f"\n\nReturn `data` matching this JSON Schema:\n{json.dumps(output_schema, indent=2)}"
     messages: list[dict] = [{"role": "user", "content": user}]
-    tool_defs = _tools(cfg, output_schema)
+    tool_defs = _tools(cfg_eff, output_schema)
 
     t0 = time.monotonic()
     llm_calls, events, warnings = [], [], []
@@ -246,9 +294,11 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
     nudged = False
 
     def spent() -> float:
-        return llm_cost + lt.cost_usd
+        return llm_cost + lt.cost_usd + lt.reader_cost_usd
 
     spent_before_last, nudged_at = 0.0, None
+    coverage_log: list[dict] = []
+    pending_note: str | None = None  # coverage note from the previous round, merged into one system message
 
     for turn in range(cfg.max_turns + MAX_REPAIRS + 1):
         if turn >= cfg.max_turns and repairs == 0:
@@ -262,16 +312,18 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             safety["hard_fired"] = "cost" if over_cost else "time"
             stop = f"safety_stop_{safety['hard_fired']}"
             break
+        notes = [pending_note] if pending_note else []
+        pending_note = None
         if safety["soft_fired"] is None and (spent() + next_turn >= SOFT_FRACTION * cap or over_cost
                                              or elapsed >= soft_t or over_time):
             safety["soft_fired"] = "cost" if spent() + next_turn >= SOFT_FRACTION * cap or over_cost else "time"
             nudged_at = turn
-            if messages[-1]["role"] == "user":
-                messages.append({"role": "system", "content": "Budget nearly used: stop researching and call "
-                                                              "submit_answer now with the best answer your evidence supports."})
+            notes = ["Budget nearly used: stop researching and call submit_answer now with the best answer "
+                     "your evidence supports."]
         elif turn == cfg.max_turns - 1:
-            messages.append({"role": "system", "content": "This is your last turn: call submit_answer now with the "
-                                                          "best answer your evidence supports."})
+            notes = ["This is your last turn: call submit_answer now with the best answer your evidence supports."]
+        if notes and messages[-1]["role"] == "user":  # one system message per turn, always after a user message
+            messages.append({"role": "system", "content": "\n".join(notes)})
         kwargs: dict[str, Any] = dict(model=cfg.model, max_tokens=cfg.max_tokens, system=system, tools=tool_defs,
                                       messages=messages, thinking={"type": "adaptive"},
                                       output_config={"effort": cfg.effort}, cache_control={"type": "ephemeral"})
@@ -313,7 +365,8 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
                 out, err, rec = lt.search(b.input.get("query", ""), b.input.get("depth", cfg.depths[-1]),
                                           b.input.get("include_domains"))
             elif name == "linkup_fetch":
-                out, err, rec = lt.fetch(b.input.get("url", ""), b.input.get("render_js", False))
+                out, err, rec = lt.fetch(b.input.get("url", ""), b.input.get("render_js", False),
+                                         bool(b.input.get("raw", False)))
             elif name == "submit_answer":
                 return None  # handled below
             else:  # every tool_use must get a tool_result, even a hallucinated tool name
@@ -346,16 +399,28 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             tool_results.append({"type": "tool_result", "tool_use_id": submits[-1].id, "is_error": True,
                                  "content": "Answer rejected:\n- " + "\n- ".join(errs) + "\nFix these and call submit_answer again."})
         messages.append({"role": "user", "content": tool_results})
+        if use_coverage:
+            cov = lt.field_coverage(fields)
+            missing = [f for f, ids in cov.items() if not ids]
+            coverage_log.append({"turn": turn, "covered": {f: ids for f, ids in cov.items() if ids}, "missing": missing})
+            if missing:
+                have = "; ".join(f"{f}: {', '.join(ids)}" for f, ids in cov.items() if ids) or "none"
+                pending_note = (f"Evidence status. Fields with tagged evidence: {have}. Fields with NO evidence yet: "
+                                f"{', '.join(missing)}. Aim your next searches/fetches at the missing fields "
+                                f"(search results [S#] are untagged, so a field may already be answered by one).")
 
     if final is None:
         final = {"answer": "", "data": None, "citations": [], "confidence": "low", "unanswerable": False}
         warnings.append(f"no answer produced ({stop})")
 
     linkup_cost = lt.cost_usd
-    record_anthropic(llm_real_cost, note=f"{effort}:{query[:60]}")
+    reader_cost, reader_real = lt.reader_cost_usd, lt.reader_real_cost_usd
+    record_anthropic(llm_real_cost + reader_real, note=f"{effort}:{query[:60]}")
+    total = llm_cost + reader_cost + linkup_cost
     return {
         "query": query, "effort": effort, "model": cfg.model,
-        "answer": final.get("answer"), "data": final.get("data"), "citations": final.get("citations", []),
+        "answer": final.get("answer"), "data": final.get("data"),
+        "citations": resolve_citations(final.get("citations", []), lt),
         "confidence": final.get("confidence"), "unanswerable": final.get("unanswerable", False),
         "trace": {
             "stop": stop, "turns": len(llm_calls), "repairs": repairs,
@@ -364,27 +429,32 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             "tool_calls": lt.calls, "tool_events": events, "llm_calls": llm_calls,
             "n_searches": lt.n_search, "n_deep": lt.n_deep, "n_fetches": lt.n_fetch,
             "tokens": tokens,
-            "cost_usd": {"llm": round(llm_cost, 6), "linkup": linkup_cost, "total": round(llm_cost + linkup_cost, 6)},
-            "real_spend_usd": {"llm": round(llm_real_cost, 6), "linkup": lt.real_cost_usd},
+            "cost_usd": {"llm": round(llm_cost, 6), "reader": reader_cost, "linkup": linkup_cost,
+                         "total": round(total, 6)},
+            "real_spend_usd": {"llm": round(llm_real_cost, 6), "reader": reader_real, "linkup": lt.real_cost_usd},
             "warnings": warnings,
-            "safety": dict(safety, overshoot_usd=round(max(0.0, llm_cost + linkup_cost - cap), 6)),
+            "safety": dict(safety, overshoot_usd=round(max(0.0, total - cap), 6)),
+            "features": {"reader": use_reader, "coverage": use_coverage},
+            "reader_calls": lt.reader_calls, "coverage": coverage_log,
+            "evidence": {e.id: {"kind": e.kind, "url": e.url, "fields": e.fields} for e in lt.evidence.values()},
         },
     }
 
 
 def run_agent(query: str, effort: str = "medium", output_schema: dict | None = None,
               input_data: list[dict] | None = None, max_parallel_rows: int = 4,
-              client: anthropic.Anthropic | None = None, tools_factory=None, cost_cap: float | None = None) -> dict:
+              client: anthropic.Anthropic | None = None, tools_factory=None, cost_cap: float | None = None,
+              reader: bool | None = None, coverage: bool | None = None) -> dict:
     if effort not in EFFORTS:
         raise ValueError(f"effort must be one of {list(EFFORTS)}")
     client = client or anthropic.Anthropic()
     if not input_data:
-        return _run_single(query, effort, output_schema, client, tools_factory, cost_cap)
+        return _run_single(query, effort, output_schema, client, tools_factory, cost_cap, reader, coverage)
 
     # input.data: research each row independently (in parallel), then merge.
     def one(row):
         q = f"{query}\n\nRow to research/enrich (use these values to identify the entity):\n{json.dumps(row)}"
-        return _run_single(q, effort, output_schema, client, tools_factory, cost_cap)  # cap applies per row
+        return _run_single(q, effort, output_schema, client, tools_factory, cost_cap, reader, coverage)  # cap per row
 
     t0 = time.monotonic()
     with ThreadPoolExecutor(max_workers=max_parallel_rows) as ex:
@@ -395,7 +465,7 @@ def run_agent(query: str, effort: str = "medium", output_schema: dict | None = N
         i = workers.index(min(workers))
         workers[i] += r["trace"]["latency_s"]
     tok = {k: sum(r["trace"]["tokens"][k] for r in rows) for k in rows[0]["trace"]["tokens"]}
-    cost = {k: round(sum(r["trace"]["cost_usd"][k] for r in rows), 6) for k in ("llm", "linkup", "total")}
+    cost = {k: round(sum(r["trace"]["cost_usd"][k] for r in rows), 6) for k in ("llm", "reader", "linkup", "total")}
     return {
         "query": query, "effort": effort, "model": EFFORTS[effort].model,
         "answer": f"Enriched {len(rows)} rows.",
@@ -405,7 +475,7 @@ def run_agent(query: str, effort: str = "medium", output_schema: dict | None = N
         "confidence": None, "unanswerable": all(r["unanswerable"] for r in rows),
         "trace": {"stop": "rows_done", "latency_s": round(max(workers), 3), "wall_s": round(time.monotonic() - t0, 3),
                   "tokens": tok, "cost_usd": cost,
-                  "real_spend_usd": {k: round(sum(r["trace"]["real_spend_usd"][k] for r in rows), 6) for k in ("llm", "linkup")},
+                  "real_spend_usd": {k: round(sum(r["trace"]["real_spend_usd"][k] for r in rows), 6) for k in ("llm", "reader", "linkup")},
                   "n_searches": sum(r["trace"]["n_searches"] for r in rows),
                   "n_fetches": sum(r["trace"]["n_fetches"] for r in rows),
                   "rows": [r["trace"] for r in rows]},

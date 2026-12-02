@@ -1,7 +1,12 @@
-"""Linkup /search and /fetch, the agent's only web tools.
+"""Linkup /search and /fetch, the agent's only web tools, plus the evidence store.
 
 Costs were measured against /v1/credits/balance deltas on 2026-12-02:
 fast/standard search $0.005, deep search $0.05, fetch $0.001, fetch+renderJs $0.005.
+
+Every piece of evidence the agent is shown gets an id it cites instead of a URL:
+  S#  a search result (title + snippet)
+  E#  a verbatim passage the Haiku reader extracted from a fetched page (medium/high)
+  P#  a raw fetched page (low effort, or the high-effort raw escape hatch)
 """
 
 from __future__ import annotations
@@ -10,7 +15,8 @@ import os
 import re
 import threading
 import time
-from typing import Any
+from dataclasses import dataclass, field
+from typing import Any, Callable
 
 import httpx
 from dotenv import load_dotenv
@@ -28,29 +34,80 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip().lower()
 
 
+@dataclass
+class Evidence:
+    id: str
+    kind: str  # search | snippet | page
+    url: str
+    text: str  # what the agent was shown (snippet/quote/page excerpt)
+    fields: list[str] = field(default_factory=list)  # fields the reader tagged (snippets only)
+    title: str | None = None
+
+
+# reader(url, markdown) -> (snippets [{"quote", "fields"}], meta {"latency_s", "cost_usd", "cached", "dropped", ...})
+Reader = Callable[[str, str], tuple[list[dict], dict]]
+
+
 class LinkupTools:
-    """Executes Linkup calls, enforces per-run caps, and remembers every URL and text it saw
-    so the harness can check that citations point at pages the agent actually retrieved."""
+    """Executes Linkup calls, enforces per-run caps, and keeps every piece of evidence the agent
+    was shown so citations can be resolved and checked."""
 
     def __init__(self, max_searches: int, max_fetches: int, max_deep: int,
                  allowed_depths: list[str], result_chars: int, fetch_chars: int,
-                 client: httpx.Client | None = None):
+                 client: httpx.Client | None = None, reader: Reader | None = None, max_raw: int = 0):
         self.max_searches, self.max_fetches, self.max_deep = max_searches, max_fetches, max_deep
         self.allowed_depths = allowed_depths
         self.result_chars, self.fetch_chars = result_chars, fetch_chars
+        self.reader, self.max_raw = reader, max_raw
         self.http = client or httpx.Client(
             timeout=60, headers={"Authorization": f"Bearer {os.environ.get('LINKUP_API_KEY', '')}"})
-        self.n_search = self.n_fetch = self.n_deep = 0
-        self.seen: dict[str, str] = {}  # url -> text the agent was shown (normalized)
+        self.n_search = self.n_fetch = self.n_deep = self.n_raw = 0
+        self.evidence: dict[str, Evidence] = {}
+        self._counters = {"S": 0, "E": 0, "P": 0}
         self.calls: list[dict[str, Any]] = []
+        self.reader_calls: list[dict[str, Any]] = []
         self._lock = threading.Lock()
+
+    # ---- evidence -----------------------------------------------------------
+    def _add(self, prefix: str, kind: str, url: str, text: str, fields=None, title=None) -> Evidence:
+        with self._lock:
+            self._counters[prefix] += 1
+            ev = Evidence(f"{prefix}{self._counters[prefix]}", kind, url, text, list(fields or []), title)
+            self.evidence[ev.id] = ev
+        return ev
+
+    def get(self, evidence_id: str) -> Evidence | None:
+        return self.evidence.get((evidence_id or "").strip().upper())
+
+    def was_seen(self, url: str) -> bool:
+        u = (url or "").rstrip("/")
+        return any(e.url.rstrip("/") == u for e in self.evidence.values())
+
+    def quote_supported(self, url: str, quote: str) -> bool:
+        q = _norm(quote)
+        u = (url or "").rstrip("/")
+        return bool(q) and any(q in _norm(e.text) for e in self.evidence.values() if e.url.rstrip("/") == u)
+
+    def quote_in(self, ev: Evidence, quote: str) -> bool:
+        q = _norm(quote)
+        return bool(q) and q in _norm(ev.text)
+
+    def field_coverage(self, fields: list[str]) -> dict[str, list[str]]:
+        """field -> evidence ids the reader tagged for it."""
+        cov: dict[str, list[str]] = {f: [] for f in fields}
+        for e in self.evidence.values():
+            for f in e.fields:
+                if f in cov:
+                    cov[f].append(e.id)
+        return cov
 
     # ---- budget -------------------------------------------------------------
     def remaining(self) -> str:
+        raw = f", {self.max_raw - self.n_raw} raw" if self.max_raw else ""
         return (f"[budget left: {self.max_searches - self.n_search} searches "
-                f"({max(self.max_deep - self.n_deep, 0)} deep), {self.max_fetches - self.n_fetch} fetches]")
+                f"({max(self.max_deep - self.n_deep, 0)} deep), {self.max_fetches - self.n_fetch} fetches{raw}]")
 
-    def _reserve(self, kind: str, depth: str | None = None) -> str | None:
+    def _reserve(self, kind: str, depth: str | None = None, raw: bool = False) -> str | None:
         with self._lock:
             if kind == "search":
                 if self.n_search >= self.max_searches:
@@ -63,20 +120,19 @@ class LinkupTools:
             else:
                 if self.n_fetch >= self.max_fetches:
                     return "Fetch budget exhausted. Answer with what you have by calling submit_answer."
+                if raw and self.reader is not None and self.n_raw >= self.max_raw:
+                    return "Raw-page budget exhausted. Fetch without raw=true to get extracted evidence."
                 self.n_fetch += 1
+                if raw and self.reader is not None:
+                    self.n_raw += 1
         return None
 
-    def _remember(self, url: str, text: str) -> None:
-        with self._lock:
-            self.seen[url.rstrip("/")] = self.seen.get(url.rstrip("/"), "") + " " + _norm(text)
-
-    def was_seen(self, url: str) -> bool:
-        return url.rstrip("/") in self.seen
-
-    def quote_supported(self, url: str, quote: str) -> bool:
-        text = self.seen.get(url.rstrip("/"), "")
-        q = _norm(quote)
-        return bool(q) and q in text
+    def _post(self, endpoint: str, body: dict, cost: float) -> tuple[dict, dict]:
+        def call():
+            r = self.http.post(f"{API}/{endpoint}", json=body)
+            r.raise_for_status()
+            return r.json()
+        return cache.cached_call(f"linkup_{endpoint}", body, call, cost_usd=cost)
 
     # ---- tools --------------------------------------------------------------
     def search(self, query: str, depth: str = "standard", include_domains: list[str] | None = None) -> tuple[str, bool, dict]:
@@ -98,16 +154,18 @@ class LinkupTools:
             return f"Search failed: {e}", True, rec
         rec.update(latency_s=meta["latency_s"], cached=meta["cached"], n_results=len(results),
                    urls=[x.get("url") for x in results])
-        self.calls.append(rec)
-        lines = []
-        for i, x in enumerate(results, 1):
+        lines, ids = [], []
+        for x in results:
             content = (x.get("content") or "")[: self.result_chars]
-            self._remember(x.get("url", ""), (x.get("name") or "") + " " + content)
-            lines.append(f"[{i}] {x.get('name')}\nURL: {x.get('url')}\n{content}")
+            ev = self._add("S", "search", x.get("url", ""), (x.get("name") or "") + "\n" + content, title=x.get("name"))
+            ids.append(ev.id)
+            lines.append(f"[{ev.id}] {x.get('name')}\nURL: {x.get('url')}\n{content}")
+        rec["evidence_ids"] = ids
+        self.calls.append(rec)
         return ("\n\n".join(lines) or "No results.") + "\n\n" + self.remaining(), False, rec
 
-    def fetch(self, url: str, render_js: bool = False) -> tuple[str, bool, dict]:
-        if err := self._reserve("fetch"):
+    def fetch(self, url: str, render_js: bool = False, raw: bool = False) -> tuple[str, bool, dict]:
+        if err := self._reserve("fetch", raw=raw):
             return err, True, {}
         body = {"url": url, "renderJs": bool(render_js)}
         t0 = time.monotonic()
@@ -120,25 +178,46 @@ class LinkupTools:
             self.calls.append(rec)
             return f"Fetch failed: {e}. Try render_js=true or another URL.", True, rec
         rec.update(latency_s=meta["latency_s"], cached=meta["cached"], chars=len(md))
-        self.calls.append(rec)
+
+        if self.reader is not None and not raw:
+            snippets, rmeta = self.reader(url, md)
+            rec["latency_s"] = round(rec["latency_s"] + rmeta.get("latency_s", 0.0), 3)  # reader runs in series
+            rec["reader"] = rmeta
+            self.reader_calls.append(dict(rmeta, url=url))
+            lines, ids = [], []
+            for s in snippets:
+                ev = self._add("E", "snippet", url, s["quote"], s.get("fields"))
+                ids.append(ev.id)
+                tag = f" (fields: {', '.join(ev.fields)})" if ev.fields else ""
+                lines.append(f"[{ev.id}]{tag} \"{s['quote']}\"")
+            rec["evidence_ids"] = ids
+            self.calls.append(rec)
+            body_txt = "\n".join(lines) if lines else "No passages relevant to the task were found on this page."
+            return (f"URL: {url}\nEvidence extracted from this page ({len(md)} chars):\n{body_txt}\n\n"
+                    f"{self.remaining()}"), False, rec
+
         shown = md[: self.fetch_chars]
-        self._remember(url, shown)
+        ev = self._add("P", "page", url, shown)
+        rec["evidence_ids"] = [ev.id]
+        self.calls.append(rec)
         note = f"\n\n[truncated: showed {len(shown)} of {len(md)} chars]" if len(md) > len(shown) else ""
-        return f"URL: {url}\n\n{shown}{note}\n\n{self.remaining()}", False, rec
+        return f"[{ev.id}] URL: {url}\n\n{shown}{note}\n\n{self.remaining()}", False, rec
 
-    def _post(self, endpoint: str, body: dict, cost: float) -> tuple[dict, dict]:
-        def call():
-            r = self.http.post(f"{API}/{endpoint}", json=body)
-            r.raise_for_status()
-            return r.json()
-        return cache.cached_call(f"linkup_{endpoint}", body, call, cost_usd=cost)
-
+    # ---- cost ---------------------------------------------------------------
     @property
     def cost_usd(self) -> float:
-        """Cost as originally incurred (same on cached replays)."""
+        """Linkup cost as originally incurred (same on cached replays)."""
         return round(sum(c["cost_usd"] for c in self.calls), 4)
 
     @property
     def real_cost_usd(self) -> float:
-        """Money actually spent in this execution (cache hits are free)."""
+        """Linkup money actually spent in this execution (cache hits are free)."""
         return round(sum(c["cost_usd"] for c in self.calls if not c.get("cached")), 4)
+
+    @property
+    def reader_cost_usd(self) -> float:
+        return round(sum(r.get("cost_usd", 0.0) for r in self.reader_calls), 6)
+
+    @property
+    def reader_real_cost_usd(self) -> float:
+        return round(sum(r.get("cost_usd", 0.0) for r in self.reader_calls if not r.get("cached")), 6)

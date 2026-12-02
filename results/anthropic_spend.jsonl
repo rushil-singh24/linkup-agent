@@ -72,3 +72,49 @@
 {"ts": "2026-12-02T21:34:15.312517+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
 {"ts": "2026-12-02T21:34:15.315598+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
 {"ts": "2026-12-02T21:34:15.318611+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.501887+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.507787+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.512257+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.519863+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.524236+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.527613+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:36:56.530783+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.509450+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-02T21:37:23.714291+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-02T21:37:23.726935+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.733033+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.738149+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.745036+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.748954+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.752385+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:23.755887+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.813349+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-02T21:37:32.817423+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-02T21:37:32.827424+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.832233+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.835953+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.842655+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.847515+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.850617+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:32.854095+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:37:43.267847+00:00", "cost_usd": 0.016779, "note": "medium:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-02T21:37:43.375103+00:00", "cost_usd": 0.023501, "note": "medium:What was Nvidia's revenue in its most recently reported fisc"}
+{"ts": "2026-12-02T21:37:45.045002+00:00", "cost_usd": 0.020324, "note": "medium:What was the size and date of Mistral AI's most recent fundi"}
+{"ts": "2026-12-02T21:37:46.558142+00:00", "cost_usd": 0.021484, "note": "medium:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-02T21:37:46.988406+00:00", "cost_usd": 0.018583, "note": "medium:What was Apple's total net sales in its most recent fiscal y"}
+{"ts": "2026-12-02T21:37:49.215113+00:00", "cost_usd": 0.016176, "note": "medium:What year was the Paris bakery 'Du Pain et des Id\u00e9es' founde"}
+{"ts": "2026-12-02T21:37:49.895268+00:00", "cost_usd": 0.025302, "note": "medium:What was the most recent large acquisition announced by Sale"}
+{"ts": "2026-12-02T21:38:01.754043+00:00", "cost_usd": 0.062549, "note": "medium:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-02T21:38:23.862865+00:00", "cost_usd": 0.068742, "note": "high:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-02T21:38:32.419384+00:00", "cost_usd": 0.077871, "note": "high:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-02T21:38:36.075041+00:00", "cost_usd": 0.100086, "note": "high:What was the size and date of Mistral AI's most recent fundi"}
+{"ts": "2026-12-02T21:39:22.490862+00:00", "cost_usd": 0.253346, "note": "high:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-02T21:39:47.489760+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-02T21:39:47.494685+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-02T21:39:47.505088+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.509827+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.513773+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.521523+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.526035+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.529398+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-02T21:39:47.532869+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
