@@ -1,0 +1,239 @@
+"""Benchmark runner: same task, same schema, same input.data to every arm.
+
+Each arm writes results/bench/<arm>/results.jsonl (scorable rows), errors.jsonl (infra failures,
+never scored as wrong), and traces/<task_id>.json.gz (the full raw result). Runs are resumable:
+a task already in results.jsonl is skipped.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import threading
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from . import cache
+from .cache import REPO_ROOT
+
+TASKS_PATH = REPO_ROOT / "benchmarks" / "tasks.jsonl"
+BENCH_DIR = REPO_ROOT / "results" / "bench"
+
+# 20-task stratified subset for high effort (Exa high is $0.50/run): every category except enrichment
+# (5 rows x Opus is the costliest unit and Exa bills a run, not a row), mixing sample and new tasks.
+HIGH_SUBSET = ["1", "4", "n21", "9", "12", "n01", "n04", "15", "18", "n18", "20", "23", "n13",
+               "25", "27", "n08", "29", "n24", "l01", "l02"]
+
+
+@dataclass
+class Arm:
+    name: str
+    agent: str  # linkup | exa | closedbook
+    effort: str
+    tag: str = ""  # cache namespace; a new tag forces fresh samples (repeat runs)
+    subset: list[str] | None = None
+    kwargs: dict = field(default_factory=dict)
+
+
+ARMS = {a.name: a for a in [
+    Arm("linkup-low", "linkup", "low"),
+    Arm("linkup-medium", "linkup", "medium"),
+    Arm("linkup-high", "linkup", "high", subset=HIGH_SUBSET),
+    Arm("linkup-medium-nocoverage", "linkup", "medium", kwargs={"coverage": False}),
+    Arm("linkup-medium-noreader", "linkup", "medium", kwargs={"reader": False, "coverage": False}),
+    Arm("exa-low", "exa", "low"),
+    Arm("exa-medium", "exa", "medium"),
+    Arm("exa-high", "exa", "high", subset=HIGH_SUBSET),
+    Arm("exa-low-rep2", "exa", "low", tag="rep2"),
+    Arm("exa-medium-rep2", "exa", "medium", tag="rep2"),
+    Arm("closedbook", "closedbook", "medium"),
+]}
+
+
+def load_bench_tasks(ids: list[str] | None = None) -> list[dict]:
+    rows = [json.loads(l) for l in TASKS_PATH.read_text().splitlines() if l.strip()]
+    if ids:
+        want = set(ids)
+        rows = [r for r in rows if r["id"] in want]
+    return rows
+
+
+# ---------------------------------------------------------------- per-agent execution
+
+def _served_models(res: dict) -> list[str]:
+    t = res["trace"]
+    traces = t.get("rows") or [t]
+    return sorted({c.get("model") for tr in traces for c in tr.get("llm_calls", []) if c.get("model")})
+
+
+def run_linkup(task: dict, arm: Arm) -> tuple[dict, dict]:
+    from .agent import EFFORTS, run_agent
+    from .record import from_linkup
+    res = run_agent(task["task"], arm.effort, task["schema"], input_data=task.get("input_data"), **arm.kwargs)
+    rec = from_linkup(res, task["id"], task["schema"])
+    served = _served_models(res)
+    want = EFFORTS[arm.effort].model
+    rec["served_models"] = served
+    rec["served_model_ok"] = all(s.startswith(want) for s in served)
+    return rec, res
+
+
+def run_exa(task: dict, arm: Arm) -> tuple[dict, dict]:
+    from .exa_client import run_exa_agent
+    from .record import from_exa
+    r = run_exa_agent(task["task"], arm.effort, task["schema"], task.get("input_data"), task_id=task["id"])
+    if r.status != "completed":
+        raise RuntimeError(f"exa run {r.run_id} ended with status {r.status} ({r.stop_reason})")
+    rec = from_exa(r, task["task"], task["id"], task["schema"])
+    rec["served_models"], rec["served_model_ok"] = ["exa-agent"], True
+    raw = {"run_id": r.run_id, "status": r.status, "raw": r.raw, "events": r.events, "cached": r.cached,
+           "latency_s": r.latency_s, "cost_usd": r.cost_usd}
+    return rec, raw
+
+
+CLOSEDBOOK_MODEL = "claude-sonnet-5-5"
+CLOSEDBOOK_SYSTEM = ("Answer from your own knowledge only; you have no tools. Reply with only a JSON object "
+                     "matching the schema. Use null for any field you do not know.")
+
+
+def run_closedbook(task: dict, arm: Arm) -> tuple[dict, dict]:
+    """No retrieval: shows which tasks a model answers from memory."""
+    import anthropic
+    from .pricing import usage_cost
+    from .spend import record_anthropic
+    client = anthropic.Anthropic()
+    schema = task["schema"]
+    if task.get("input_data"):
+        schema = {"type": "object", "properties": {"rows": {"type": "array", "items": {
+            "type": "object", "properties": {"input": {"type": "object"}, "output": task["schema"]}}}}}
+        user = f"{task['task']}\n\nRows: {json.dumps(task['input_data'])}"
+    else:
+        user = task["task"]
+    kwargs = {"model": CLOSEDBOOK_MODEL, "max_tokens": 4000, "system": CLOSEDBOOK_SYSTEM,
+              "messages": [{"role": "user", "content": f"{user}\n\nJSON schema:\n{json.dumps(schema)}"}],
+              "output_config": {"effort": "medium"}}
+
+    def call():
+        m = client.messages.create(**kwargs)
+        cost = usage_cost(CLOSEDBOOK_MODEL, m.usage)
+        record_anthropic(cost)
+        return {"text": "".join(b.text for b in m.content if b.type == "text"), "model": m.model,
+                "usage": m.usage.model_dump(), "cost_usd": cost}
+
+    v, meta = cache.cached_call("closedbook", kwargs, call)
+    text = v["text"]
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        data = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        data = None
+    rec = {"agent": "closedbook", "task_id": task["id"], "query": task["task"], "effort": arm.effort,
+           "model": v["model"], "status": "completed", "answer": text, "data": data, "citations": [],
+           "unanswerable": None, "latency_s": meta["latency_s"], "cost_usd": v["cost_usd"],
+           "served_models": [v["model"]], "served_model_ok": v["model"].startswith(CLOSEDBOOK_MODEL)}
+    return rec, {"response": v}
+
+
+RUNNERS = {"linkup": run_linkup, "exa": run_exa, "closedbook": run_closedbook}
+TRANSIENT = re.compile(r"429|500|502|503|504|overloaded|timeout|timed out|connection|rate", re.I)
+
+
+# ---------------------------------------------------------------- arm execution
+
+def arm_dir(name: str) -> Path:
+    return BENCH_DIR / name
+
+
+def done_ids(name: str) -> set[str]:
+    p = arm_dir(name) / "results.jsonl"
+    return {json.loads(l)["task_id"] for l in p.read_text().splitlines() if l.strip()} if p.exists() else set()
+
+
+def run_arm(name: str, ids: list[str] | None = None, concurrency: int = 4, max_attempts: int = 3,
+            log=print) -> dict:
+    arm = ARMS[name]
+    cache.set_cache(tag=arm.tag)
+    d = arm_dir(name)
+    (d / "traces").mkdir(parents=True, exist_ok=True)
+    tasks = load_bench_tasks(ids or arm.subset)
+    if arm.subset and ids:
+        tasks = [t for t in tasks if t["id"] in arm.subset]
+    done = done_ids(name)
+    todo = [t for t in tasks if t["id"] not in done]
+    log(f"[{name}] {len(todo)} to run ({len(done)} already done)")
+    lock = threading.Lock()
+    stats = {"ok": 0, "error": 0}
+
+    def one(task):
+        t0 = time.monotonic()
+        last = None
+        for attempt in range(1, max_attempts + 1):
+            try:
+                rec, raw = RUNNERS[arm.agent](task, arm)
+                wall = round(time.monotonic() - t0, 2)
+                with gzip.open(d / "traces" / f"{task['id']}.json.gz", "wt") as f:
+                    json.dump({"task": task, "arm": name, "record": rec, "raw": raw}, f, default=str)
+                row = {"task_id": task["id"], "arm": name, "agent": arm.agent, "effort": arm.effort, "tag": arm.tag,
+                       "attempts": attempt, "wall_s": wall, "ts": datetime.now(timezone.utc).isoformat(), "record": rec}
+                with lock, (d / "results.jsonl").open("a") as f:
+                    f.write(json.dumps(row, default=str) + "\n")
+                    stats["ok"] += 1
+                log(f"[{name}] {task['id']:>4} ok  {rec.get('latency_s') or 0:>6.1f}s ${rec.get('cost_usd') or 0:.4f} "
+                    f"{json.dumps(rec.get('data'), ensure_ascii=False)[:80]}")
+                return
+            except Exception as e:  # infra failure; retry transient ones
+                last = f"{type(e).__name__}: {e}"
+                if not TRANSIENT.search(last) or attempt == max_attempts:
+                    break
+                time.sleep(5 * attempt)
+        with lock, (d / "errors.jsonl").open("a") as f:
+            f.write(json.dumps({"task_id": task["id"], "arm": name, "error": last[:2000],
+                                "traceback": traceback.format_exc()[-3000:],
+                                "ts": datetime.now(timezone.utc).isoformat()}) + "\n")
+            stats["error"] += 1
+        log(f"[{name}] {task['id']:>4} ERROR {last[:200]}")
+
+    with ThreadPoolExecutor(concurrency) as ex:
+        list(ex.map(one, todo))
+    cache.set_cache(tag="")
+    return stats
+
+
+def load_results(name: str) -> list[dict]:
+    p = arm_dir(name) / "results.jsonl"
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    latest: dict[str, dict] = {}
+    for r in rows:
+        latest[r["task_id"]] = r
+    return list(latest.values())
+
+
+def score_arm(name: str, provider: str = "gemini", ids: list[str] | None = None, concurrency: int = 4,
+              support: bool = True, log=print) -> Path:
+    from .score import score_task
+    tasks = {t["id"]: t for t in load_bench_tasks()}
+    out = arm_dir(name) / f"scores_{provider}.jsonl"
+    have = {json.loads(l)["task_id"] for l in out.read_text().splitlines() if l.strip()} if out.exists() else set()
+    rows = [r for r in load_results(name) if r["task_id"] not in have and (not ids or r["task_id"] in ids)]
+    lock = threading.Lock()
+
+    def one(r):
+        s = score_task(tasks[r["task_id"]], r["record"], provider=provider, support=support)
+        s["arm"] = name
+        if s["judge_errors"]:
+            log(f"[score {name}] {r['task_id']} judge errors: {s['judge_errors'][:2]}")
+            return  # unscored; retried on the next scoring pass
+        with lock, out.open("a") as f:
+            f.write(json.dumps(s, default=str) + "\n")
+        log(f"[score {name}] {r['task_id']:>4} {s.get('task_score')} "
+            f"{ {k: v['label'] for k, v in s['fields'].items()} if s['fields'] else s.get('rubric', {}).get('valid')}")
+
+    with ThreadPoolExecutor(concurrency) as ex:
+        list(ex.map(one, rows))
+    return out
