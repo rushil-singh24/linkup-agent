@@ -40,41 +40,96 @@ class ExaBudgetExceeded(RuntimeError):
     pass
 
 
+@dataclass
+class ExaAccount:
+    label: str
+    key: str
+    limit: float
+
+
+def accounts() -> list[ExaAccount]:
+    """Exa accounts in rotation order.
+
+    Numbered form (preferred once you have several):  EXA_API_KEY_1, EXA_API_KEY_2, ...
+      optional per account: EXA_ACCOUNT_<n> (ledger label, default exa-<n>), EXA_CREDIT_LIMIT_<n> (default EXA_CREDIT_LIMIT or 10)
+    Legacy single-key form: EXA_API_KEY (+ EXA_ACCOUNT, EXA_CREDIT_LIMIT/EXA_HARD_STOP), used only when EXA_API_KEY_1 is unset.
+    """
+    default_limit = float(os.environ.get("EXA_CREDIT_LIMIT", "10"))
+    out = []
+    i = 1
+    while os.environ.get(f"EXA_API_KEY_{i}"):
+        out.append(ExaAccount(os.environ.get(f"EXA_ACCOUNT_{i}", f"exa-{i}"), os.environ[f"EXA_API_KEY_{i}"],
+                              float(os.environ.get(f"EXA_CREDIT_LIMIT_{i}", default_limit))))
+        i += 1
+    if not out and os.environ.get("EXA_API_KEY") is not None:
+        hard = float(os.environ.get("EXA_HARD_STOP", default_limit))
+        out.append(ExaAccount(_account(), os.environ.get("EXA_API_KEY", ""), min(default_limit, hard)))
+    return out
+
+
 def _account() -> str:
     return os.environ.get("EXA_ACCOUNT", "exa-1")
 
 
+def _ledger_rows() -> list[dict]:
+    if not LEDGER.exists():
+        return []
+    return [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
+
+
 def spent(account: str | None = None) -> float:
     account = account or _account()
-    if not LEDGER.exists():
-        return 0.0
-    total = 0.0
-    for line in LEDGER.read_text().splitlines():
-        if line.strip():
-            row = json.loads(line)
-            if row.get("account") == account:
-                total += float(row.get("cost_usd") or 0.0)
-    return total
+    return sum(float(r.get("cost_usd") or 0.0) for r in _ledger_rows() if r.get("account") == account)
 
 
-def check_budget(effort: str) -> None:
-    limit = float(os.environ.get("EXA_CREDIT_LIMIT", "10"))
-    hard = float(os.environ.get("EXA_HARD_STOP", str(limit)))
+def exhausted(account: str) -> bool:
+    return any(r.get("account") == account and r.get("exhausted") for r in _ledger_rows())
+
+
+def mark_exhausted(account: str, reason: str) -> None:
+    _record({"ts": datetime.now(timezone.utc).isoformat(), "account": account, "exhausted": True,
+             "cost_usd": 0.0, "reason": reason[:300]})
+
+
+def pool_status() -> list[dict]:
+    return [{"account": a.label, "spent": round(spent(a.label), 4), "limit": a.limit,
+             "exhausted": exhausted(a.label)} for a in accounts()]
+
+
+def pick_account(effort: str) -> ExaAccount:
+    """First account with room for this call. Warns at EXA_WARN_FRACTION (90%) per account and when the
+    whole pool is that far used; raises ExaBudgetExceeded when no account can pay for the call."""
     warn = float(os.environ.get("EXA_WARN_FRACTION", "0.9"))
     price = FIXED_PRICE.get(effort, 1.0)
-    cur = spent()
-    if cur + price > hard:
-        raise ExaBudgetExceeded(
-            f"[EXA BUDGET] account {_account()} has spent ${cur:.2f}; this {effort} run "
-            f"(${price:.3f}) would cross the hard stop ${hard:.2f}. Switch EXA_ACCOUNT/EXA_API_KEY "
-            f"or add credits."
-        )
-    if cur + price > warn * limit:
-        print(
-            f"[EXA BUDGET WARNING] account {_account()} at ${cur + price:.2f} of ${limit:.2f} "
-            f"after this run. Flag to user: switch account or add credits soon.",
-            file=sys.stderr,
-        )
+    accts = accounts()
+    if not accts:
+        raise ExaBudgetExceeded("No Exa API key configured (EXA_API_KEY_1=... in .env).")
+    pool_limit = sum(a.limit for a in accts if not exhausted(a.label))
+    pool_spent = sum(spent(a.label) for a in accts if not exhausted(a.label))
+    for a in accts:
+        cur = spent(a.label)
+        if exhausted(a.label) or cur + price > a.limit:
+            continue
+        if cur + price > warn * a.limit:
+            print(f"[EXA BUDGET WARNING] account {a.label} at ${cur + price:.2f} of ${a.limit:.2f} after this run; "
+                  f"rotation will move to the next account when it is full.", file=sys.stderr)
+        if pool_limit and pool_spent + price > warn * pool_limit:
+            print(f"[EXA POOL WARNING] ${pool_spent + price:.2f} of ${pool_limit:.2f} across all Exa accounts used. "
+                  f"Flag to user: add another Exa account/key.", file=sys.stderr)
+        return a
+    raise ExaBudgetExceeded(
+        f"[EXA BUDGET] no Exa account can pay for a {effort} run (${price:.3f}). Pool: {pool_status()}. "
+        f"Add EXA_API_KEY_<n> to .env or add credits.")
+
+
+def check_budget(effort: str) -> ExaAccount:
+    return pick_account(effort)
+
+
+def _is_credit_error(e: Exception) -> bool:
+    msg = str(e).lower()
+    return ("402" in msg or "insufficient" in msg or "credit" in msg or "balance" in msg
+            or "payment" in msg or "quota" in msg) and "429" not in msg and "rate" not in msg
 
 
 def _record(row: dict[str, Any]) -> None:
@@ -157,10 +212,18 @@ def run_exa_agent(
         v = hit["value"]
         return _result(v["raw"], v["events"], effort, hit["latency_s"], v["cost_usd"], cached=True)
 
-    check_budget(effort)
-    exa = Exa(api_key=os.environ["EXA_API_KEY"])
-    t0 = time.monotonic()
-    run = exa.agent.runs.create(**kwargs)
+    while True:
+        acct = pick_account(effort)
+        exa = Exa(api_key=acct.key)
+        t0 = time.monotonic()
+        try:
+            run = exa.agent.runs.create(**kwargs)
+            break
+        except Exception as e:  # out of credits -> mark and rotate; anything else is a real error
+            if not _is_credit_error(e):
+                raise
+            print(f"[EXA] account {acct.label} rejected for credits ({str(e)[:120]}); rotating.", file=sys.stderr)
+            mark_exhausted(acct.label, str(e))
     finished = exa.agent.runs.poll_until_finished(run.id, poll_interval=3000, timeout_ms=1_800_000)
     latency = round(time.monotonic() - t0, 3)
 
@@ -173,7 +236,7 @@ def run_exa_agent(
 
     _record({
         "ts": datetime.now(timezone.utc).isoformat(),
-        "account": _account(),
+        "account": acct.label,
         "run_id": run.id,
         "task_id": task_id,
         "effort": effort,
