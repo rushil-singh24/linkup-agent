@@ -1,0 +1,428 @@
+{
+  "raw": {
+    "id": "agent_run_95482c3c80ed41909d1688d0925011de",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T17:29:40.668Z",
+    "completedAt": "2026-12-02T17:29:49.172Z",
+    "request": {
+      "query": "Who is the CEO of Datadog and where is it headquartered?",
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ceo",
+          "hq_city"
+        ],
+        "properties": {
+          "ceo": {
+            "type": "string"
+          },
+          "hq_city": {
+            "type": "string"
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "output": {
+      "text": "Datadog\u2019s CEO is Olivier Pomel, and its corporate headquarters are in New York City.",
+      "structured": {
+        "ceo": "Olivier Pomel",
+        "hq_city": "New York City"
+      },
+      "grounding": [
+        {
+          "field": "structured.ceo",
+          "citations": [
+            {
+              "url": "https://www.datadoghq.com/about/leadership/",
+              "title": "Leadership | Datadog"
+            }
+          ],
+          "score": null,
+          "confidence": "high"
+        },
+        {
+          "field": "structured.hq_city",
+          "citations": [
+            {
+              "url": "https://investors.datadoghq.com/shareholder-services/investor-faqs/",
+              "title": "FAQ | Datadog"
+            }
+          ],
+          "score": null,
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "dataSources": null
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0.0,
+      "phoneNumbers": 0.0,
+      "dataSources": null
+    },
+    "error": null
+  },
+  "events": [
+    {
+      "id": "1",
+      "event": "agent_run.created",
+      "data": {
+        "id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "status": "queued",
+        "createdAt": "2026-12-02T17:29:40.655Z"
+      },
+      "createdAt": "2026-12-02T17:29:40.656Z"
+    },
+    {
+      "id": "2",
+      "event": "agent_run.started",
+      "data": {
+        "id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "status": "running"
+      },
+      "createdAt": "2026-12-02T17:29:40.656Z"
+    },
+    {
+      "id": "3",
+      "event": "agent_run.output_item.added",
+      "data": {
+        "item": {
+          "id": "fc_agent_run_95482c3c80ed41909d1688d0925011de_0",
+          "name": "search",
+          "type": "function_call",
+          "status": "in_progress",
+          "call_id": "1b66826e-2753-4c24-89f6-b2b0e75747b2",
+          "arguments": "{\"redacted\":true}"
+        },
+        "type": "agent_run.output_item.added",
+        "response_id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "output_index": 0
+      },
+      "createdAt": "2026-12-02T17:29:41.915Z"
+    },
+    {
+      "id": "4",
+      "event": "agent_run.function_call_arguments.done",
+      "data": {
+        "type": "agent_run.function_call_arguments.done",
+        "item_id": "fc_agent_run_95482c3c80ed41909d1688d0925011de_0",
+        "arguments": "{\"redacted\":true}",
+        "response_id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "output_index": 0
+      },
+      "createdAt": "2026-12-02T17:29:41.915Z"
+    },
+    {
+      "id": "5",
+      "event": "agent_run.search_trace",
+      "data": {
+        "text": "Searching Datadog CEO headquarters from official info",
+        "tool": "search",
+        "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+      },
+      "createdAt": "2026-12-02T17:29:42.481Z"
+    },
+    {
+      "id": "6",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://datadoghq.com/",
+          "title": "Datadog",
+          "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:44.352Z"
+    },
+    {
+      "id": "7",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://geteppo.com/",
+          "title": "Eppo by Datadog",
+          "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:44.352Z"
+    },
+    {
+      "id": "8",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://mongodb.com/",
+          "title": "MongoDB",
+          "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:44.352Z"
+    },
+    {
+      "id": "9",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://dataiku.com/",
+          "title": "Dataiku",
+          "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:44.352Z"
+    },
+    {
+      "id": "10",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://algolia.com/",
+          "title": "Algolia",
+          "callId": "1b66826e-2753-4c24-89f6-b2b0e75747b2"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:44.352Z"
+    },
+    {
+      "id": "11",
+      "event": "agent_run.output_item.added",
+      "data": {
+        "item": {
+          "id": "fc_agent_run_95482c3c80ed41909d1688d0925011de_1",
+          "name": "search",
+          "type": "function_call",
+          "status": "in_progress",
+          "call_id": "6874d54a-1516-4bda-a7fa-dd5031dcfd60",
+          "arguments": "{\"redacted\":true}"
+        },
+        "type": "agent_run.output_item.added",
+        "response_id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "output_index": 1
+      },
+      "createdAt": "2026-12-02T17:29:45.718Z"
+    },
+    {
+      "id": "12",
+      "event": "agent_run.function_call_arguments.done",
+      "data": {
+        "type": "agent_run.function_call_arguments.done",
+        "item_id": "fc_agent_run_95482c3c80ed41909d1688d0925011de_1",
+        "arguments": "{\"redacted\":true}",
+        "response_id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "output_index": 1
+      },
+      "createdAt": "2026-12-02T17:29:45.718Z"
+    },
+    {
+      "id": "13",
+      "event": "agent_run.search_trace",
+      "data": {
+        "text": "Searching Datadog CEO Olivier Pomel headquarters",
+        "tool": "search",
+        "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+      },
+      "createdAt": "2026-12-02T17:29:46.316Z"
+    },
+    {
+      "id": "14",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://investors.datadoghq.com/shareholder-services/investor-faqs/",
+          "title": "FAQ | Datadog",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "15",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://investors.datadoghq.com/static-files/a609606f-6702-42c3-8458-59f6cc96626e",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "16",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://investors.datadoghq.com/static-files/926c8d72-67dd-48b0-a735-fe823d9f7c78",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "17",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://investors.datadoghq.com/static-files/34abadab-ec6d-4789-bc82-e86d1cb7aead",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "18",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://investors.datadoghq.com/static-files/956678f1-c410-40be-87a5-819c5e3e4f10",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "19",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://www.datadoghq.com/about/leadership/",
+          "title": "Leadership | Datadog",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "20",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://www.datadoghq.com/about/resources/",
+          "title": "Logos & Press Kit",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "21",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://www.datadoghq.com/about/latest-news/datadog-opens-new-rd-innovation-lab-in-paris/",
+          "title": "Datadog Opens New R&D Innovation Lab in Paris | Datadog",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "22",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://www.datadoghq.com/about/latest-news/datadog-introduces-monitoring-highly-dynamic-docker-environments-releases-latest-docker-adoption-research/",
+          "title": "Datadog Introduces Monitoring For\u00a0Highly Dynamic Docker Environments, Releases\u00a0Latest Docker Adoption Research | Datadog",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "23",
+      "event": "agent_run.source.added",
+      "data": {
+        "source": {
+          "url": "https://www.datadoghq.com/about/latest-news/datadog-wins-coveted-spot-on-crains-new-york-business-best-places-to-work-in-new-york-city-2015-list/",
+          "title": "Datadog One of Best Places to Work in New York City | Datadog",
+          "callId": "6874d54a-1516-4bda-a7fa-dd5031dcfd60"
+        }
+      },
+      "createdAt": "2026-12-02T17:29:46.896Z"
+    },
+    {
+      "id": "24",
+      "event": "agent_run.completed",
+      "data": {
+        "id": "agent_run_95482c3c80ed41909d1688d0925011de",
+        "error": null,
+        "usage": {
+          "emails": 0,
+          "searches": 3,
+          "phoneNumbers": 0,
+          "agentComputeUnits": 0.1
+        },
+        "object": "agent_run",
+        "output": {
+          "text": "Datadog\u2019s CEO is Olivier Pomel, and its corporate headquarters are in New York City.",
+          "grounding": [
+            {
+              "field": "structured.ceo",
+              "citations": [
+                {
+                  "url": "https://www.datadoghq.com/about/leadership/",
+                  "title": "Leadership | Datadog"
+                }
+              ],
+              "confidence": "high"
+            },
+            {
+              "field": "structured.hq_city",
+              "citations": [
+                {
+                  "url": "https://investors.datadoghq.com/shareholder-services/investor-faqs/",
+                  "title": "FAQ | Datadog"
+                }
+              ],
+              "confidence": "high"
+            }
+          ],
+          "structured": {
+            "ceo": "Olivier Pomel",
+            "hq_city": "New York City"
+          }
+        },
+        "status": "completed",
+        "request": {
+          "query": "Who is the CEO of Datadog and where is it headquartered?",
+          "effort": "low",
+          "outputSchema": {
+            "type": "object",
+            "required": [
+              "ceo",
+              "hq_city"
+            ],
+            "properties": {
+              "ceo": {
+                "type": "string"
+              },
+              "hq_city": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "createdAt": "2026-12-02T17:29:40.655Z",
+        "stopReason": "schema_satisfied",
+        "completedAt": "2026-12-02T17:29:49.114Z",
+        "costDollars": {
+          "total": 0.025,
+          "emails": 0,
+          "search": 0.015,
+          "agentCompute": 0.01,
+          "phoneNumbers": 0
+        }
+      },
+      "createdAt": "2026-12-02T17:29:49.115Z"
+    }
+  ]
+}

@@ -6,8 +6,8 @@ output, and keep output.grounding. Fixed efforts bill a flat price and reject
 `budget`, so we never send it.
 
 Every run is appended to results/exa_spend.jsonl. Before each create we check
-the ledger for the current EXA_ACCOUNT: warn at 75% of EXA_CREDIT_LIMIT and
-refuse any call that would push spend past EXA_HARD_STOP.
+the ledger for the current EXA_ACCOUNT: warn at EXA_WARN_FRACTION (default 90%)
+of EXA_CREDIT_LIMIT and refuse any call that would push spend past EXA_HARD_STOP.
 """
 
 from __future__ import annotations
@@ -56,8 +56,9 @@ def spent(account: str | None = None) -> float:
 
 
 def check_budget(effort: str) -> None:
-    limit = float(os.environ.get("EXA_CREDIT_LIMIT", "20"))
-    hard = float(os.environ.get("EXA_HARD_STOP", "18"))
+    limit = float(os.environ.get("EXA_CREDIT_LIMIT", "10"))
+    hard = float(os.environ.get("EXA_HARD_STOP", str(limit)))
+    warn = float(os.environ.get("EXA_WARN_FRACTION", "0.9"))
     price = FIXED_PRICE.get(effort, 1.0)
     cur = spent()
     if cur + price > hard:
@@ -66,7 +67,7 @@ def check_budget(effort: str) -> None:
             f"(${price:.3f}) would cross the hard stop ${hard:.2f}. Switch EXA_ACCOUNT/EXA_API_KEY "
             f"or add credits."
         )
-    if cur + price > 0.75 * limit:
+    if cur + price > warn * limit:
         print(
             f"[EXA BUDGET WARNING] account {_account()} at ${cur + price:.2f} of ${limit:.2f} "
             f"after this run. Flag to user: switch account or add credits soon.",
@@ -105,6 +106,19 @@ class ExaResult:
     stop_reason: str | None
     raw: dict[str, Any] = field(repr=False)
     events: list[dict[str, Any]] = field(default_factory=list, repr=False)
+
+
+def fetch_events_for(exa: Exa, run_id: str) -> list[dict[str, Any]]:
+    """All stored events for a run (search_trace text, sources per callId, tool calls). Free to read."""
+    events: list[dict[str, Any]] = []
+    cursor = None
+    while True:
+        page = exa.agent.runs.events.list(run_id, cursor=cursor, limit=100)
+        d = page.model_dump(mode="json", by_alias=True)
+        events.extend(d.get("data") or [])
+        cursor = d.get("nextCursor")
+        if not d.get("hasMore") or not cursor:
+            return events
 
 
 def run_exa_agent(
@@ -150,9 +164,7 @@ def run_exa_agent(
     events: list[dict[str, Any]] = []
     if fetch_events:
         try:
-            ev = exa.agent.runs.events(run.id)
-            data = ev.model_dump(mode="json", by_alias=True) if hasattr(ev, "model_dump") else ev
-            events = data.get("data", data) if isinstance(data, dict) else list(data)
+            events = fetch_events_for(exa, run.id)
         except Exception as e:  # events are trace garnish; never fail the run over them
             events = [{"error": f"events fetch failed: {e}"}]
 

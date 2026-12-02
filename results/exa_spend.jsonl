@@ -1,0 +1,1 @@
+{"ts": "2026-12-02T17:29:50.595107+00:00", "account": "exa-1", "run_id": "agent_run_95482c3c80ed41909d1688d0925011de", "task_id": "smoke-7", "effort": "low", "status": "completed", "cost_usd": 0.025, "cost_raw": {"total": 0.025, "agentCompute": 0.01, "search": 0.015, "emails": 0.0, "phoneNumbers": 0.0, "dataSources": null}}
