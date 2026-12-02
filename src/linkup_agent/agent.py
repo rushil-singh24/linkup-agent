@@ -50,7 +50,9 @@ class EffortConfig:
 EFFORTS: dict[str, EffortConfig] = {
     "low": EffortConfig("claude-haiku-5-5", "low", max_turns=4, max_searches=3, max_fetches=1, max_deep=0,
                         depths=("fast",), result_chars=700, fetch_chars=6000, verify=False, max_tokens=8000),
-    "medium": EffortConfig("claude-sonnet-5-5", "medium", max_turns=10, max_searches=8, max_fetches=5, max_deep=0,
+    # medium tuned 2026-12-02 from measured cost: the unanswerable trap (task 29) spent $0.158 at 10 turns /
+    # 8 searches vs the $0.10 Exa-price cap; normal tasks used <=5 turns and <=2 searches, so they are unaffected.
+    "medium": EffortConfig("claude-sonnet-5-5", "medium", max_turns=7, max_searches=6, max_fetches=4, max_deep=0,
                            depths=("fast", "standard"), result_chars=1200, fetch_chars=15000, verify=False,
                            max_tokens=16000),
     "high": EffortConfig("claude-opus-5-5", "high", max_turns=20, max_searches=20, max_fetches=12, max_deep=3,
