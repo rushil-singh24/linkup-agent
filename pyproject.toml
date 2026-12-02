@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.16.0",
     "exa-py>=2.30.0",
     "httpx>=0.29.0",
     "jsonschema>=4.26.0",
@@ -21,3 +22,6 @@ packages = ["src/linkup_agent"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[project.scripts]
+linkup-agent = "linkup_agent.cli:main"

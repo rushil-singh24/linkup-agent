@@ -1,0 +1,125 @@
+{
+  "query": "Who is the CEO of Datadog and where is it headquartered?",
+  "effort": "low",
+  "model": "claude-haiku-5-5",
+  "answer": "Datadog's CEO is Olivier Pomel (co-founder), and the company is headquartered in New York City, New York, USA.",
+  "data": {
+    "ceo": "Olivier Pomel",
+    "hq_city": "New York City"
+  },
+  "citations": [
+    {
+      "field": "ceo",
+      "url": "https://www.forbes.com/companies/datadog/",
+      "quote": "CEO and Co-Founder \u00b7 Olivier Pomel"
+    },
+    {
+      "field": "hq_city",
+      "url": "https://www.forbes.com/companies/datadog/",
+      "quote": "Headquarters \u00b7 New York, New York \u00b7 Country/Territory \u00b7 United States"
+    }
+  ],
+  "confidence": "high",
+  "unanswerable": false,
+  "trace": {
+    "stop": "submitted",
+    "turns": 2,
+    "repairs": 0,
+    "latency_s": 3.127,
+    "wall_s": 3.142,
+    "tool_calls": [
+      {
+        "tool": "linkup_search",
+        "args": {
+          "q": "Datadog CEO headquarters",
+          "depth": "fast",
+          "outputType": "searchResults"
+        },
+        "cost_usd": 0.005,
+        "latency_s": 1.062,
+        "cached": false,
+        "n_results": 10,
+        "urls": [
+          "https://www.leadnear.com/company/us/datadog",
+          "https://nubiapage.com/datadog-review-2026-login-pricing-app-careers-user-experience-faqs/",
+          "https://www.forbes.com/companies/datadog/",
+          "https://www.indmoney.com/us-stocks/datadog-inc-share-price-ddog",
+          "https://www.datanyze.com/companies/datadog/347393718",
+          "https://www.whobrands.com/companies/datadog",
+          "https://getbeta.io/company/datadog-inc/",
+          "https://www.whobrands.com/companies/datadog/brands",
+          "https://freehire.me/companies/datadog?page=2",
+          "https://salesmotion.io/company-intelligence/datadog"
+        ]
+      }
+    ],
+    "tool_events": [
+      {
+        "turn": 0,
+        "tool": "linkup_search",
+        "input": {
+          "query": "Datadog CEO headquarters",
+          "depth": "fast"
+        },
+        "is_error": false,
+        "latency_s": 1.062,
+        "cached": false
+      },
+      {
+        "turn": 1,
+        "tool": "submit_answer",
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "llm_calls": [
+      {
+        "turn": 0,
+        "model": "claude-haiku-5-5",
+        "latency_s": 0.767,
+        "cached": false,
+        "stop_reason": "tool_use",
+        "tokens": {
+          "input": 4,
+          "output": 82,
+          "cache_read": 0,
+          "cache_write": 1668
+        },
+        "cost_usd": 0.00025
+      },
+      {
+        "turn": 1,
+        "model": "claude-haiku-5-5",
+        "latency_s": 1.298,
+        "cached": false,
+        "stop_reason": "tool_use",
+        "tokens": {
+          "input": 2,
+          "output": 322,
+          "cache_read": 1668,
+          "cache_write": 2549
+        },
+        "cost_usd": 0.000497
+      }
+    ],
+    "n_searches": 1,
+    "n_deep": 0,
+    "n_fetches": 0,
+    "tokens": {
+      "input": 6,
+      "output": 404,
+      "cache_read": 1668,
+      "cache_write": 4217
+    },
+    "cost_usd": {
+      "llm": 0.000746,
+      "linkup": 0.005,
+      "total": 0.005746
+    },
+    "real_spend_usd": {
+      "llm": 0.000746,
+      "linkup": 0.005
+    },
+    "warnings": []
+  }
+}

@@ -24,6 +24,8 @@ from typing import Any
 from dotenv import load_dotenv
 from exa_py import Exa
 
+from . import cache
+
 load_dotenv()
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -106,6 +108,18 @@ class ExaResult:
     stop_reason: str | None
     raw: dict[str, Any] = field(repr=False)
     events: list[dict[str, Any]] = field(default_factory=list, repr=False)
+    cached: bool = False
+
+
+def server_latency(raw: dict) -> float | None:
+    """createdAt -> completedAt from Exa's own timestamps (excludes our polling granularity)."""
+    try:
+        from datetime import datetime as _dt
+        c = _dt.fromisoformat(raw["createdAt"].replace("Z", "+00:00"))
+        d = _dt.fromisoformat(raw["completedAt"].replace("Z", "+00:00"))
+        return round((d - c).total_seconds(), 3)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
 
 
 def fetch_events_for(exa: Exa, run_id: str) -> list[dict[str, Any]]:
@@ -131,21 +145,28 @@ def run_exa_agent(
 ) -> ExaResult:
     if effort not in FIXED_PRICE:
         raise ValueError(f"use a fixed effort for matched comparisons, got {effort!r}")
-    check_budget(effort)
 
-    exa = Exa(api_key=os.environ["EXA_API_KEY"])
     kwargs: dict[str, Any] = {"query": query, "effort": effort}
     if output_schema:
         kwargs["output_schema"] = output_schema
     if input_data:
         kwargs["input"] = {"data": input_data}
 
+    hit = cache.get("exa_agent", kwargs)
+    if hit is not None:  # replay: original latency/cost, no budget check, nothing billed or logged
+        v = hit["value"]
+        return _result(v["raw"], v["events"], effort, hit["latency_s"], v["cost_usd"], cached=True)
+
+    check_budget(effort)
+    exa = Exa(api_key=os.environ["EXA_API_KEY"])
     t0 = time.monotonic()
     run = exa.agent.runs.create(**kwargs)
     finished = exa.agent.runs.poll_until_finished(run.id, poll_interval=3000, timeout_ms=1_800_000)
-    latency = time.monotonic() - t0
+    latency = round(time.monotonic() - t0, 3)
 
     raw = finished.model_dump(mode="json", by_alias=True) if hasattr(finished, "model_dump") else dict(finished)
+    raw["_client_latency_s"] = latency
+    latency = server_latency(raw) or latency  # polling every 3s would add up to 3s of noise
     cost = _cost_total(raw.get("costDollars"))
     if cost is None:
         cost = FIXED_PRICE[effort]  # fixed efforts bill a flat price; fall back to it for the ledger
@@ -168,10 +189,16 @@ def run_exa_agent(
         except Exception as e:  # events are trace garnish; never fail the run over them
             events = [{"error": f"events fetch failed: {e}"}]
 
+    if raw.get("status") == "completed":  # failed/cancelled runs are not cached, so they can be retried
+        cache.put("exa_agent", kwargs, {"raw": raw, "events": events, "cost_usd": cost}, latency, cost)
+    return _result(raw, events, effort, latency, cost, cached=False)
+
+
+def _result(raw: dict, events: list, effort: str, latency: float, cost: float, cached: bool) -> ExaResult:
     status = raw.get("status")
     out = (raw.get("output") or {}) if status == "completed" else {}
     return ExaResult(
-        run_id=run.id,
+        run_id=raw.get("id"),
         status=status,
         effort=effort,
         output_text=out.get("text"),
@@ -182,4 +209,5 @@ def run_exa_agent(
         stop_reason=raw.get("stopReason"),
         raw=raw,
         events=events,
+        cached=cached,
     )
