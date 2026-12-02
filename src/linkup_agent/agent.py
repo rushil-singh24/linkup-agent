@@ -69,6 +69,18 @@ PRICES = {
 }
 SERVER_FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5"}
 MAX_REPAIRS = 2
+# Sonnet 5.5 repeatedly called "fetch" instead of "linkup_fetch" in early runs (tasks 2 and 14, medium);
+# the intent is unambiguous, so route it and record the alias in the trace.
+TOOL_ALIASES = {"fetch": "linkup_fetch", "search": "linkup_search", "web_fetch": "linkup_fetch",
+                "web_search": "linkup_search"}
+
+# Safety net, not a quality lever: per-run $ cap = Exa Agent's fixed price at the same effort.
+# At SOFT_FRACTION of the cap (or the soft timeout) the agent is told to submit; at the cap (or the
+# hard timeout) the loop stops. Limits are tuned so normal runs never reach it; the trace says if it fired.
+COST_CAP = {"low": 0.025, "medium": 0.10, "high": 0.50}
+SOFT_FRACTION = 0.8
+SOFT_TIMEOUT_S = {"low": 60, "medium": 180, "high": 600}
+HARD_TIMEOUT_FACTOR = 1.5
 
 SYSTEM = """You are Linkup Agent, a web research agent. Today is {today}.
 
@@ -207,8 +219,11 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
 
 
 def _run_single(query: str, effort: str, output_schema: dict | None, client: anthropic.Anthropic,
-                tools_factory=None) -> dict:
+                tools_factory=None, cost_cap: float | None = None) -> dict:
     cfg = EFFORTS[effort]
+    cap = COST_CAP[effort] if cost_cap is None else cost_cap
+    soft_t, hard_t = SOFT_TIMEOUT_S[effort], SOFT_TIMEOUT_S[effort] * HARD_TIMEOUT_FACTOR
+    safety: dict[str, Any] = {"cap_usd": cap, "soft_fired": None, "hard_fired": None}
     lt = (tools_factory or LinkupTools)(max_searches=cfg.max_searches, max_fetches=cfg.max_fetches,
                                         max_deep=cfg.max_deep, allowed_depths=list(cfg.depths),
                                         result_chars=cfg.result_chars, fetch_chars=cfg.fetch_chars)
@@ -228,10 +243,31 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
     turn_latency: list[float] = []  # per turn: Claude latency + slowest parallel tool call (original timings)
     nudged = False
 
+    def spent() -> float:
+        return llm_cost + lt.cost_usd
+
+    spent_before_last, nudged_at = 0.0, None
+
     for turn in range(cfg.max_turns + MAX_REPAIRS + 1):
         if turn >= cfg.max_turns and repairs == 0:
             break  # out of turns and no submission is being repaired
-        if turn == cfg.max_turns - 1:
+        elapsed = sum(turn_latency)
+        # predictive: would one more turn like the last one cross the soft line?
+        next_turn = (spent() - spent_before_last) if turn else 0.0
+        over_cost, over_time = spent() >= cap, elapsed >= hard_t
+        if (over_cost or over_time) and nudged_at is not None and turn > nudged_at:
+            # hard stop, but only after the agent has had one turn to answer
+            safety["hard_fired"] = "cost" if over_cost else "time"
+            stop = f"safety_stop_{safety['hard_fired']}"
+            break
+        if safety["soft_fired"] is None and (spent() + next_turn >= SOFT_FRACTION * cap or over_cost
+                                             or elapsed >= soft_t or over_time):
+            safety["soft_fired"] = "cost" if spent() + next_turn >= SOFT_FRACTION * cap or over_cost else "time"
+            nudged_at = turn
+            if messages[-1]["role"] == "user":
+                messages.append({"role": "system", "content": "Budget nearly used: stop researching and call "
+                                                              "submit_answer now with the best answer your evidence supports."})
+        elif turn == cfg.max_turns - 1:
             messages.append({"role": "system", "content": "This is your last turn: call submit_answer now with the "
                                                           "best answer your evidence supports."})
         kwargs: dict[str, Any] = dict(model=cfg.model, max_tokens=cfg.max_tokens, system=system, tools=tool_defs,
@@ -239,6 +275,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
                                       output_config={"effort": cfg.effort}, cache_control={"type": "ephemeral"})
         if cfg.model in SERVER_FALLBACK_MODELS:
             kwargs.update(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+        spent_before_last = spent()
         resp, meta = llm_call(client, kwargs)
         served = resp.model
         tk, c = _usage_cost(served, resp.usage)
@@ -267,13 +304,20 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             continue
 
         def run_tool(b):
-            if b.name == "linkup_search":
+            name = TOOL_ALIASES.get(b.name, b.name)
+            if name != b.name:
+                events.append({"turn": turn, "tool": b.name, "aliased_to": name})
+            if name == "linkup_search":
                 out, err, rec = lt.search(b.input.get("query", ""), b.input.get("depth", cfg.depths[-1]),
                                           b.input.get("include_domains"))
-            elif b.name == "linkup_fetch":
+            elif name == "linkup_fetch":
                 out, err, rec = lt.fetch(b.input.get("url", ""), b.input.get("render_js", False))
-            else:
-                return None
+            elif name == "submit_answer":
+                return None  # handled below
+            else:  # every tool_use must get a tool_result, even a hallucinated tool name
+                events.append({"turn": turn, "tool": b.name, "input": b.input, "is_error": True, "unknown_tool": True})
+                return {"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                        "content": f"Unknown tool '{b.name}'. Available tools: linkup_search, linkup_fetch, submit_answer."}, 0.0
             lat = rec.get("latency_s", 0.0)
             events.append({"turn": turn, "tool": b.name, "input": b.input, "is_error": err,
                            "latency_s": lat, "cached": rec.get("cached")})
@@ -285,6 +329,9 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
         turn_latency[-1] += max((lat for _, lat in results), default=0.0)
 
         submits = [b for b in uses if b.name == "submit_answer"]
+        for extra in submits[:-1]:
+            tool_results.append({"type": "tool_result", "tool_use_id": extra.id, "is_error": True,
+                                 "content": "Ignored: only the last submit_answer in a turn is evaluated."})
         if submits:
             sub = submits[-1].input
             errs, warns = validate_submission(sub, output_schema, lt)
@@ -318,23 +365,24 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             "cost_usd": {"llm": round(llm_cost, 6), "linkup": linkup_cost, "total": round(llm_cost + linkup_cost, 6)},
             "real_spend_usd": {"llm": round(llm_real_cost, 6), "linkup": lt.real_cost_usd},
             "warnings": warnings,
+            "safety": dict(safety, overshoot_usd=round(max(0.0, llm_cost + linkup_cost - cap), 6)),
         },
     }
 
 
 def run_agent(query: str, effort: str = "medium", output_schema: dict | None = None,
               input_data: list[dict] | None = None, max_parallel_rows: int = 4,
-              client: anthropic.Anthropic | None = None, tools_factory=None) -> dict:
+              client: anthropic.Anthropic | None = None, tools_factory=None, cost_cap: float | None = None) -> dict:
     if effort not in EFFORTS:
         raise ValueError(f"effort must be one of {list(EFFORTS)}")
     client = client or anthropic.Anthropic()
     if not input_data:
-        return _run_single(query, effort, output_schema, client, tools_factory)
+        return _run_single(query, effort, output_schema, client, tools_factory, cost_cap)
 
     # input.data: research each row independently (in parallel), then merge.
     def one(row):
         q = f"{query}\n\nRow to research/enrich (use these values to identify the entity):\n{json.dumps(row)}"
-        return _run_single(q, effort, output_schema, client, tools_factory)
+        return _run_single(q, effort, output_schema, client, tools_factory, cost_cap)  # cap applies per row
 
     t0 = time.monotonic()
     with ThreadPoolExecutor(max_workers=max_parallel_rows) as ex:

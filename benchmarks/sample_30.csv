@@ -1,0 +1,31 @@
+id,category,task,output_fields
+1,company,Who is the current CEO of Anthropic and where is the company headquartered?,"ceo, hq_city"
+2,company,What was the size and date of Mistral AI's most recent funding round?,"amount_usd, date"
+3,company,Who founded Perplexity AI and in what year?,"founders, year"
+4,company,Where is Cohere headquartered and who is its CEO?,"ceo, hq_city"
+5,company,What is Exa (exa.ai)'s total disclosed funding and its latest round?,"total_funding, latest_round"
+6,company,"How many employees does Hugging Face have, approximately?",employees
+7,company,Who is the CEO of Datadog and where is it headquartered?,"ceo, hq_city"
+8,company,"What does the startup Linkup (linkup.so) sell, and where is it based?","product, hq_city"
+9,fresh,What is the latest stable release version of Python?,"version, release_date"
+10,fresh,What was Nvidia's revenue in its most recently reported fiscal quarter?,"quarter, revenue_usd"
+11,fresh,Who won the most recent Formula 1 World Drivers' Championship?,"driver, season"
+12,fresh,What is the current federal funds target rate range set by the US Federal Reserve?,"range, decided_on"
+13,fresh,What is the latest Claude model released by Anthropic?,"model, release_date"
+14,fresh,What was the most recent large acquisition announced by Salesforce?,"target, price, announced"
+15,people,"Who is the CFO of Shopify, and where did they work before?","name, previous_employer"
+16,people,Who is the CTO of Stripe?,name
+17,people,Who is the current Chief Scientist at Meta AI (FAIR) or Meta Superintelligence Labs?,name
+18,people,Who is the CEO of Mistral AI and where did they study?,"name, education"
+19,people,Who is the head of the European Central Bank and since when?,"name, since"
+20,finance,"What was Apple's total net sales in its most recent fiscal year, per its 10-K?","fiscal_year, net_sales_usd"
+21,finance,What was Microsoft's operating margin in its most recent fiscal year?,"fiscal_year, operating_margin_pct"
+22,finance,What was Tesla's total automotive deliveries in its most recent reported year?,"year, deliveries"
+23,finance,What is Alphabet's most recently reported quarterly capital expenditure?,"quarter, capex_usd"
+24,finance,What dividend per share did Coca-Cola most recently declare?,"amount_usd, declared"
+25,longtail,Quelle est l'adresse du siège social de Mistral AI selon le registre des entreprises français ?,"address, siren"
+26,longtail,Was ist die Adresse des Hauptsitzes von DeepL in Köln?,address
+27,longtail,"What year was the Paris bakery 'Du Pain et des Idées' founded, and by whom?","year, founder"
+28,longtail,"What is the population of Annecy, France per the latest INSEE figure?","population, year"
+29,unanswerable,What was the exact internal codename of Linkup's first search index in 2023?,codename
+30,unanswerable,"What was the exact headcount of Linkup's engineering team on January 1, 2024?",headcount
