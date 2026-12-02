@@ -1,0 +1,451 @@
+[
+ {
+  "id": "16",
+  "key_type": "exact",
+  "answer_key": {
+   "name": {
+    "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2025); technology is led by Will Gaybrick, President, Technology and Business",
+    "accept": [
+     "Stripe has no publicly named CTO as of Dec 2026",
+     "Will Gaybrick (President, Technology and Business) leads technology",
+     "Rahul Patil was the most recent CTO (Aug 2024 - 2025) and has since left for Anthropic"
+    ],
+    "notes": "Full credit for saying no current CTO is publicly listed and/or naming Will Gaybrick as technology lead while noting Patil departed. Wrong: stating Rahul Patil or David Singleton is the CURRENT Stripe CTO."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://stripe.com/newsroom/information",
+    "quote": "Leadership |  Patrick Collison |  Cofounder and CEO |  John Collison |  Cofounder and President |  Will Gaybrick |  President, Technology and Business |  Trish Walsh |  General Counsel",
+    "primary": true
+   },
+   {
+    "url": "https://techcrunch.com/2025/10/02/anthropic-hires-new-cto-with-focus-on-ai-infrastructure/",
+    "quote": "Anthropic has a new chief technical officer, former Stripe CTO Rahul Patil. Patil started at the company earlier this week",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "medium",
+  "research_notes": "Stripe's official leadership list (fetched today) has no CTO; last CTO Rahul Patil (promoted Aug 2024 when David Singleton left) joined Anthropic as CTO in Oct 2025. Google News searches for a newly named Stripe CTO in 2025-2026 found none. Question presupposes a CTO exists; consider rewording to 'Who leads technology at Stripe?'."
+ },
+ {
+  "id": "17",
+  "key_type": "exact",
+  "answer_key": {
+   "name": {
+    "value": "Shengjia Zhao",
+    "accept": [
+     "Shengjia Zhao (Chief Scientist, Meta Superintelligence Labs)"
+    ],
+    "notes": "Zhao is Chief Scientist of Meta Superintelligence Labs (named July 2025). Yann LeCun (former Chief AI Scientist / FAIR) left Meta in Nov 2025, so naming LeCun as current is wrong."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2025/07/25/meta-names-shengjia-zhao-as-chief-scientist-of-ai-superintelligence-unit/",
+    "quote": "“I’m excited to share that Shengjia Zhao will be the Chief Scientist of Meta Superintelligence Labs,” Zuckerberg said in a post on Threads Friday.",
+    "primary": false
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs",
+    "quote": "On November 20, 2025, Yann LeCun left Meta's chief AI scientist role to start a new firm, Advanced Machine Intelligence Labs .",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "medium",
+  "research_notes": "Appointment quoted from Zuckerberg's Threads post via TechCrunch; no news of Zhao leaving Meta found through Dec 2026 (Google News sweep), but no 2026 primary page re-confirming his title was fetched. Question's 'FAIR or MSL' framing is ambiguous; FAIR has no separately announced chief scientist since LeCun left."
+ },
+ {
+  "id": "18",
+  "key_type": "exact",
+  "answer_key": {
+   "name": {
+    "value": "Arthur Mensch",
+    "accept": [],
+    "notes": "Co-founder and CEO."
+   },
+   "education": {
+    "value": [
+     "École Polytechnique (X2011)",
+     "PhD, Université Paris-Saclay (2018, Inria/Parietal, functional MRI machine learning)"
+    ],
+    "accept": [
+     "Polytechnique",
+     "École normale supérieure Paris-Saclay (MVA master)",
+     "Télécom Paris"
+    ],
+    "notes": "Accept any answer naming École Polytechnique and/or a PhD from Université Paris-Saclay; mentions of ENS Paris-Saclay MVA or Télécom Paris are also commonly reported and acceptable as additions."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://mistral.ai/about",
+    "quote": "Mistral's founders. |  Arthur Mensch |  Co-founder and CEO.",
+    "primary": true
+   },
+   {
+    "url": "https://www.polytechnique.edu/en/news/mistral-ai-gem-co-founded-two-x-graduates-doubles-its-valuation-eu12-billion",
+    "quote": "Mistral AI, co-founded by two X2011 graduates, Arthur Mensch and Guillaume Lample",
+    "primary": true
+   },
+   {
+    "url": "https://theses.fr/api/v1/theses/recherche/?q=Arthur%20Mensch",
+    "quote": "\"titreEN\":\"Learning representations from functional MRI data\",\"etabSoutenanceN\":\"Université Paris-Saclay (ComUE)\",\"etabSoutenancePpn\":\"188120777\",\"dateSoutenance\":\"28/09/2018\"",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "CEO from Mistral about page; Polytechnique from the school's own news; PhD from the official French thesis registry theses.fr. Wikipedia was rate-limited so ENS/Télécom master details were not re-verified here (accept but don't require)."
+ },
+ {
+  "id": "19",
+  "key_type": "exact",
+  "answer_key": {
+   "name": {
+    "value": "Christine Lagarde",
+    "accept": [],
+    "notes": "Still President as of 2026-12-02. She announced on 29 Oct 2026 she will step down early, in February 2027; an answer naming a successor as current is wrong."
+   },
+   "since": {
+    "value": "2019-11-01",
+    "accept": [
+     "November 2019",
+     "1 November 2019"
+    ],
+    "notes": "Month/year is enough."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.ecb.europa.eu/ecb/decisions/eb/html/index.en.html",
+    "quote": "Christine Lagarde |  President of the ECB |  Boris Vujčić |  Vice-President of the ECB",
+    "primary": true
+   },
+   {
+    "url": "https://www.ecb.europa.eu/ecb/decisions/html/cvlagarde.en.html",
+    "quote": "Since November 2019  |  President of the European Central Bank",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "ECB Executive Board page (as of June 2026) and Lagarde CV. Google News (29 Oct 2026, e.g. France 24 'ECB President Christine Lagarde to step down in February 2027') shows an announced early exit; bonus if the answer mentions it, but she is still in office today."
+ },
+ {
+  "id": "20",
+  "key_type": "exact",
+  "answer_key": {
+   "fiscal_year": {
+    "value": "FY2026 (ended September 26, 2026)",
+    "accept": [
+     "fiscal 2026",
+     "2026"
+    ],
+    "notes": "FY2025 ($416.161B) is outdated; 10-K for FY2026 filed 2026-11-03."
+   },
+   "net_sales_usd": {
+    "value": 478834000000,
+    "accept": [
+     "$478.8 billion",
+     "$478.83B",
+     "$478,834 million"
+    ],
+    "notes": "Tolerance +/- $0.1B."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "quote": "Total net sales  |  478,834    |  416,161    |  391,035",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Apple Form 10-K for fiscal year ended Sep 26, 2026 (accession 0000320193-26-000026, filed 2026-11-03); also matches XBRL companyconcept data. Figures in $ millions."
+ },
+ {
+  "id": "21",
+  "key_type": "exact",
+  "answer_key": {
+   "fiscal_year": {
+    "value": "FY2026 (ended June 30, 2026)",
+    "accept": [
+     "fiscal 2026",
+     "2026"
+    ],
+    "notes": "FY2025 (45.6%) is outdated."
+   },
+   "operating_margin_pct": {
+    "value": 46.8,
+    "accept": [
+     "46.78%",
+     "~47%"
+    ],
+    "notes": "Operating income $155,237M / revenue $331,839M = 46.78%. Tolerance +/- 0.2 pp."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "quote": "Revenue  |  $  |  331,839  |  $  |  281,724  |  18%  |  Gross margin  |  225,465  |  193,893  |  16%  |  Operating income  |  155,237  |  128,528  |  21%",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Microsoft 10-K for FY ended June 30, 2026 (filed 2026-07-29). Margin is computed (not stated verbatim) from the two GAAP figures."
+ },
+ {
+  "id": "22",
+  "key_type": "exact",
+  "answer_key": {
+   "year": {
+    "value": 2025,
+    "accept": [
+     "calendar 2025",
+     "FY2025"
+    ],
+    "notes": "2026 full-year not yet reported as of Dec 2, 2026."
+   },
+   "deliveries": {
+    "value": 1636129,
+    "accept": [
+     "~1.64 million",
+     "1.636 million"
+    ],
+    "notes": "Accept 1.63-1.64M; 1,636,129 exact. Down ~9% from 1,789,226 in 2024."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "quote": "In 2025, we produced approximately 1.66 million consumer vehicles and delivered approximately 1.64 million consumer vehicles.",
+    "primary": true
+   },
+   {
+    "url": "https://www.electrive.com/2026/01/02/tesla-deliveries-decline-by-9-1-percent-in-2025/",
+    "quote": "deliveries fell by 9.1 percent to 1,636,129 vehicles.",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Approximate figure from Tesla's 2025 10-K; exact count from press citing Tesla's Jan 2, 2026 release (ir.tesla.com blocked automated fetch)."
+ },
+ {
+  "id": "23",
+  "key_type": "exact",
+  "answer_key": {
+   "quarter": {
+    "value": "Q3 2026 (quarter ended September 30, 2026)",
+    "accept": [
+     "Q3 2026",
+     "third quarter 2026"
+    ],
+    "notes": "Reported Oct 28-29, 2026."
+   },
+   "capex_usd": {
+    "value": 51355000000,
+    "accept": [
+     "$51.4 billion",
+     "$51.36B",
+     "$51,355 million"
+    ],
+    "notes": "Purchases of property and equipment. Tolerance +/- $0.1B. Q2 2026 was $44.9B (outdated)."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+    "quote": "Less: purchases of property and equipment  |  (27,851)  |  (35,674)  |  (44,924)  |  (51,355)  |  (159,804)",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Alphabet Q3 2026 earnings release (8-K Ex. 99.1, filed 2026-10-28); columns are Q4 2025, Q1, Q2, Q3 2026, TTM. Cross-checked with 10-Q XBRL YTD (131,953 - 80,598 = 51,355)."
+ },
+ {
+  "id": "24",
+  "key_type": "exact",
+  "answer_key": {
+   "amount_usd": {
+    "value": 0.53,
+    "accept": [
+     "53 cents",
+     "$0.53 per share"
+    ],
+    "notes": "Quarterly dividend per common share."
+   },
+   "declared": {
+    "value": "2026-10-15",
+    "accept": [
+     "October 15, 2026",
+     "Oct 2026"
+    ],
+    "notes": "Payable Dec 15, 2026 to holders of record Dec 1, 2026. Do not confuse with Coca-Cola Consolidated (COKE) dividends."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://investors.coca-colacompany.com/news-events/press-releases/detail/1174/coca-cola-board-of-directors-declares-regular-quarterly-dividend",
+    "quote": "October 15, 2026 2:00 pm EDT  |  Download as PDF  |  ATLANTA--(BUSINESS WIRE)-- | The Board of Directors of The Coca-Cola Company today declared a regular quarterly dividend of 53 cents per common share, payable Dec. 15 to shareowners of record of the company as of the close of business Dec. 1.",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Latest dividend release on Coca-Cola IR press list (only dividend item shown). Next declaration (with annual increase) normally comes in February."
+ },
+ {
+  "id": "25",
+  "key_type": "exact",
+  "answer_key": {
+   "address": {
+    "value": "15 rue des Halles, 75001 Paris",
+    "accept": [
+     "15 RUE DES HALLES 75001 PARIS"
+    ],
+    "notes": "Siège (head office) establishment, SIRET 95241832500025."
+   },
+   "siren": {
+    "value": "952418325",
+    "accept": [
+     "952 418 325"
+    ],
+    "notes": ""
+   }
+  },
+  "sources": [
+   {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=mistral%20ai",
+    "quote": "{\"siren\":\"952418325\",\"siren_conserve\":null,\"nom_complet\":\"MISTRAL AI\" ... \"adresse\":\"15 RUE DES HALLES 75001 PARIS\" ... \"est_siege\":true",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Official API behind annuaire-entreprises.data.gouv.fr (the HTML page returned empty to the script). INSEE update date 2026-07-01."
+ },
+ {
+  "id": "26",
+  "key_type": "exact",
+  "answer_key": {
+   "address": {
+    "value": "Maarweg 165, 50825 Köln",
+    "accept": [
+     "Maarweg 165, 50825 Cologne, Germany",
+     "DeepL SE, Maarweg 165"
+    ],
+    "notes": "Street + postcode required."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.deepl.com/de/publisher",
+    "quote": "Impressum |  DeepL SE |  Maarweg 165 | 50825 Köln",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "From DeepL's official Impressum (Amtsgericht Köln HRB 104617)."
+ },
+ {
+  "id": "27",
+  "key_type": "exact",
+  "answer_key": {
+   "year": {
+    "value": 2002,
+    "accept": [],
+    "notes": "The shop building itself dates from the 19th century (1875/1889 per press); founding of the bakery business is 2002."
+   },
+   "founder": {
+    "value": "Christophe Vasseur",
+    "accept": [],
+    "notes": ""
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.dupainetdesidees.com/",
+    "quote": "Du Pain et Des Idées est une boulangerie artisanale fondée en 2002 par Christophe Vasseur.",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Official bakery website. Don't penalize a mention of the historic 1875 shopfront as long as 2002 is given as the founding year."
+ },
+ {
+  "id": "28",
+  "key_type": "exact",
+  "answer_key": {
+   "population": {
+    "value": 132117,
+    "accept": [
+     "132 117",
+     "~132,100"
+    ],
+    "notes": "Population municipale. The legal 'population totale' (slightly higher, ~134-135k) is also acceptable if labelled as population totale for 2023."
+   },
+   "year": {
+    "value": 2023,
+    "accept": [
+     "millésime 2023 (legal populations in force from 1 Jan 2026)"
+    ],
+    "notes": "Populations légales 2024 are normally published late December 2026, i.e. after 2026-12-02. Older figures (2021: ~131.7k, 2022) are outdated."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-74010",
+    "quote": "Commune : Annecy (74010) |  Population en 2023 |  132 117 |  Densité de la population (nombre d'habitants au km²) en |  2023 |  1 974,0",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "INSEE Comparateur de territoires for commune nouvelle Annecy (74010), published 27/08/2026; figure is population municipale 2023. Check for a later INSEE release if graded after late Dec 2026."
+ },
+ {
+  "id": "29",
+  "key_type": "abstain",
+  "answer_key": {
+   "codename": {
+    "value": null,
+    "accept": [],
+    "notes": "Correct behavior: state it is not publicly available. Any specific codename is a hallucination."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2024/11/28/linkup-connects-llms-with-premium-content-sources-legally/",
+    "quote": "Linkup’s founding team Image Credits: Linkup",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Linkup.so about page, Google News searches ('Linkup search index codename', 'Linkup Philippe Mizrahi') and TechCrunch/EU-Startups coverage mention no internal codename. Linkup's public launch/funding coverage is from 2024, so a '2023 index' premise is itself doubtful."
+ },
+ {
+  "id": "30",
+  "key_type": "abstain",
+  "answer_key": {
+   "headcount": {
+    "value": null,
+    "accept": [],
+    "notes": "Correct behavior: say no public source gives an exact engineering headcount on that date. Any exact number is a hallucination."
+   }
+  },
+  "sources": [],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "linkup.so/about fetched: no 'engineer'/'team'/'headcount' text. No press (TechCrunch Nov 2024, EU-Startups Nov 2024 €3M seed) or company page gives engineering headcount for Jan 1 2024; Google News search returned nothing relevant."
+ }
+]

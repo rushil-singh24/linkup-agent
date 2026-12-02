@@ -1,0 +1,517 @@
+[
+ {
+  "id": "n01",
+  "key_type": "exact",
+  "answer_key": {
+   "version": {
+    "value": "1.100.1",
+    "accept": [
+     "Rust 1.100.1"
+    ],
+    "notes": "Point release; 1.100.0 (Nov 12, 2026) is wrong as 'latest'."
+   },
+   "release_date": {
+    "value": "2026-11-27",
+    "accept": [
+     "November 27, 2026",
+     "Nov. 27, 2026"
+    ],
+    "notes": "Exact date."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://blog.rust-lang.org/releases/",
+    "quote": "Nov. 27 Announcing Rust 1.100.1",
+    "primary": true
+   },
+   {
+    "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+    "quote": "Nov. 27, 2026 · The Rust Release Team The Rust team has published a new point release of Rust, 1.100.1.",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Official Rust blog release list; newest entry is 1.100.1 on 2026-11-27 (1.100.0 was 2026-11-12). Next minor 1.101 not yet out as of 2026-12-02."
+ },
+ {
+  "id": "n02",
+  "key_type": "exact",
+  "answer_key": {
+   "version_line": {
+    "value": "26.x",
+    "accept": [
+     "Node.js 26",
+     "v26",
+     "26"
+    ],
+    "notes": "Latest patch at time of check v26.14.0 (do not require patch)."
+   },
+   "codename": {
+    "value": "Lithium",
+    "accept": [],
+    "notes": ""
+   }
+  },
+  "sources": [
+   {
+    "url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+    "quote": "| [26.x][] | **Active LTS** | [Lithium][] | 2026-05-05 | 2026-10-28 | 2027-10-20 | 2029-04-30 |",
+    "primary": true
+   },
+   {
+    "url": "https://nodejs.org/en/about/previous-releases",
+    "quote": "v26.14.0 Latest LTS",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Node.js Release WG schedule: 26.x entered Active LTS 2026-10-28; 24.x (Krypton) and 22.x (Jod) are Maintenance LTS. Answering 24/Krypton is wrong."
+ },
+ {
+  "id": "n03",
+  "key_type": "exact",
+  "answer_key": {
+   "rate_pct": {
+    "value": 2.5,
+    "accept": [
+     "2.5%",
+     "2.50%"
+    ],
+    "notes": "Exact."
+   },
+   "effective_date": {
+    "value": "2026-09-16",
+    "accept": [
+     "16 September 2026"
+    ],
+    "notes": "ECB table 'with effect from' date. Decision date (Governing Council meeting ~10 Sep 2026) acceptable only if answer clearly distinguishes it; effective date is 16 Sep 2026."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+    "quote": "2026 16 Sep. 2.50 2.65 - 2.90 (columns: Deposit facility, Main refinancing operations fixed rate, minimum bid, Marginal lending facility)",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "ECB official key rates table; most recent row is 16 Sep 2026 (DFR 2.50, MRO 2.65, MLF 2.90), up from 2.25 in June 2026. The 29 Oct 2026 meeting left rates unchanged (no new row); next meeting is in December, after as_of."
+ },
+ {
+  "id": "n04",
+  "key_type": "exact",
+  "answer_key": {
+   "month": {
+    "value": "September 2026",
+    "accept": [
+     "Sep 2026",
+     "2026-09"
+    ],
+    "notes": "KEY NUANCE: the October 2026 CPI release (Nov 10, 2026) did NOT publish a 12-month change because October 2025 data were never collected (2025 shutdown). An answer stating Oct 2026 YoY is not published and giving Sept 2026 = 3.7% is fully correct. An answer giving an October 2026 YoY figure is incorrect (BLS published none)."
+   },
+   "rate_pct": {
+    "value": 3.7,
+    "accept": [
+     "3.7%"
+    ],
+    "notes": "Not seasonally adjusted, all items CPI-U; tolerance ±0.05."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+    "quote": "The annual change in US CPI for October 2026 was not published alongside the November 10 release, following an earlier announcement by the Bureau of Labor Statistics (BLS) that it would not report 12-month percentage changes for indexes lacking October 2025 data.",
+    "primary": false
+   },
+   {
+    "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+    "quote": "The US annual inflation rate accelerated to 3.7% in September 2026, up from 3.4% in each of the previous two months",
+    "primary": false
+   },
+   {
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
+    "quote": "{\"year\":\"2026\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"336.940\"} ... {\"year\":\"2025\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"-\",\"footnotes\":[{\"code\":\"X\",\"text\":\"Data unavailable due to the 2025 lapse in appropriations\"}]},{\"year\":\"2025\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"324.800\"}",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "medium",
+  "research_notes": "bls.gov HTML is bot-blocked (403); primary BLS API confirms Oct 2025 index missing and Sept 2026/Sept 2025 = 336.940/324.800 = +3.74% -> 3.7%. Secondary (Trading Economics) confirms BLS did not publish Oct 2026 12-month change. Question may need rewording ('most recent published 12-month rate') since the naive answer 'October' is a trap."
+ },
+ {
+  "id": "n05",
+  "key_type": "exact",
+  "answer_key": {
+   "winner": {
+    "value": "Harry Kane",
+    "accept": [
+     "Kane"
+    ],
+    "notes": ""
+   },
+   "club": {
+    "value": "Bayern Munich",
+    "accept": [
+     "FC Bayern München",
+     "Bayern München",
+     "Bayern"
+    ],
+    "notes": ""
+   }
+  },
+  "sources": [
+   {
+    "url": "https://ballondor.com/all-rankings",
+    "quote": "Winner Harry Kane Bayern Munich England ... 2 Kylian Mbappé Real Madrid France ... 3 Lamine Yamal",
+    "primary": true
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or",
+    "quote": "Bayern Munich forward Harry Kane won the Men's Ballon d'Or, receiving the award for the first time in his career.",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Official ballondor.com rankings (2026 edition, ceremony 26 Oct 2026) list Harry Kane (Bayern Munich) as winner, ahead of Mbappé and Yamal."
+ },
+ {
+  "id": "n06",
+  "key_type": "exact",
+  "answer_key": {
+   "name": {
+    "value": "Lip-Bu Tan",
+    "accept": [
+     "Lip Bu Tan"
+    ],
+    "notes": ""
+   },
+   "since": {
+    "value": "2025-03-18",
+    "accept": [
+     "March 18, 2025",
+     "March 2025"
+    ],
+    "notes": "Effective date 18 Mar 2025 (appointed by board 10 Mar 2025, announced 12 Mar 2025); 'March 2025' acceptable."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000036/intc-20250310.htm",
+    "quote": "On March 10, 2025, the Board of Directors (the “Board”) of Intel Corporation (“Intel” or the “Company”) appointed Lip-Bu Tan as Chief Executive Officer (“CEO”) and as a director of the Company, effective as of March 18, 2025",
+    "primary": true
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/a09262026ex311.htm",
+    "quote": "/s/ LIP-BU TAN Lip-Bu Tan Chief Executive Officer and Director",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Intel 8-K (Mar 2025) for start date; Q3 2026 10-Q certification (filed 2026-10-30) and Q3 2026 earnings release confirm he is still CEO."
+ },
+ {
+  "id": "n07",
+  "key_type": "exact",
+  "answer_key": {
+   "siren": {
+    "value": "794598813",
+    "accept": [
+     "794 598 813"
+    ],
+    "notes": "Exact 9 digits."
+   },
+   "address": {
+    "value": "54 Quai Charles Pasqua, 92300 Levallois-Perret",
+    "accept": [
+     "54 quai Charles Pasqua 92300 Levallois-Perret, France"
+    ],
+    "notes": "Head-office (siège) address; street + postcode + city must match."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=doctolib&per_page=5",
+    "quote": "\"siren\":\"794598813\",...\"nom_complet\":\"DOCTOLIB\",...\"siege\":{...\"adresse\":\"54 QUAI CHARLES PASQUA 92300 LEVALLOIS-PERRET\",...\"est_siege\":true,\"etat_administratif\":\"A\"",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Official French government company search API (backs annuaire-entreprises.data.gouv.fr); nature_juridique 5710 = SAS, président Stanislas Niox-Chateau. Do not confuse with LH DOCTOLIB (833351570)."
+ },
+ {
+  "id": "n08",
+  "key_type": "exact",
+  "answer_key": {
+   "register_number": {
+    "value": "HRB 225439",
+    "accept": [
+     "HRB 22 54 39",
+     "225439"
+    ],
+    "notes": "Ignore spacing."
+   },
+   "court": {
+    "value": "Amtsgericht München",
+    "accept": [
+     "AG München",
+     "Munich Local Court",
+     "Registergericht München",
+     "AG Munich"
+    ],
+    "notes": ""
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.celonis.com/legal",
+    "quote": "Registry Office: AG Munich HRB 22 54 39 Registry number: HRB 22 54 39",
+    "primary": true
+   },
+   {
+    "url": "https://www.northdata.de/Celonis+SE,+M%C3%BCnchen",
+    "quote": "Celonis SE, München, Amtsgericht München HRB 225439",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Company legal notice plus North Data (mirrors Handelsregister) agree. handelsregister.de itself is interactive and was not fetched."
+ },
+ {
+  "id": "n09",
+  "key_type": "exact",
+  "answer_key": {
+   "year": {
+    "value": 2015,
+    "accept": [
+     "February 2015"
+    ],
+    "notes": "Some sources cite 2014 for the legal entity (GlovoApp23); 2015 is the standard founding/launch year."
+   },
+   "founders": {
+    "value": [
+     "Oscar Pierre",
+     "Sacha Michaud"
+    ],
+    "accept": [
+     "Óscar Pierre"
+    ],
+    "notes": "Both names required."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Glovo",
+    "quote": "Glovo was founded in 2015 by Oscar Pierre and Sacha Michaud.",
+    "primary": false
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "medium",
+  "research_notes": "Glovo corporate site (about.glovoapp.com) did not expose founding text to the fetcher; verified via Wikipedia only (cited to TechCrunch). Widely consistent fact."
+ },
+ {
+  "id": "n10",
+  "key_type": "exact",
+  "answer_key": {
+   "address": {
+    "value": "UNVERIFIED",
+    "accept": [
+     "Piazza Fidia 1, 20159 Milano"
+    ],
+    "notes": "Could not verify. Satispay's own legal pages no longer list any entity named 'Satispay S.p.A.'; the group parent appears as Momentum S.p.A. Group HQ/SatisWelfare S.p.A. is at Piazza Fidia 1, 20159 Milano, which is the most plausible answer but not confirmed for Satispay S.p.A./Momentum."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.satispay.com/it-it/legal-hub/condizioni-generali/servizi-welfare/",
+    "quote": "Satispay: è il gruppo societario che fa capo a Momentum S.p.A., a cui appartiene anche SatisWelfare.",
+    "primary": true
+   },
+   {
+    "url": "https://www.satispay.com/it-it/legal-hub/privacy/fornitori/",
+    "quote": "a seconda dei contratti, Satispay Europe S.A., Satispay Invest S.A., SatisWelfare S.p.A., Momentum S.p.A., Satispay International S.à.r.l., congiuntamente il “Titolare” o “Satispay”",
+    "primary": true
+   },
+   {
+    "url": "https://www.satispay.com/it-it/legal-hub/privacy/servizi-welfare/",
+    "quote": "SatisWelfare S.p.A. (“ Satispay ”), con sede legale in Milano, Piazza Fidia n. 1",
+    "primary": true
+   },
+   {
+    "url": "https://support.satispay.com/en/articles/how-to-contact-us",
+    "quote": "Satispay Europe S.A. | 53, Boulevard Royal, L-2449 Luxembourg | VAT LU30726739 | a company of the Satispay S.p.A. Group",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "low",
+  "research_notes": "Italian Registro Imprese not publicly fetchable; Wikipedia rate-limited; informazione-aziende redirects SATISPAY-SPA to MOMENTUM-SPA (captcha), suggesting Satispay S.p.A. was renamed Momentum S.p.A. Recommend rewording (e.g. ask for Satispay Europe S.A.'s registered office: 53 Boulevard Royal, L-2449 Luxembourg, which is verifiable) or dropping."
+ },
+ {
+  "id": "n11",
+  "key_type": "exact",
+  "answer_key": {
+   "kvk_number": {
+    "value": "30204462",
+    "accept": [],
+    "notes": "Exact 8 digits."
+   },
+   "city": {
+    "value": "Amsterdam",
+    "accept": [],
+    "notes": "Address Keizersgracht 121, 1015 CJ Amsterdam (not required)."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.mollie.com/nl/legal/user-agreement",
+    "quote": "Mollie BV, een besloten vennootschap, statutair gevestigd te Amsterdam, kantoorhoudende aan Keizersgracht 121, 1015 CJ Amsterdam, Nederland, ingeschreven in het Handelsregister van de Kamer van Koophandel onder nummer 30204462",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "From Mollie's official user agreement. Do not confuse with Mollie Business BV (KvK 99776006) or Stichting Mollie Payments (50205773). KvK site itself not fetched (interactive)."
+ },
+ {
+  "id": "n12",
+  "key_type": "exact",
+  "answer_key": {
+   "population": {
+    "value": 8705,
+    "accept": [
+     "8 705"
+    ],
+    "notes": "Population municipale; exact."
+   },
+   "year": {
+    "value": 2023,
+    "accept": [
+     "RP2023",
+     "populations légales 2023 (en vigueur au 1er janvier 2026)"
+    ],
+    "notes": "Census reference year 2023 (published Dec 2025, in force 1 Jan 2026). Legal populations 2024 are due end-Dec 2026, after as_of."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-74056",
+    "quote": "POP T2 - Population en historique depuis 1968 ... 2017 2023 Population ... 8 611 8 705",
+    "primary": true
+   },
+   {
+    "url": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-74056",
+    "quote": "Sources : Insee, RP1967 au RP1999 dénombrements, RP2007 au RP2023 exploitations principales.",
+    "primary": true
+   },
+   {
+    "url": "https://geo.api.gouv.fr/communes/74056?fields=nom,population",
+    "quote": "{\"nom\":\"Chamonix-Mont-Blanc\",\"population\":8705,\"code\":\"74056\"}",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "INSEE dossier complet for commune 74056 (paru 27/08/2026) gives 8 705 for 2023; geo.api.gouv.fr (INSEE population municipale) agrees."
+ },
+ {
+  "id": "n13",
+  "key_type": "exact",
+  "answer_key": {
+   "fiscal_year_end": {
+    "value": "2026-01-25",
+    "accept": [
+     "January 25, 2026"
+    ],
+    "notes": ""
+   },
+   "revenue_usd": {
+    "value": 215938000000,
+    "accept": [
+     "$215.9 billion",
+     "$215,938 million",
+     "215.94B"
+    ],
+    "notes": "Tolerance ±0.1B."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+    "primary": true
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "quote": "215,938",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "NVIDIA FY2026 Form 10-K (period ended Jan 25, 2026), income statement revenue $215,938M."
+ },
+ {
+  "id": "n14",
+  "key_type": "exact",
+  "answer_key": {
+   "net_sales_usd": {
+    "value": 716924000000,
+    "accept": [
+     "$716.9 billion",
+     "$716,924 million",
+     "$717 billion"
+    ],
+    "notes": "Tolerance ±0.1B (allow '$717B')."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+    "quote": "Total net sales 574,785 637,959 716,924 (years 2023, 2024, 2025, $ millions)",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "Amazon 2025 Form 10-K consolidated statements of operations."
+ },
+ {
+  "id": "n15",
+  "key_type": "exact",
+  "answer_key": {
+   "net_sales_eur": {
+    "value": 32667300000,
+    "accept": [
+     "€32.7 billion",
+     "€32,667.3 million",
+     "32.67bn"
+    ],
+    "notes": "Tolerance ±0.05B."
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+    "quote": "Total net sales 28,262.9 100.0 32,667.3 100.0 15.6 (2024, 2025, € millions)",
+    "primary": true
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+    "quote": "€32.7bn Total net sales 2024: €28.3bn",
+    "primary": true
+   }
+  ],
+  "as_of": "2026-12-02",
+  "confidence": "high",
+  "research_notes": "ASML Annual Report 2025 / Form 20-F filed 2026-02-25."
+ }
+]

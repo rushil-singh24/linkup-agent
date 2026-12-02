@@ -1,0 +1,794 @@
+[
+ {
+  "id": "1",
+  "url": "https://en.wikipedia.org/wiki/Anthropic",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "1",
+  "url": "https://en.wikipedia.org/wiki/Anthropic",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "1",
+  "url": "https://www.anthropic.com/legal/privacy",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "1",
+  "url": "https://www.anthropic.com/company",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "2",
+  "url": "https://mistral.ai/news",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "2",
+  "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "3",
+  "url": "https://en.wikipedia.org/wiki/Perplexity_AI",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "4",
+  "url": "https://cohere.com/about",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "4",
+  "url": "https://cohere.com/about",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "4",
+  "url": "https://en.wikipedia.org/wiki/Cohere",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "4",
+  "url": "https://en.wikipedia.org/wiki/Cohere",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "5",
+  "url": "https://exa.ai/blog/announcing-series-c",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "5",
+  "url": "https://exa.ai/blog/announcing-series-b",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "5",
+  "url": "https://exa.ai/blog",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "5",
+  "url": "https://exa.ai/about",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "6",
+  "url": "https://en.m.wikipedia.org/wiki/Hugging_Face",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "6",
+  "url": "https://en.m.wikipedia.org/wiki/Hugging_Face",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "7",
+  "url": "https://www.datadoghq.com/about/leadership/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "7",
+  "url": "https://en.wikipedia.org/wiki/Datadog",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "8",
+  "url": "https://www.linkup.so/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "8",
+  "url": "https://www.linkup.so/contact",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "8",
+  "url": "https://www.linkup.so/privacy-policy",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "9",
+  "url": "https://www.python.org/downloads/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "9",
+  "url": "https://www.python.org/downloads/release/python-3152/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "10",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "11",
+  "url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "11",
+  "url": "https://www.formula1.com/en/drivers/kimi-antonelli",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "12",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "12",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "13",
+  "url": "https://www.anthropic.com/news",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "13",
+  "url": "https://platform.claude.com/docs/en/models/overview",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "14",
+  "url": "https://www.salesforce.com/news/press-releases/2026/10/20/salesforce-signs-definitive-agreement-to-acquire-braze/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "14",
+  "url": "https://www.salesforce.com/news/press-releases/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "15",
+  "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000011/shop-20251231.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "15",
+  "url": "https://www.shopify.com/investors",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "16",
+  "url": "https://stripe.com/newsroom/information",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "16",
+  "url": "https://techcrunch.com/2025/10/02/anthropic-hires-new-cto-with-focus-on-ai-infrastructure/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "17",
+  "url": "https://techcrunch.com/2025/07/25/meta-names-shengjia-zhao-as-chief-scientist-of-ai-superintelligence-unit/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "17",
+  "url": "https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "18",
+  "url": "https://mistral.ai/about",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "18",
+  "url": "https://www.polytechnique.edu/en/news/mistral-ai-gem-co-founded-two-x-graduates-doubles-its-valuation-eu12-billion",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "18",
+  "url": "https://theses.fr/api/v1/theses/recherche/?q=Arthur%20Mensch",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "19",
+  "url": "https://www.ecb.europa.eu/ecb/decisions/eb/html/index.en.html",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "19",
+  "url": "https://www.ecb.europa.eu/ecb/decisions/html/cvlagarde.en.html",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "20",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "21",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "22",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "22",
+  "url": "https://www.electrive.com/2026/01/02/tesla-deliveries-decline-by-9-1-percent-in-2025/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "23",
+  "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "24",
+  "url": "https://investors.coca-colacompany.com/news-events/press-releases/detail/1174/coca-cola-board-of-directors-declares-regular-quarterly-dividend",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "25",
+  "url": "https://recherche-entreprises.api.gouv.fr/search?q=mistral%20ai",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "26",
+  "url": "https://www.deepl.com/de/publisher",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "27",
+  "url": "https://www.dupainetdesidees.com/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "28",
+  "url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-74010",
+  "status": "500",
+  "found": false
+ },
+ {
+  "id": "29",
+  "url": "https://techcrunch.com/2024/11/28/linkup-connects-llms-with-premium-content-sources-legally/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n01",
+  "url": "https://blog.rust-lang.org/releases/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n01",
+  "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n02",
+  "url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n02",
+  "url": "https://nodejs.org/en/about/previous-releases",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n03",
+  "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n04",
+  "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n04",
+  "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n04",
+  "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n05",
+  "url": "https://ballondor.com/all-rankings",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n05",
+  "url": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n06",
+  "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000036/intc-20250310.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n06",
+  "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/a09262026ex311.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n07",
+  "url": "https://recherche-entreprises.api.gouv.fr/search?q=doctolib&per_page=5",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n08",
+  "url": "https://www.celonis.com/legal",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n08",
+  "url": "https://www.northdata.de/Celonis+SE,+M%C3%BCnchen",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n09",
+  "url": "https://en.wikipedia.org/wiki/Glovo",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n10",
+  "url": "https://www.satispay.com/it-it/legal-hub/condizioni-generali/servizi-welfare/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n10",
+  "url": "https://www.satispay.com/it-it/legal-hub/privacy/fornitori/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n10",
+  "url": "https://www.satispay.com/it-it/legal-hub/privacy/servizi-welfare/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n10",
+  "url": "https://support.satispay.com/en/articles/how-to-contact-us",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n11",
+  "url": "https://www.mollie.com/nl/legal/user-agreement",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n12",
+  "url": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-74056",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n12",
+  "url": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-74056",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n12",
+  "url": "https://geo.api.gouv.fr/communes/74056?fields=nom,population",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n13",
+  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n13",
+  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n14",
+  "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n15",
+  "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n15",
+  "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n16",
+  "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n17",
+  "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n17",
+  "url": "https://www.microsoft.com/en-us/investor/dividends-and-stock-history",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n17",
+  "url": "https://news.microsoft.com/source/?s=dividend",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n18",
+  "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/snow-20261127.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n18",
+  "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/exhibit991-prfinal.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n19",
+  "url": "https://www.sec.gov/Archives/edgar/data/829224/000119312524200724/d848513d8k.htm",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n19",
+  "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000154/sbux-09272026xearningsrele.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n20",
+  "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018724000053/exhibit991-pressreleasesep.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n20",
+  "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000184/q1fy27exhibit991er.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n21",
+  "url": "https://elevenlabs.io/blog/series-d",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n21",
+  "url": "https://en.wikipedia.org/wiki/ElevenLabs",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n21",
+  "url": "https://elevenlabs.io/blog",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n22",
+  "url": "https://en.wikipedia.org/wiki/Hugging_Face",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n22",
+  "url": "https://en.wikipedia.org/wiki/Hugging_Face",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n22",
+  "url": "https://huggingface.co/privacy",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n23",
+  "url": "https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n23",
+  "url": "https://www.sec.gov/Archives/edgar/data/1866692/000119312526422944/d446234dex991.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n23",
+  "url": "https://www.wired.com/story/openai-reorg-greg-brockman-product/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n24",
+  "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n25",
+  "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n25",
+  "url": "https://en.wikipedia.org/wiki/Anthropic",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row0",
+  "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/spot-20251231xexx121.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row0",
+  "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/spot-20251231xexx122.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row0",
+  "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126035575/ef20081361_6k.htm",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row0",
+  "url": "https://www.spotify.com/us/about-us/contact/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row1",
+  "url": "https://www.klarna.com/international/press/klarna-reports-third-quarter-2026-results/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row1",
+  "url": "https://www.klarna.com/international/about-us/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row1",
+  "url": "https://en.wikipedia.org/wiki/Klarna",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row2",
+  "url": "https://investors.adyen.com/",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n28/row2",
+  "url": "https://www.adyen.com/about",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row2",
+  "url": "https://en.wikipedia.org/wiki/Adyen",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row3",
+  "url": "https://www.celonis.com/news/press/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row3",
+  "url": "https://www.celonis.com/news/press/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row4",
+  "url": "https://news.google.com/rss/search?q=Revolut+CEO+Storonsky+when:30d&hl=en-GB&gl=GB&ceid=GB:en",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n28/row4",
+  "url": "https://find-and-update.company-information.service.gov.uk/company/08804411",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n28/row4",
+  "url": "https://www.linkedin.com/company/revolut",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row0",
+  "url": "https://recherche-entreprises.api.gouv.fr/search?q=doctolib&per_page=1",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row0",
+  "url": "https://www.linkedin.com/company/doctolib",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row1",
+  "url": "https://www.personio.com/about-personio/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row1",
+  "url": "https://www.linkedin.com/company/personio",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row2",
+  "url": "https://wise.com/gb/about/our-story",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row2",
+  "url": "https://www.linkedin.com/company/wiseaccount",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row3",
+  "url": "https://www.allabolag.se/5590158894",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row3",
+  "url": "https://www.allabolag.se/what/northvolt%20ab",
+  "status": "200",
+  "found": false
+ },
+ {
+  "id": "n29/row3",
+  "url": "https://voltchronicle.com/northvolt/",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row4",
+  "url": "https://www.linkedin.com/company/qonto",
+  "status": "200",
+  "found": true
+ },
+ {
+  "id": "n29/row4",
+  "url": "https://qonto.com/en/about",
+  "status": "200",
+  "found": true
+ }
+]
