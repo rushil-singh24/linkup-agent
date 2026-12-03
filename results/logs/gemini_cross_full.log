@@ -1,0 +1,44 @@
+[score linkup-low]    6 1.0 {'employees': 'correct'}
+[score linkup-low]   30 1.0 {'headcount': 'correct'}
+[score linkup-low]  n22 1.0 {'hq_city': 'correct', 'founders': 'correct'}
+[score linkup-low]  n27 1.0 {'channel_name': 'correct'}
+[score linkup-low]  l01 0.0 0
+[score linkup-low]  l03 0.0 0
+/Users/rushil.singh/linkup-agent/results/bench/linkup-low/scores_gemini.jsonl
+[score exa-low]    6 0.0 {'employees': 'incorrect'}
+[score exa-low]   30 0.0 {'headcount': 'incorrect'}
+[score exa-low]  n22 0.5 {'hq_city': 'incorrect', 'founders': 'correct'}
+[score exa-low]  n27 0.0 {'channel_name': 'incorrect'}
+[score exa-low]  l01 0.8 4
+[score exa-low]  l03 0.6667 2
+/Users/rushil.singh/linkup-agent/results/bench/exa-low/scores_gemini.jsonl
+[score linkup-medium]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[score linkup-medium]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score linkup-medium]    6 1.0 {'employees': 'correct'}
+[score linkup-medium]   14 1.0 {'target': 'correct', 'price': 'correct', 'announced': 'correct'}
+[score linkup-medium]   23 0.0 {'quarter': 'missing', 'capex_usd': 'missing'}
+[score linkup-medium]  n01 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score linkup-medium]   30 1.0 {'headcount': 'correct'}
+[score linkup-medium]  n26 1.0 {'revenue_usd': 'correct'}
+[score linkup-medium]  n27 1.0 {'channel_name': 'correct'}
+[score linkup-medium]  l01 0.2 1
+[score linkup-medium]  l04 0.8 4
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium/scores_gemini.jsonl
+[score exa-medium]   20 0.0 {'fiscal_year': 'incorrect', 'net_sales_usd': 'incorrect'}
+[score exa-medium]   12 0.5 {'range': 'correct', 'decided_on': 'incorrect'}
+[score exa-medium]    6 0.0 {'employees': 'incorrect'}
+[score exa-medium]   14 0.0 {'target': 'incorrect', 'price': 'incorrect', 'announced': 'incorrect'}
+[score exa-medium]   23 1.0 {'quarter': 'correct', 'capex_usd': 'correct'}
+[score exa-medium]  n01 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-medium]   30 0.0 {'headcount': 'incorrect'}
+[score exa-medium]  n26 0.0 {'revenue_usd': 'incorrect'}
+[score exa-medium]  l01 1.0 5
+[score exa-medium]  n27 0.0 {'channel_name': 'incorrect'}
+[score exa-medium]  l04 1.0 5
+/Users/rushil.singh/linkup-agent/results/bench/exa-medium/scores_gemini.jsonl
+[score linkup-high]  l02 1.0 5
+[score linkup-high]  l01 0.4 2
+/Users/rushil.singh/linkup-agent/results/bench/linkup-high/scores_gemini.jsonl
+[score exa-high]  l01 0.6 3
+[score exa-high]  l02 1.0 5
+/Users/rushil.singh/linkup-agent/results/bench/exa-high/scores_gemini.jsonl

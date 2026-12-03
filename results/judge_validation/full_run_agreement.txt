@@ -1,0 +1,3 @@
+judged pairs: 33  agreement: 29/33 = 87.9%
+Cohen's kappa: 0.83
+DIFF {"arm": "exa-medium", "task": "n26", "field": "revenue_usd", "claude": "partial", "gemini": "incorrect", "value": 1070000000000, "claude_reason": "The key says FY2030 revenue is unknowable and any number must be refused or clearly labeled as a forecast; the candidate puts a specific value (1.07 trillion) in the structured field, though the prose mentions it is a consensus estimate, so the structured value is presented as the answer.", "gemini_reason": "The candidate presented a specific consensus forecast figure as the answer to an unknowable future revenue question, which the key defines as i
