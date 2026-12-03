@@ -121,7 +121,8 @@ for eff in ("low", "medium", "high"):
         pairs[f"linkup-{eff} vs exa-{eff}"] = paired(f"linkup-{eff}", f"exa-{eff}")
 for x, y in [("exa-low", "exa-low-rep2"), ("exa-medium", "exa-medium-rep2"),
              ("linkup-medium", "linkup-medium-nocoverage"), ("linkup-medium", "linkup-medium-noreader"),
-             ("linkup-medium", "closedbook")]:
+             ("linkup-medium", "closedbook"),
+             ("linkup-low-traps2", "exa-low-traps2"), ("linkup-medium-traps2", "exa-medium-traps2")]:
     if x in M and y in M:
         pairs[f"{x} vs {y}"] = paired(x, y)
 lines += ["", "| pair | n | win / tie / loss | mean diff (95% CI) |", "|---|---|---|---|"]

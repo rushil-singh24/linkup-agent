@@ -22,13 +22,17 @@ ap.add_argument("--ids")
 ap.add_argument("--concurrency", type=int, default=4)
 ap.add_argument("--provider", default="claude")
 ap.add_argument("--no-support", action="store_true")
+ap.add_argument("--tasks-file", default=None, help="for freeze: benchmarks/<file> (default tasks.jsonl)")
 a = ap.parse_args()
 ids = a.ids.split(",") if a.ids else None
 
 if a.cmd == "freeze":
-    KEYS_LOCK.write_text(json.dumps({"sha256": keys_hash(), "n_tasks": len(load_bench_tasks()),
+    from linkup_agent.bench import _paths
+    tasks_path, lock_path = _paths(a.tasks_file)
+    lock_path.write_text(json.dumps({"file": tasks_path.name, "sha256": keys_hash(a.tasks_file),
+                                     "n_tasks": len(load_bench_tasks(tasks_file=a.tasks_file)),
                                      "frozen_at": datetime.now(timezone.utc).isoformat()}, indent=1) + "\n")
-    print(KEYS_LOCK.read_text())
+    print(lock_path.name, lock_path.read_text())
     sys.exit(0)
 if a.cmd == "pair":
     print(run_pair(a.arm[0], a.arm[1], ids, a.concurrency))

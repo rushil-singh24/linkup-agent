@@ -44,6 +44,7 @@ class Arm:
     tag: str | None = None  # cache namespace; default: the arm's own name (fresh, independent samples)
     subset: list[str] | None = None
     kwargs: dict = field(default_factory=dict)
+    tasks_file: str = "tasks.jsonl"  # benchmarks/<file>; each file has its own freeze record
 
     def __post_init__(self):
         # Own namespace per arm: replaying turns cached by another run and then going live would miss
@@ -64,11 +65,17 @@ ARMS = {a.name: a for a in [
     Arm("exa-low-rep2", "exa", "low", tag="rep2"),
     Arm("exa-medium-rep2", "exa", "medium", tag="rep2", subset=REP2_HALF),
     Arm("closedbook", "closedbook", "medium"),
+    # second, larger trap set (20 unanswerable + 7 answerable controls), run paired like the main set
+    Arm("linkup-low-traps2", "linkup", "low", tasks_file="tasks_traps2.jsonl"),
+    Arm("exa-low-traps2", "exa", "low", tag="", tasks_file="tasks_traps2.jsonl"),
+    Arm("linkup-medium-traps2", "linkup", "medium", tasks_file="tasks_traps2.jsonl"),
+    Arm("exa-medium-traps2", "exa", "medium", tag="", tasks_file="tasks_traps2.jsonl"),
 ]}
 
 
-def load_bench_tasks(ids: list[str] | None = None) -> list[dict]:
-    rows = [json.loads(l) for l in TASKS_PATH.read_text().splitlines() if l.strip()]
+def load_bench_tasks(ids: list[str] | None = None, tasks_file: str | None = None) -> list[dict]:
+    path = TASKS_PATH.parent / tasks_file if tasks_file else TASKS_PATH
+    rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
     if ids:
         want = set(ids)
         rows = [r for r in rows if r["id"] in want]
@@ -170,17 +177,25 @@ _write_lock = threading.Lock()
 KEYS_LOCK = REPO_ROOT / "benchmarks" / "KEYS_FROZEN.json"
 
 
-def keys_hash() -> str:
+def _paths(tasks_file: str | None) -> tuple[Path, Path]:
+    if not tasks_file or tasks_file == TASKS_PATH.name:
+        return TASKS_PATH, KEYS_LOCK
+    stem = Path(tasks_file).stem.removeprefix("tasks_")
+    return TASKS_PATH.parent / tasks_file, KEYS_LOCK.with_name(f"KEYS_FROZEN_{stem}.json")
+
+
+def keys_hash(tasks_file: str | None = None) -> str:
     import hashlib
-    return hashlib.sha256(TASKS_PATH.read_bytes()).hexdigest()
+    return hashlib.sha256(_paths(tasks_file)[0].read_bytes()).hexdigest()
 
 
-def check_keys_frozen() -> str:
+def check_keys_frozen(tasks_file: str | None = None) -> str:
     """Scoring refuses to run if tasks/keys changed after they were frozen."""
-    if not KEYS_LOCK.exists():
-        raise RuntimeError("answer keys are not frozen (benchmarks/KEYS_FROZEN.json missing)")
-    lock = json.loads(KEYS_LOCK.read_text())
-    h = keys_hash()
+    _, lock_path = _paths(tasks_file)
+    if not lock_path.exists():
+        raise RuntimeError(f"answer keys are not frozen ({lock_path.name} missing)")
+    lock = json.loads(lock_path.read_text())
+    h = keys_hash(tasks_file)
     if h != lock["sha256"]:
         raise RuntimeError(f"benchmarks/tasks.jsonl changed after freezing ({h[:12]} != {lock['sha256'][:12]})")
     return h
@@ -221,7 +236,7 @@ def _execute(arm: Arm, task: dict, stats: dict, log, max_attempts: int = 3) -> N
 
 
 def _tasks_for(arm: Arm, ids: list[str] | None) -> list[dict]:
-    tasks = load_bench_tasks(ids or arm.subset)
+    tasks = load_bench_tasks(ids or arm.subset, arm.tasks_file)
     if arm.subset:
         tasks = [t for t in tasks if t["id"] in arm.subset]
     return tasks
@@ -282,8 +297,9 @@ def load_results(name: str) -> list[dict]:
 def score_arm(name: str, provider: str = "claude", ids: list[str] | None = None, concurrency: int = 4,
               support: bool = True, log=print) -> Path:
     from .score import score_task
-    keys_sha = check_keys_frozen()
-    tasks = {t["id"]: t for t in load_bench_tasks()}
+    arm = ARMS[name]
+    keys_sha = check_keys_frozen(arm.tasks_file)
+    tasks = {t["id"]: t for t in load_bench_tasks(tasks_file=arm.tasks_file)}
     out = arm_dir(name) / f"scores_{provider}.jsonl"
     have = {json.loads(l)["task_id"] for l in out.read_text().splitlines() if l.strip()} if out.exists() else set()
     rows = [r for r in load_results(name) if r["task_id"] not in have and (not ids or r["task_id"] in ids)]

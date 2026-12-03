@@ -6,7 +6,7 @@ from linkup_agent import bench
 def test_run_arm_writes_results_errors_and_resumes(tmp_path, monkeypatch):
     monkeypatch.setattr(bench, "BENCH_DIR", tmp_path)
     tasks = [{"id": "a", "task": "qa", "schema": {}}, {"id": "b", "task": "qb", "schema": {}}]
-    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None: [t for t in tasks if not ids or t["id"] in ids])
+    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None, tasks_file=None: [t for t in tasks if not ids or t["id"] in ids])
     calls = []
 
     def fake(task, arm):
@@ -28,7 +28,7 @@ def test_run_arm_writes_results_errors_and_resumes(tmp_path, monkeypatch):
 
 def test_transient_errors_retry(tmp_path, monkeypatch):
     monkeypatch.setattr(bench, "BENCH_DIR", tmp_path)
-    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None: [{"id": "a", "task": "q", "schema": {}}])
+    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None, tasks_file=None: [{"id": "a", "task": "q", "schema": {}}])
     monkeypatch.setattr(bench.time, "sleep", lambda s: None)
     n = {"c": 0}
 
@@ -52,7 +52,7 @@ def test_high_subset_ids_exist():
 def test_tag_restored_after_arm(tmp_path, monkeypatch):
     from linkup_agent import cache
     monkeypatch.setattr(bench, "BENCH_DIR", tmp_path)
-    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None: [])
+    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None, tasks_file=None: [])
     monkeypatch.setitem(bench.ARMS, "t3", bench.Arm("t3", "exa", "low", tag="rep2"))
     bench.run_arm("t3", log=lambda *a: None)
     assert cache._settings["tag"] == ""
@@ -80,7 +80,7 @@ def test_run_pair_runs_both_agents_same_task_together(tmp_path, monkeypatch):
     import threading
     from linkup_agent import cache
     monkeypatch.setattr(bench, "BENCH_DIR", tmp_path)
-    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None: [{"id": "a", "task": "q", "schema": {}},
+    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None, tasks_file=None: [{"id": "a", "task": "q", "schema": {}},
                                                                     {"id": "b", "task": "q", "schema": {}}])
     barrier = threading.Barrier(2, timeout=5)  # deadlocks unless both agents run the same task concurrently
     seen = []
@@ -116,3 +116,12 @@ def test_score_refuses_when_keys_not_frozen_or_changed(tmp_path, monkeypatch):
     tasks.write_text('{"id": "b"}\n')
     with pytest.raises(RuntimeError, match="changed after freezing"):
         bench.check_keys_frozen()
+
+
+def test_traps2_arms_use_own_file_and_freeze_record(tmp_path, monkeypatch):
+    tl, ll = bench._paths("tasks_traps2.jsonl")
+    assert tl.name == "tasks_traps2.jsonl" and ll.name == "KEYS_FROZEN_traps2.json"
+    assert bench._paths(None)[1] == bench.KEYS_LOCK
+    assert bench.ARMS["exa-medium-traps2"].tasks_file == "tasks_traps2.jsonl"
+    ids = {t["id"] for t in bench.load_bench_tasks(tasks_file="tasks_traps2.jsonl")}
+    assert {"u01", "u20", "c01", "c07"} <= ids and len(ids) == 27
