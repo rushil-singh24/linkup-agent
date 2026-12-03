@@ -45,6 +45,7 @@ class Arm:
     subset: list[str] | None = None
     kwargs: dict = field(default_factory=dict)
     tasks_file: str = "tasks.jsonl"  # benchmarks/<file>; each file has its own freeze record
+    query_suffix: str = ""  # appended (after a space) to every query sent to the agent; recorded in the trace
 
     def __post_init__(self):
         # Own namespace per arm: replaying turns cached by another run and then going live would miss
@@ -89,6 +90,10 @@ ARMS = {a.name: a for a in [
     Arm("linkup-medium-listverify", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
         kwargs={"list_mode": "verify"}),
     Arm("linkup-medium-listverify-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": "verify"}),
+    # Exa medium on trap set 2 with an explicit instruction to return null for non-public fields (own cache namespace
+    # = the arm name, so it cannot replay the original run): does the trap result come from the prompt?
+    Arm("exa-medium-traps2-nullhint", "exa", "medium", tasks_file="tasks_traps2.jsonl",
+        query_suffix="Return null for any field that is not publicly available."),
     # depth floors (min_searches / min_fetches): low and medium on the same 20 tasks as linkup-high
     Arm("linkup-low-floor", "linkup", "low", subset=HIGH_SUBSET),
     Arm("linkup-medium-floor", "linkup", "medium", subset=HIGH_SUBSET),
@@ -127,10 +132,11 @@ def run_linkup(task: dict, arm: Arm) -> tuple[dict, dict]:
 def run_exa(task: dict, arm: Arm) -> tuple[dict, dict]:
     from .exa_client import run_exa_agent
     from .record import from_exa
-    r = run_exa_agent(task["task"], arm.effort, task["schema"], task.get("input_data"), task_id=task["id"])
+    query = f'{task["task"]} {arm.query_suffix}' if arm.query_suffix else task["task"]
+    r = run_exa_agent(query, arm.effort, task["schema"], task.get("input_data"), task_id=task["id"])
     if r.status != "completed":
         raise RuntimeError(f"exa run {r.run_id} ended with status {r.status} ({r.stop_reason})")
-    rec = from_exa(r, task["task"], task["id"], task["schema"])
+    rec = from_exa(r, query, task["id"], task["schema"])
     rec["served_models"], rec["served_model_ok"] = ["exa-agent"], True
     raw = {"run_id": r.run_id, "status": r.status, "raw": r.raw, "events": r.events, "cached": r.cached,
            "latency_s": r.latency_s, "cost_usd": r.cost_usd}
