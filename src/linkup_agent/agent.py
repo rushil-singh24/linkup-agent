@@ -305,6 +305,21 @@ def schema_fields(output_schema: dict | None) -> list[str]:
     return list(props) if isinstance(props, dict) and props else ["answer"]
 
 
+def _with_note(msg: dict, note: str) -> dict:
+    """Append a harness note to a user message: inside its last tool_result if it has one, else as text."""
+    content = msg["content"] if isinstance(msg["content"], list) else [{"type": "text", "text": msg["content"]}]
+    content = [dict(b) if isinstance(b, dict) else b for b in content]
+    for b in reversed(content):
+        if isinstance(b, dict) and b.get("type") == "tool_result":
+            inner = b.get("content")
+            if isinstance(inner, list):
+                b["content"] = list(inner) + [{"type": "text", "text": note}]
+            else:
+                b["content"] = f"{inner or ''}\n\n{note}"
+            return {"role": "user", "content": content}
+    return {"role": "user", "content": content + [{"type": "text", "text": note}]}
+
+
 def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, dict]:
     """One Claude call through the response cache. Live and cached paths both rebuild the message
     from its JSON dump, so the next request (and its cache key) is identical either way."""
@@ -404,13 +419,11 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
         elif turn == cfg.max_turns - 1:
             notes = ["This is your last turn: call submit_answer now with the best answer your evidence supports."]
         if notes and messages[-1]["role"] == "user":
-            # Harness notes ride inside the user turn as a text block after the tool results. A trailing
-            # mid-conversation {"role": "system"} message made the API return the model's submit_answer
-            # call as an EMPTY message (reproduced 4/4 on 2026-12-03, see results/debug_empty_message.json).
-            last = messages[-1]
-            content = last["content"] if isinstance(last["content"], list) else [{"type": "text", "text": last["content"]}]
-            messages[-1] = {"role": "user", "content": list(content) + [
-                {"type": "text", "text": "[harness note] " + "\n".join(notes)}]}
+            # Harness notes are appended INSIDE the last tool_result. Two placements made the API return the
+            # model's next tool call as an EMPTY message (stop_reason tool_use, no blocks), reproduced 2/2 each
+            # on 2026-12-03: a trailing {"role": "system"} message, and a separate text block after the tool
+            # results. The same text inside the tool_result returned the call 2/2 (results/debug_empty_message.json).
+            messages[-1] = _with_note(messages[-1], "[harness note] " + "\n".join(notes))
         kwargs: dict[str, Any] = dict(model=cfg.model, max_tokens=cfg.max_tokens, system=system, tools=tool_defs,
                                       messages=messages, thinking={"type": "adaptive"},
                                       output_config={"effort": cfg.effort}, cache_control={"type": "ephemeral"})

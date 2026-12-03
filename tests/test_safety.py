@@ -9,12 +9,21 @@ from linkup_agent.linkup_tools import LinkupTools
 
 
 def _harness_notes(messages):
-    """Texts of harness notes (text blocks starting with '[harness note]' inside user turns)."""
+    """Harness-note texts: carried inside tool_result content (or a text block when there is no tool_result)."""
     out = []
     for m in messages:
-        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
-            out += [b["text"] for b in m["content"] if isinstance(b, dict) and b.get("type") == "text"
-                    and b.get("text", "").startswith("[harness note]")]
+        if not (isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list)):
+            continue
+        for b in m["content"]:
+            if not isinstance(b, dict):
+                continue
+            texts = [b.get("text", "")] if b.get("type") == "text" else []
+            if b.get("type") == "tool_result":
+                inner = b.get("content")
+                texts = [x.get("text", "") for x in inner if isinstance(x, dict)] if isinstance(inner, list) else [inner or ""]
+            for t in texts:
+                if "[harness note]" in t:
+                    out.append(t[t.index("[harness note]"):])
     return out
 
 
@@ -22,8 +31,15 @@ def _strip_notes(messages):
     res = []
     for m in messages:
         if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
-            m = dict(m, content=[b for b in m["content"] if not (isinstance(b, dict) and b.get("type") == "text"
-                                                                 and b.get("text", "").startswith("[harness note]"))])
+            blocks = []
+            for b in m["content"]:
+                if isinstance(b, dict) and b.get("type") == "tool_result" and isinstance(b.get("content"), str) \
+                        and "[harness note]" in b["content"]:
+                    b = dict(b, content=b["content"][:b["content"].index("[harness note]")].rstrip())
+                if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").startswith("[harness note]"):
+                    continue
+                blocks.append(b)
+            m = dict(m, content=blocks)
         res.append(m)
     return res
 
@@ -200,3 +216,14 @@ def test_llm_call_retries_empty_content(monkeypatch):
     client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(stream=lambda **kw: Stream())))
     m, meta = agent.llm_call(client, {"model": "claude-sonnet-5-5", "messages": [{"role": "user", "content": "x"}]})
     assert m.content[0].text == "ok" and not msgs
+
+
+def test_with_note_goes_inside_last_tool_result():
+    from linkup_agent.agent import _with_note
+    m = {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "a", "content": "r1"},
+                                     {"type": "tool_result", "tool_use_id": "b", "content": [{"type": "text", "text": "r2"}]}]}
+    out = _with_note(m, "[harness note] hi")
+    assert [b["type"] for b in out["content"]] == ["tool_result", "tool_result"]
+    assert out["content"][0]["content"] == "r1" and out["content"][1]["content"][-1]["text"] == "[harness note] hi"
+    assert m["content"][1]["content"] == [{"type": "text", "text": "r2"}]  # original not mutated
+    assert _with_note({"role": "user", "content": "q"}, "n")["content"][-1] == {"type": "text", "text": "n"}

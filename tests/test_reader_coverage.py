@@ -14,12 +14,21 @@ PAGE = "# Team\n**Olivier Pomel** is the [CEO](https://x.com/ceo) of Datadog.\nO
 
 
 def _harness_notes(messages):
-    """Texts of harness notes (text blocks starting with '[harness note]' inside user turns)."""
+    """Harness-note texts: carried inside tool_result content (or a text block when there is no tool_result)."""
     out = []
     for m in messages:
-        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
-            out += [b["text"] for b in m["content"] if isinstance(b, dict) and b.get("type") == "text"
-                    and b.get("text", "").startswith("[harness note]")]
+        if not (isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list)):
+            continue
+        for b in m["content"]:
+            if not isinstance(b, dict):
+                continue
+            texts = [b.get("text", "")] if b.get("type") == "text" else []
+            if b.get("type") == "tool_result":
+                inner = b.get("content")
+                texts = [x.get("text", "") for x in inner if isinstance(x, dict)] if isinstance(inner, list) else [inner or ""]
+            for t in texts:
+                if "[harness note]" in t:
+                    out.append(t[t.index("[harness note]"):])
     return out
 
 
@@ -27,8 +36,15 @@ def _strip_notes(messages):
     res = []
     for m in messages:
         if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
-            m = dict(m, content=[b for b in m["content"] if not (isinstance(b, dict) and b.get("type") == "text"
-                                                                 and b.get("text", "").startswith("[harness note]"))])
+            blocks = []
+            for b in m["content"]:
+                if isinstance(b, dict) and b.get("type") == "tool_result" and isinstance(b.get("content"), str) \
+                        and "[harness note]" in b["content"]:
+                    b = dict(b, content=b["content"][:b["content"].index("[harness note]")].rstrip())
+                if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").startswith("[harness note]"):
+                    continue
+                blocks.append(b)
+            m = dict(m, content=blocks)
         res.append(m)
     return res
 
@@ -101,7 +117,9 @@ def test_coverage_note_names_missing_fields_and_reader_cost_counted():
     notes = _harness_notes(second)
     assert len(notes) == 1 and "NO evidence yet: hq" in notes[0] and "ceo: E1" in notes[0]
     assert not any(isinstance(m, dict) and m.get("role") == "system" for m in second)  # never a trailing system msg
-    assert second[-1]["role"] == "user" and second[-1]["content"][0]["type"] == "tool_result"  # note after results
+    last = second[-1]["content"]
+    assert second[-1]["role"] == "user" and all(b["type"] == "tool_result" for b in last)  # no separate text block
+    assert "[harness note]" in last[-1]["content"]  # note rides inside the last tool_result
     t = r["trace"]
     assert t["features"] == {"reader": True, "coverage": True, "list_mode": False}
     assert t["cost_usd"]["reader"] > 0 and t["coverage"][0]["missing"] == ["hq"]

@@ -3,7 +3,7 @@ import httpx
 from linkup_agent import agent
 from linkup_agent.agent import LIST_BUDGET, list_field, run_agent, validate_list_items
 from linkup_agent.linkup_tools import LinkupTools, is_aggregator
-from tests.test_safety import ScriptedClient
+from tests.test_safety import ScriptedClient, _harness_notes
 
 LIST_SCHEMA = {"type": "object", "properties": {"companies": {"type": "array", "maxItems": 2, "items": {"type": "object"}}},
                "required": ["companies"]}
@@ -74,9 +74,7 @@ def test_list_mode_rejects_aggregator_only_then_accepts_and_uses_list_budget():
     # list-mode prompt + list budget reached the model
     first = c.requests[0][0]["content"]
     assert "Research task" in first
-    notes = [b["text"] for m in c.requests[1] if m.get("role") == "user" and isinstance(m["content"], list)
-             for b in m["content"] if isinstance(b, dict) and b.get("type") == "text"]
-    assert any("List progress" in n for n in notes)
+    assert any("List progress" in n for n in _harness_notes(c.requests[1]))
 
 
 def test_list_mode_off_by_default_keeps_old_behavior():

@@ -79,6 +79,12 @@ ARMS = {a.name: a for a in [
     Arm("linkup-medium-v2-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl"),
     Arm("linkup-medium-listmode-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": True}),
     Arm("exa-medium-lists2", "exa", "medium", tag="", tasks_file="tasks_lists2.jsonl"),
+    # v3 harness: notes inside the last tool_result (v2's separate text block still triggered empty messages)
+    Arm("linkup-medium-v3", "linkup", "medium"),
+    Arm("linkup-medium-v3-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl"),
+    Arm("linkup-medium-listmode-v3", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
+        kwargs={"list_mode": True}),
+    Arm("linkup-medium-listmode-v3-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": True}),
 ]}
 
 
