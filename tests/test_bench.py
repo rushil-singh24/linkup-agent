@@ -61,3 +61,58 @@ def test_tag_restored_after_arm(tmp_path, monkeypatch):
 def test_linkup_arms_have_own_namespace_exa_rep1_default():
     assert bench.ARMS["linkup-medium"].tag == "linkup-medium"
     assert bench.ARMS["exa-medium"].tag == "" and bench.ARMS["exa-medium-rep2"].tag == "rep2"
+
+
+def test_kind_tags_namespace_per_call_kind():
+    from linkup_agent import cache
+    cache.set_cache(tag="linkup-medium", kind_tags={"exa_agent": ""})
+    try:
+        k_exa = cache.cache_key("exa_agent", {"q": 1})
+        k_llm = cache.cache_key("anthropic_messages", {"q": 1})
+        cache.set_cache(tag="", kind_tags={})
+        assert k_exa == cache.cache_key("exa_agent", {"q": 1})  # exa: default namespace
+        assert k_llm != cache.cache_key("anthropic_messages", {"q": 1})  # linkup: own namespace
+    finally:
+        cache.set_cache(tag="", kind_tags={})
+
+
+def test_run_pair_runs_both_agents_same_task_together(tmp_path, monkeypatch):
+    import threading
+    from linkup_agent import cache
+    monkeypatch.setattr(bench, "BENCH_DIR", tmp_path)
+    monkeypatch.setattr(bench, "load_bench_tasks", lambda ids=None: [{"id": "a", "task": "q", "schema": {}},
+                                                                    {"id": "b", "task": "q", "schema": {}}])
+    barrier = threading.Barrier(2, timeout=5)  # deadlocks unless both agents run the same task concurrently
+    seen = []
+
+    def runner(name):
+        def f(task, arm):
+            seen.append((name, task["id"], cache._settings["kind_tags"].get("exa_agent"), cache._settings["tag"]))
+            barrier.wait()
+            return {"data": {}, "latency_s": 1.0, "cost_usd": 0.0}, {}
+        return f
+    monkeypatch.setitem(bench.RUNNERS, "linkup", runner("linkup"))
+    monkeypatch.setitem(bench.RUNNERS, "exa", runner("exa"))
+    monkeypatch.setitem(bench.ARMS, "L", bench.Arm("L", "linkup", "low"))
+    monkeypatch.setitem(bench.ARMS, "E", bench.Arm("E", "exa", "low", tag="rep2"))
+    st = bench.run_pair("L", "E", concurrency=1, log=lambda *a: None)
+    assert st == {"L": {"ok": 2, "error": 0}, "E": {"ok": 2, "error": 0}}
+    assert all(k == "rep2" and t == "L" for _, _, k, t in seen)
+    assert cache._settings["kind_tags"] == {} and cache._settings["tag"] == ""
+    row = json.loads((tmp_path / "E" / "results.jsonl").read_text().splitlines()[0])
+    assert "started_at" in row
+
+
+def test_score_refuses_when_keys_not_frozen_or_changed(tmp_path, monkeypatch):
+    import pytest
+    tasks = tmp_path / "tasks.jsonl"
+    tasks.write_text('{"id": "a"}\n')
+    monkeypatch.setattr(bench, "TASKS_PATH", tasks)
+    monkeypatch.setattr(bench, "KEYS_LOCK", tmp_path / "lock.json")
+    with pytest.raises(RuntimeError, match="not frozen"):
+        bench.check_keys_frozen()
+    (tmp_path / "lock.json").write_text(json.dumps({"sha256": bench.keys_hash()}))
+    assert bench.check_keys_frozen() == bench.keys_hash()
+    tasks.write_text('{"id": "b"}\n')
+    with pytest.raises(RuntimeError, match="changed after freezing"):
+        bench.check_keys_frozen()

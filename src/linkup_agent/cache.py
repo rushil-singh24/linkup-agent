@@ -24,15 +24,21 @@ from typing import Any, Callable
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = Path(os.environ.get("LINKUP_AGENT_CACHE_DIR", REPO_ROOT / "results" / "cache"))
 
-_settings = {"enabled": os.environ.get("LINKUP_AGENT_CACHE", "1") != "0", "tag": os.environ.get("CACHE_TAG", "")}
+_settings = {"enabled": os.environ.get("LINKUP_AGENT_CACHE", "1") != "0", "tag": os.environ.get("CACHE_TAG", ""),
+             "kind_tags": {}}
 
 
-def set_cache(enabled: bool | None = None, tag: str | None = None, directory: Path | None = None) -> None:
+def set_cache(enabled: bool | None = None, tag: str | None = None, directory: Path | None = None,
+              kind_tags: dict[str, str] | None = None) -> None:
+    """kind_tags overrides the namespace for specific call kinds (e.g. {"exa_agent": "rep2"}), so a paired
+    Linkup+Exa run can use each arm's own namespace inside one process."""
     global CACHE_DIR
     if enabled is not None:
         _settings["enabled"] = enabled
     if tag is not None:
         _settings["tag"] = tag
+    if kind_tags is not None:
+        _settings["kind_tags"] = dict(kind_tags)
     if directory is not None:
         CACHE_DIR = Path(directory)
 
@@ -52,7 +58,8 @@ def canonical(payload: Any) -> str:
 
 
 def cache_key(kind: str, payload: Any) -> str:
-    return hashlib.sha256(f"{kind}|{_settings['tag']}|{canonical(payload)}".encode()).hexdigest()
+    tag = _settings["kind_tags"].get(kind, _settings["tag"])
+    return hashlib.sha256(f"{kind}|{tag}|{canonical(payload)}".encode()).hexdigest()
 
 
 def _path(kind: str, key: str) -> Path:

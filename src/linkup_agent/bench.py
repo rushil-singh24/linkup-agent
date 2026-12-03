@@ -161,53 +161,107 @@ def done_ids(name: str) -> set[str]:
     return {json.loads(l)["task_id"] for l in p.read_text().splitlines() if l.strip()} if p.exists() else set()
 
 
+_write_lock = threading.Lock()
+KEYS_LOCK = REPO_ROOT / "benchmarks" / "KEYS_FROZEN.json"
+
+
+def keys_hash() -> str:
+    import hashlib
+    return hashlib.sha256(TASKS_PATH.read_bytes()).hexdigest()
+
+
+def check_keys_frozen() -> str:
+    """Scoring refuses to run if tasks/keys changed after they were frozen."""
+    if not KEYS_LOCK.exists():
+        raise RuntimeError("answer keys are not frozen (benchmarks/KEYS_FROZEN.json missing)")
+    lock = json.loads(KEYS_LOCK.read_text())
+    h = keys_hash()
+    if h != lock["sha256"]:
+        raise RuntimeError(f"benchmarks/tasks.jsonl changed after freezing ({h[:12]} != {lock['sha256'][:12]})")
+    return h
+
+
+def _execute(arm: Arm, task: dict, stats: dict, log, max_attempts: int = 3) -> None:
+    d = arm_dir(arm.name)
+    (d / "traces").mkdir(parents=True, exist_ok=True)
+    started = datetime.now(timezone.utc).isoformat()
+    t0 = time.monotonic()
+    last = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            rec, raw = RUNNERS[arm.agent](task, arm)
+            wall = round(time.monotonic() - t0, 2)
+            with gzip.open(d / "traces" / f"{task['id']}.json.gz", "wt") as f:
+                json.dump({"task": task, "arm": arm.name, "record": rec, "raw": raw}, f, default=str)
+            row = {"task_id": task["id"], "arm": arm.name, "agent": arm.agent, "effort": arm.effort, "tag": arm.tag,
+                   "attempts": attempt, "wall_s": wall, "started_at": started,
+                   "ts": datetime.now(timezone.utc).isoformat(), "record": rec}
+            with _write_lock, (d / "results.jsonl").open("a") as f:
+                f.write(json.dumps(row, default=str) + "\n")
+                stats["ok"] += 1
+            log(f"[{arm.name}] {task['id']:>4} ok  {rec.get('latency_s') or 0:>6.1f}s ${rec.get('cost_usd') or 0:.4f} "
+                f"{json.dumps(rec.get('data'), ensure_ascii=False)[:80]}")
+            return
+        except Exception as e:  # infra failure; retry transient ones
+            last = f"{type(e).__name__}: {e}"
+            if not TRANSIENT.search(last) or attempt == max_attempts:
+                break
+            time.sleep(5 * attempt)
+    with _write_lock, (d / "errors.jsonl").open("a") as f:
+        f.write(json.dumps({"task_id": task["id"], "arm": arm.name, "error": last[:2000],
+                            "traceback": traceback.format_exc()[-3000:], "started_at": started,
+                            "ts": datetime.now(timezone.utc).isoformat()}) + "\n")
+        stats["error"] += 1
+    log(f"[{arm.name}] {task['id']:>4} ERROR {last[:200]}")
+
+
+def _tasks_for(arm: Arm, ids: list[str] | None) -> list[dict]:
+    tasks = load_bench_tasks(ids or arm.subset)
+    if arm.subset:
+        tasks = [t for t in tasks if t["id"] in arm.subset]
+    return tasks
+
+
 def run_arm(name: str, ids: list[str] | None = None, concurrency: int = 4, max_attempts: int = 3,
             log=print) -> dict:
     arm = ARMS[name]
     cache.set_cache(tag=arm.tag)
-    d = arm_dir(name)
-    (d / "traces").mkdir(parents=True, exist_ok=True)
-    tasks = load_bench_tasks(ids or arm.subset)
-    if arm.subset and ids:
-        tasks = [t for t in tasks if t["id"] in arm.subset]
     done = done_ids(name)
-    todo = [t for t in tasks if t["id"] not in done]
+    todo = [t for t in _tasks_for(arm, ids) if t["id"] not in done]
     log(f"[{name}] {len(todo)} to run ({len(done)} already done)")
-    lock = threading.Lock()
     stats = {"ok": 0, "error": 0}
+    with ThreadPoolExecutor(concurrency) as ex:
+        list(ex.map(lambda t: _execute(arm, t, stats, log, max_attempts), todo))
+    cache.set_cache(tag="")
+    return stats
+
+
+def run_pair(linkup_name: str, exa_name: str, ids: list[str] | None = None, concurrency: int = 4,
+             max_attempts: int = 3, log=print) -> dict:
+    """Run both agents on each task at the same moment (same task submitted to both together), so
+    fresh-fact tasks see the same state of the world. Each arm keeps its own cache namespace."""
+    la, ea = ARMS[linkup_name], ARMS[exa_name]
+    assert la.agent == "linkup" and ea.agent == "exa"
+    cache.set_cache(tag=la.tag, kind_tags={"exa_agent": ea.tag})
+    dl, de = done_ids(linkup_name), done_ids(exa_name)
+    ids_l = {t["id"] for t in _tasks_for(la, ids)}
+    todo = [t for t in _tasks_for(ea, ids) if t["id"] in ids_l and not (t["id"] in dl and t["id"] in de)]
+    log(f"[pair {linkup_name} + {exa_name}] {len(todo)} tasks")
+    stats = {linkup_name: {"ok": 0, "error": 0}, exa_name: {"ok": 0, "error": 0}}
 
     def one(task):
-        t0 = time.monotonic()
-        last = None
-        for attempt in range(1, max_attempts + 1):
-            try:
-                rec, raw = RUNNERS[arm.agent](task, arm)
-                wall = round(time.monotonic() - t0, 2)
-                with gzip.open(d / "traces" / f"{task['id']}.json.gz", "wt") as f:
-                    json.dump({"task": task, "arm": name, "record": rec, "raw": raw}, f, default=str)
-                row = {"task_id": task["id"], "arm": name, "agent": arm.agent, "effort": arm.effort, "tag": arm.tag,
-                       "attempts": attempt, "wall_s": wall, "ts": datetime.now(timezone.utc).isoformat(), "record": rec}
-                with lock, (d / "results.jsonl").open("a") as f:
-                    f.write(json.dumps(row, default=str) + "\n")
-                    stats["ok"] += 1
-                log(f"[{name}] {task['id']:>4} ok  {rec.get('latency_s') or 0:>6.1f}s ${rec.get('cost_usd') or 0:.4f} "
-                    f"{json.dumps(rec.get('data'), ensure_ascii=False)[:80]}")
-                return
-            except Exception as e:  # infra failure; retry transient ones
-                last = f"{type(e).__name__}: {e}"
-                if not TRANSIENT.search(last) or attempt == max_attempts:
-                    break
-                time.sleep(5 * attempt)
-        with lock, (d / "errors.jsonl").open("a") as f:
-            f.write(json.dumps({"task_id": task["id"], "arm": name, "error": last[:2000],
-                                "traceback": traceback.format_exc()[-3000:],
-                                "ts": datetime.now(timezone.utc).isoformat()}) + "\n")
-            stats["error"] += 1
-        log(f"[{name}] {task['id']:>4} ERROR {last[:200]}")
+        with ThreadPoolExecutor(2) as inner:
+            futs = []
+            if task["id"] not in dl:
+                futs.append(inner.submit(_execute, la, task, stats[linkup_name], log, max_attempts))
+            if task["id"] not in de:
+                futs.append(inner.submit(_execute, ea, task, stats[exa_name], log, max_attempts))
+            for f in futs:
+                f.result()
 
     with ThreadPoolExecutor(concurrency) as ex:
         list(ex.map(one, todo))
-    cache.set_cache(tag="")
+    cache.set_cache(tag="", kind_tags={})
     return stats
 
 
@@ -223,6 +277,7 @@ def load_results(name: str) -> list[dict]:
 def score_arm(name: str, provider: str = "claude", ids: list[str] | None = None, concurrency: int = 4,
               support: bool = True, log=print) -> Path:
     from .score import score_task
+    keys_sha = check_keys_frozen()
     tasks = {t["id"]: t for t in load_bench_tasks()}
     out = arm_dir(name) / f"scores_{provider}.jsonl"
     have = {json.loads(l)["task_id"] for l in out.read_text().splitlines() if l.strip()} if out.exists() else set()
@@ -231,7 +286,7 @@ def score_arm(name: str, provider: str = "claude", ids: list[str] | None = None,
 
     def one(r):
         s = score_task(tasks[r["task_id"]], r["record"], provider=provider, support=support)
-        s["arm"] = name
+        s["arm"], s["keys_sha256"] = name, keys_sha
         if s["judge_errors"]:
             log(f"[score {name}] {r['task_id']} judge errors: {s['judge_errors'][:2]}")
             return  # unscored; retried on the next scoring pass
