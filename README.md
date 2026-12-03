@@ -1,0 +1,360 @@
+# Linkup Agent vs Exa Agent: a research agent on Linkup `/search` + `/fetch`, and a benchmark against Exa
+
+An open-source research agent whose **only web tools are Linkup `/search` and `/fetch`**, an eval runner that scores it against **Exa Agent** at matched effort, and the raw results with full traces.
+
+**Contents:** [5-minute start](#5-minute-start) · [TL;DR](#tldr) · [Map](#map-how-it-works) · [Results table](#results-table) · [Interpretation](#interpretation) · [Disagreements](#every-disagreement-labeled) · [Index: beats vs trails Exa](#where-linkups-index-beats-or-trails-exas) · [Harness change](#the-one-harness-change-worth-the-most) · [List-building recommendation](#recommendation-closing-the-list-building-gap) · [Limitations](#limitations) · [Next steps](#next-steps) · [Repo layout](#repo-layout)
+
+---
+
+## 5-minute start
+
+Needs [`uv`](https://docs.astral.sh/uv/) and Python ≥ 3.12.
+
+```bash
+git clone https://github.com/rushil-singh24/linkup-agent && cd linkup-agent
+uv sync
+
+# 1. No API keys needed: tests, then rebuild the results table from the committed scores
+uv run pytest -q                                   # 90 tests, ~3 s
+uv run python scripts/report.py                    # rewrites results/report.md (byte-identical to the committed one)
+uv run python scripts/run_bench.py list            # every benchmark arm
+
+# 2. With keys: run the agent once
+cp .env.example .env                               # fill LINKUP_API_KEY and ANTHROPIC_API_KEY
+uv run linkup-agent "Who is the CEO of Datadog and where is it headquartered?" --effort low
+uv run linkup-agent "Find each company's CEO" --effort low --input rows.json --schema schema.json --out run.json
+
+# 3. With keys (+ EXA_API_KEY_1 and GEMINI_API_KEY for the cross-check): reproduce one paired benchmark arm
+uv run python scripts/run_bench.py pair  --arm linkup-low --arm exa-low --ids 1,2,3   # both agents start each task together
+uv run python scripts/run_bench.py score --arm linkup-low                              # Claude judge
+```
+
+The CLI prints the answer, per-field citations, and a one-line trace summary (`searches`, `fetches`, `tokens`, `cost`, `latency`). `--out` writes the full trace. Interface: [`run_agent`](src/linkup_agent/agent.py#L574) takes `query`, `effort` (`low|medium|high`), `output_schema`, `input_data`. Exa runs spend real money (see [Cost caps](#cost-caps-and-credits)).
+
+---
+
+## TL;DR
+
+| Question | Answer | Confidence |
+|---|---|---|
+| Is Linkup Agent as accurate as Exa Agent? | **Tie** at every effort level. Medium (v3): 91% vs 90%; paired 8 win / 49 tie / 7 loss, mean diff +0.016 (95% CI −0.073 to +0.116). | n=64: only gaps of ~12 points are detectable |
+| Is it cheaper and faster? | **Yes.** Medium: $0.027 vs $0.100 per task (3.7x), p50 3.7 s vs 10.2 s. Low: $0.008 vs $0.025, p50 3.8 s vs 6.2 s. High: $0.106 vs $0.50. | High: Exa's price is fixed per run, ours is measured |
+| Where does Linkup win? | **Declining unanswerable questions** (hallucination on traps: Linkup 0–5%, Exa 20–33%) and **current-state facts** where Exa returned a stale year or date. Strongest result: 2nd trap set, medium, paired 6 / 20 / 0, CI +0.06 to +0.35. | Medium-high on traps (46 trap items over two sets); low on fresh facts (few tasks) |
+| Where does Linkup lose? | **List building** (find N entities matching several criteria): 0.59 vs 0.74 mean rubric score over 13 list tasks at medium. | Medium: small n, but the cause is traced |
+| What should Linkup build? | An **entity-centric / de-aggregated discovery mode** plus a **batch per-candidate verification call**. A harness-only fix recovers part of the gap, not all of it. | See [recommendation](#recommendation-closing-the-list-building-gap) |
+
+Everything below links to the code and raw files behind it. The caveats (small samples, same-family judge, spend caps) are in [Limitations](#limitations); please read them before quoting a number.
+
+---
+
+## Map: how it works
+
+### The agent
+
+```text
+query + effort + outputSchema? + input.data?
+        │
+        ▼
+ run_agent ───────────────────────────────────────────────────────────────  agent.py:574
+   │  effort picks model, turn/search/fetch caps, depth, reader, coverage     agent.py:64 (EFFORTS)
+   │       low  = Haiku 5.5   4 turns, 3 searches, 1 fetch, depth=fast
+   │       med  = Sonnet 5.5  7 turns, 6 searches, 4 fetches, + reader + coverage steering
+   │       high = Opus 5.5   20 turns, 20 searches, 12 fetches, depth=deep, + "corroborate every field"
+   ▼
+ loop (_run_single, agent.py:358): Claude plans → tool calls, in parallel
+   ├─ linkup_search  → results, each given an id [S#]       linkup_tools.py (LinkupTools, aggregator flag)
+   ├─ linkup_fetch   → Haiku reader extracts verbatim,      reader.py:47
+   │                   field-tagged passages [E#]; the main model never reads raw pages
+   ├─ coverage note  → after each round: "fields X, Y still have no evidence"
+   └─ list mode (optional flag): discover → verify_candidates (one budgeted Linkup search +
+                       Haiku claim check per candidate)      agent.py:121, verifier.py:75
+   ▼
+ submit_answer(data, citations by evidence id, unanswerable?)
+   │  validate_submission (agent.py:264): schema-valid, every non-null field cited,
+   │  every cited id exists; list items need item-level, non-aggregator citations (agent.py:166)
+   │  failure goes back to the model as a tool error (bounded repairs)
+   ▼
+ result = answer + data + citations(url, quote) + trace(tool calls, tokens, $, seconds)
+```
+
+Cost safety net, not a quality lever: each run is capped at **Exa's fixed price for the same effort** ([`COST_CAP`](src/linkup_agent/agent.py#L87): $0.025 / $0.10 / $0.50), with a soft warning at 80% and wall-clock timeouts. Cost = Anthropic tokens + Linkup list prices ([`pricing.py`](src/linkup_agent/pricing.py)).
+
+### The benchmark
+
+```text
+benchmarks/tasks.jsonl (64) ─┐   keys researched with a neutral helper (Bing + page fetch; never Linkup or Exa),
+tasks_traps2.jsonl (27)      ├─  primary sources first, URL + verbatim quote + as_of 2026-12-02; then re-fetched
+tasks_lists2.jsonl (8)      ─┘   (112/132 quotes verbatim, rest checked by hand) → keys frozen by sha256 BEFORE runs
+        │
+        ▼
+ bench.py ARMS (bench.py:56)  one Arm = agent × effort × task file × flags
+   run_pair: Linkup and Exa start each task together (same-time freshness)       bench.py:278
+   Exa: server-side run, multi-account key rotation, atomic $ reservations         exa_client.py:125
+   → results/bench/<arm>/{results.jsonl, errors.jsonl, traces/*.json.gz}   infra failures never scored as wrong
+        │
+        ▼
+ score.py:337  deterministic match first (can only mark correct / missing)
+   → Claude Sonnet judge, blind to which agent answered, key-anchored          judge.py
+   → abstention vs hallucination on traps · citation support (neutral re-fetch of each cited URL, page vs claim)
+   → list rubric: per item, per criterion, judged against the page cited for that item
+   → results/bench/<arm>/scores_claude.jsonl  (+ scores_gemini.jsonl on disagreement tasks)
+        │
+        ▼
+ scripts/report.py → results/report.md / report.json   (bootstrap CIs, paired win/tie/loss, per category)
+```
+
+Judge validation ([`scripts/validate_judge.py`](scripts/validate_judge.py), [`results/judge_validation/`](results/judge_validation/)): oracle answers 59/59 correct, "I don't know" 15/15 missing, deliberately-wrong answers caught 50/57 (the misses I read were *lenient* on a wrong qualifier such as the fiscal-year label or a missing source; see [`claude.json`](results/judge_validation/claude.json)), determinism 33/33. Gemini cross-check on the pilot: 28/28 agreement; on all Linkup/Exa disagreement tasks: **29/33 field labels agree (κ = 0.83), 18 of 19 win/loss outcomes unchanged** ([`full_run_agreement.txt`](results/judge_validation/full_run_agreement.txt)).
+
+### Task sets
+
+| Set | n | Purpose | File |
+|---|---|---|---|
+| Linkup's 30-task sample | 30 | company, fresh, people, finance, longtail, unanswerable | [`sample_30.csv`](benchmarks/sample_30.csv) |
+| My 29 added tasks | 29 | fresh facts, EU registries (in-language), primary-filing finance, people/GTM, traps, `input.data` enrichment, **5 list tasks designed as expected losses** | [`tasks.jsonl`](benchmarks/tasks.jsonl) |
+| Trap set 2 | 27 | 20 unanswerable (internal, over-precise, future, false premise) + 7 answerable **controls** (so always-decline can't win) | [`tasks_traps2.jsonl`](benchmarks/tasks_traps2.jsonl) |
+| List set 2 | 8 | list tasks written *after* the diagnosis, before list mode ran | [`tasks_lists2.jsonl`](benchmarks/tasks_lists2.jsonl) |
+
+Answer-key error found after freezing (task 14, Salesforce acquisition: Braze vs the more recent Cresta) is recorded in [`KEY_ERRATA.md`](benchmarks/KEY_ERRATA.md); frozen scores are not edited, and the correction only moves Exa rows.
+
+---
+
+## Results table
+
+Source: [`results/report.md`](results/report.md) (all 28 arms, CIs, citation metrics). Accuracy = mean field score per task, 95% bootstrap CI. All arms use the frozen keys and the Sonnet judge.
+
+**Linkup rows: `v3` is the main row; `orig` is the first full run, shown alongside.** v3 is the same agent with the empty-message fix ([why it exists](#the-harness-bug-that-cost-two-rows)); it was rerun on all 64 tasks at medium only. Low/high have no v3 run, and low (Haiku) never hit the bug. v3 ran about 4 hours after the Exa and `orig` runs, not paired same-time, so fresh-fact answers may have drifted.
+
+### Headline, 64 tasks
+
+| Arm | n | Accuracy (95% CI) | Hallucination on traps (n=6) | Citation support | Latency p50 / p95 | Cost / task | Cost / correct |
+|---|---|---|---|---|---|---|---|
+| **Linkup medium v3** | 64 | **91%** (84–97) | 0% | 92% | 3.7 / 13.5 s | $0.027 | $0.031 |
+| Linkup medium orig | 64 | 92% (86–98) | 0% | 95% | 3.6 / 10.2 s | $0.020 | $0.022 |
+| Exa medium | 64 | 90% (82–96) | 33% | 90% | 10.2 / 25.5 s | $0.100 | $0.114 |
+| Linkup low | 64 | 95% (90–99) | 0% | 94% | 3.8 / 9.7 s | $0.008 | $0.009 |
+| Exa low | 64 | 91% (85–97) | 33% | 90% | 6.2 / 13.2 s | $0.025 | $0.029 |
+| Linkup high (20 tasks) | 20 | 96% (89–100) | 0% (n=2) | 100% | 12.3 / 69.4 s | $0.106 | $0.112 |
+| Exa high (20 tasks) | 20 | 98% (94–100) | 0% (n=2) | 92% | 9.0 / 28.4 s | $0.500 | $0.526 |
+| Closed-book Sonnet (no tools) | 64 | 51% (40–63) | 0% | n/a | 1.4 / 2.5 s | $0.002 | $0.004 |
+
+Exa repeated against itself: low 91% → 89%, medium (33-task half) 90% → 95%, so Exa's own run-to-run noise (2–5 points) is as large as the gap between the agents ([`exa-low-rep2`](results/bench/exa-low-rep2/), [`exa-medium-rep2`](results/bench/exa-medium-rep2/)).
+
+### Paired win / tie / loss (Linkup vs Exa, same tasks)
+
+| Pair | n | W / T / L | Mean diff (95% CI) |
+|---|---|---|---|
+| medium **v3** vs Exa medium | 64 | 8 / 49 / 7 | +0.016 (−0.073 to +0.116) |
+| medium orig vs Exa medium | 64 | 8 / 50 / 6 | +0.029 (−0.065 to +0.122) |
+| low vs Exa low | 64 | 4 / 58 / 2 | +0.036 (−0.023 to +0.102) |
+| high vs Exa high | 20 | 0 / 18 / 2 | −0.020 (−0.050 to 0.000) |
+| **trap set 2**, low | 27 | 3 / 24 / 0 | +0.111 (0.000 to +0.259) |
+| **trap set 2**, medium | 26 | 6 / 20 / 0 | **+0.192 (+0.058 to +0.346)** |
+
+The v3 row is my computation from the same score files ([`linkup-medium-v3`](results/bench/linkup-medium-v3/) vs [`exa-medium`](results/bench/exa-medium/)); `report.py` does not emit that pair.
+
+### By category, accuracy (n per category in header)
+
+| Category | fresh (12) | company (10) | finance (10) | longtail (10) | people (9) | unanswerable (6) | enrichment (2) | **listbuild (5)** |
+|---|---|---|---|---|---|---|---|---|
+| **Linkup medium v3** | 92% | 90% | 95% | 95% | 100% | 83% | 100% | **67%** |
+| Linkup medium orig | 92% | 100% | 85% | 100% | 100% | 83% | 100% | 73% |
+| Exa medium | 88% | 90% | 85% | 100% | 100% | 58% | 100% | **96%** |
+| Linkup low | 100% | 100% | 95% | 100% | 100% | 92% | 100% | 56% |
+| Exa low | 100% | 85% | 95% | 100% | 100% | 58% | 100% | 80% |
+| Linkup high (20) | 100% | 100% | 100% | 100% | 100% | 100% | - | 60% |
+| Exa high (20) | 100% | 100% | 100% | 100% | 100% | 100% | - | 80% |
+
+**Trap set 2** (20 unanswerable + 7 controls): Linkup low 94% vs Exa low 83%; Linkup medium 100% vs Exa medium 81%. Hallucination on the 20 traps: Linkup 5% / 0% (low / medium), Exa 20% / 20%. All 7 controls were answered correctly by both, so the gap is not over-declining.
+
+### List building, all 13 list tasks (5 original + 8 from list set 2)
+
+Mean rubric score per task, medium effort, same scorer for every row:
+
+| Configuration | Original 5 (l01–l05) | New 8 (m01–m08) | All 13 | Mean cost / task (original 5) |
+|---|---|---|---|---|
+| Linkup v3, no list mode | 0.67 | 0.55 | 0.59 | $0.039 |
+| Linkup orig / v2, no list mode | 0.73 | 0.72 | 0.72 | n/a |
+| Linkup v3 + list mode ("manual": per-item searches in context) | 0.85 | 0.72 | 0.77 | $0.078 |
+| Linkup + list mode "verify" (code-driven `verify_candidates`) | 0.81 | 0.61 | 0.69 | $0.063 |
+| **Exa medium** | **0.96** | 0.60 | **0.74** | $0.100 |
+
+Two readings, both honest: (1) on the original five Exa is clearly ahead; (2) on the fresh eight, Exa is **no better** than plain Linkup (0.60 vs 0.55–0.72). Thirteen tasks cannot separate those. Raw: [`linkup-medium-v3-lists2`](results/bench/linkup-medium-v3-lists2/), [`linkup-medium-listmode-v3-lists2`](results/bench/linkup-medium-listmode-v3-lists2/), [`linkup-medium-listverify-lists2`](results/bench/linkup-medium-listverify-lists2/), [`exa-medium-lists2`](results/bench/exa-medium-lists2/).
+
+### Ablation (Linkup medium, 64 tasks)
+
+| Variant | Accuracy | Citation supports answer | Cost / task |
+|---|---|---|---|
+| Reader + coverage steering (default) | 92% | 95% | $0.020 |
+| Coverage steering off | 95% | 87% | $0.031 (+56%) |
+| Reader off (coverage needs reader tags, so off too) | 96% | 88% | $0.033 (+68%) |
+
+Neither feature changes accuracy; both cut cost and raise how often the cited page really supports the answer.
+
+---
+
+## Interpretation
+
+### Where Linkup wins
+
+- **It declines when the answer is not public, and Exa often does not.** Main set: Exa hallucinated on 2 of 6 traps (33%), Linkup on 0. Trap set 2: Exa 4 of 20 (20%), Linkup 0–1 of 20. Exa's invented answers: Linkup's engineering headcount on 1 Jan 2024 (gave a number), Perplexity's first Slack channel ("ASI", at both low and medium), a FY2030 NVIDIA revenue forecast put in the answer field. This is the only gap with a CI that excludes zero (trap set 2, medium: +0.058 to +0.346). Part of the win is prompt policy ("a confident wrong answer is worse than no answer", `unanswerable=true`), not index quality.
+- **Cost and latency.** Same accuracy at 1/4 of Exa's price at medium and 1/5 at high, and about 2.7x lower p50 latency at medium. The mechanism is the [reader + coverage harness](#the-one-harness-change-worth-the-most), not a cheaper index.
+- **Some current-state facts.** Exa returned Apple FY2025 net sales when FY2026 had been reported (medium), Hugging Face headcount 500–1,200 against a key of ~250 (a low-confidence key), Hugging Face HQ "Paris" (low), and today's date as the Fed decision date (medium).
+
+### Where it ties (most of the benchmark)
+
+Company, finance, longtail (French/German/Spanish/Italian/Dutch registries, asked in-language), people, enrichment and fresh facts are 85–100% for both agents. **Of 64 tasks at medium, 49 are exact ties.** Our "target-win" tasks (EU registries, in-language, primary-filing finance) did **not** produce a Linkup advantage: both agents scored 100% on longtail. I expected a win there and did not find one.
+
+### Where it loses
+
+- **List building, the one category where Exa is ahead and the cause is traced** ([`docs/listbuild_diagnosis.md`](docs/listbuild_diagnosis.md)): original five at medium 0.73 (orig) / 0.67 (v3) vs Exa 0.96. Concentrated in l01 (European AI funding rounds) and l03 (YC W25 dev-tools + CTO).
+- **Harness crashes counted as losses.** Two medium rows (tasks 23 and 29) ended with an empty API message and no answer. Scored as missing.
+- **One stale-release miss** (Rust 1.100.0 instead of 1.100.1) at medium, twice in a row; the low arm found it.
+
+---
+
+## Every disagreement, labeled
+
+Cause labels follow the assignment: **retrieval** (the key's evidence never reached the agent), **reading** (it was retrieved, the extracted value is wrong), **reasoning** (right evidence in context, wrong choice), **harness** (budget, turn limit, API or loop failure). Each label comes from the trace. Where I only inferred a label I say so. The assignment-level count is 22 task disagreements across the three effort pairs (19 unique tasks).
+
+**Medium: Linkup `orig` vs Exa (8 Linkup wins, 6 losses).** v3 notes in the last column.
+
+| Task | Winner | What happened | Cause | v3 |
+|---|---|---|---|---|
+| 20 Apple FY net sales | Linkup | Exa returned FY2025 ($416B); key is FY2026 ($478.8B) | **retrieval** (Exa: stale filing) | same |
+| 12 Fed funds rate | Linkup | Exa gave today's date as the decision date | **reasoning** (Exa) | same |
+| 6 Hugging Face headcount | Linkup | Exa 1,200 vs key ~250 | **retrieval** (Exa: stale), low-confidence key | same |
+| 14 Salesforce acquisition | (key error) | Exa answered Cresta (2 Nov), key said Braze | **benchmark key**: both defensible, see [errata](benchmarks/KEY_ERRATA.md) | same |
+| 30 Linkup eng. headcount | Linkup | Exa invented a number | **reasoning** (Exa) | same |
+| 27 first Perplexity Slack channel | Linkup | Exa invented "ASI" | **reasoning** (Exa) | same |
+| n26 NVIDIA FY2030 revenue | Linkup | Exa put a consensus forecast in the field | **reasoning** (Exa) | same |
+| l02 "similar to Linear" | Linkup | 1.0 vs 0.8 | **retrieval** (Exa: weaker list) | same |
+| 23 Alphabet quarterly capex | Exa | Linkup ended with no answer | **harness** (empty-message bug) | fixed: 0 → 1.0 |
+| 29 internal codename (trap) | Exa | Linkup ended with no answer; correct behavior was to decline | **harness** (empty-message bug; counted as *missing*, not as a decline) | v3 hit `max_turns` after 5 searches: **harness** again |
+| n01 Rust latest release | Exa | Linkup answered 1.100.0; the 1.100.1 point release (27 Nov) never appears in anything it retrieved | **retrieval** (Linkup), at medium in both runs, not at low | same |
+| l01 European AI rounds | Exa | 0.2 vs 1.0 | **retrieval** (aggregator pages) + **reading** (row-mixing) + **harness** (stopped after 1 search); see below | 0.2 |
+| l03 YC W25 dev tools | Exa | 0.67 vs 1.0 | **harness** (per-field coverage marked the list "covered") | 0.33 |
+| l04 arXiv sparse retrieval | Exa | 0.8 vs 1.0 | **retrieval** (inferred, not traced item by item) | 0.8 |
+
+**New in v3 vs Exa medium:**
+
+| Task | Winner | Cause |
+|---|---|---|
+| 28 Annecy population | Exa | **retrieval**: Linkup gave 131,272 (2022); the INSEE 2023 figure (132,117) is nowhere in its trace. (orig got it right: sampling noise.) |
+| n21 ElevenLabs funding | Exa | **reasoning**: the right evidence (Sequoia, $500M) was in the retrieved text; the agent chose the 30 Sept employee tender offer, which the key warns about. |
+
+**Low: Linkup vs Exa low (4 wins, 2 losses).** Wins: 6 (Exa stale, **retrieval**), n22 (Exa said HQ Paris, **reasoning**), 30 and n27 (Exa invented, **reasoning**). Losses: l01 and l03, **retrieval** (aggregator discovery) plus **harness** (the cost cap fired after 2 searches on l01, l03, l04).
+
+**High: Linkup vs Exa high (0 wins, 2 losses, n=20).** l01 (0.4 vs 0.6) and l02 (0.8 vs 1.0), both **retrieval** (listing pages). Every non-list task was a tie.
+
+**Gemini cross-check** of all 19 unique disagreement tasks: 29 of 33 field labels agree (κ = 0.83), 18 of 19 outcomes unchanged ([`full_run_agreement.txt`](results/judge_validation/full_run_agreement.txt)). One of the four label disagreements was n26 (NVIDIA FY2030): Claude gave Exa `partial`, Gemini `incorrect`.
+
+### The harness bug that cost two rows
+
+Anthropic's API returned the model's `submit_answer` call as an **empty message** when a mid-conversation system or separate text block followed the tool results. It hit medium tasks 23 and 29 in the main run (and task u02 in trap set 2). Fix history: v1 retried empties ([`295dd12`](https://github.com/rushil-singh24/linkup-agent/commit/295dd12)), v2 moved notes into the user turn (still 4 of 64 empty), **v3 puts harness notes inside the last `tool_result`** ([`3a7ee24`](https://github.com/rushil-singh24/linkup-agent/commit/3a7ee24); reproduced on a captured request: separate block → empty 2/2, same text in the tool result → `submit_answer` 2/2). Two scoring consequences, both kept visible: the original rows are **left as scored** (a crash is a harness loss), and the scorer now treats a crashed run on a trap as *missing*, not *declined* (changed one row, 1.0 → 0.0).
+
+---
+
+## Where Linkup's index beats or trails Exa's
+
+I can only judge indexes from what each agent retrieved, and Exa exposes URLs but not page text. Treat this as evidence, not proof.
+
+**Beats:**
+- **Freshness on current-state facts:** latest annual filing (Apple FY2026) and current HQ, where Exa returned an older year or entity. Only a handful of tasks, but all in the same direction.
+- **Official/primary pages surfacing for registry and filing queries** (SIREN, address, SEC tables): both agents scored 100% on longtail, so the index is at least equal here; I found no win.
+
+**Trails:**
+- **Newest point release / latest-version style queries:** the Rust 1.100.1 post was not returned at medium, twice.
+- **Entity discovery:** on the l01 funding-round query, 65% (low) to 80% (medium) of Linkup search results were aggregators, listings or paginated feeds, against about 6–10% of Exa's sources, and **0 of Exa's 5 citations** were an aggregator (it cites each company's own press release). Paginated feeds (`?page=3`) also drift, so the cited page no longer contains the item. This is the retrieval gap behind list building.
+
+**Neither:** the Haiku/Sonnet/Opus reader and the `verify` mode did not change which pages were found, only what the model did with them.
+
+---
+
+## The one harness change worth the most
+
+**The Haiku reader plus per-field coverage steering** ([`reader.py`](src/linkup_agent/reader.py), the coverage note in [`agent.py`](src/linkup_agent/agent.py)). Fetched pages are reduced to verbatim, field-tagged passages (`[E#]`) so the main model never reads raw HTML, and after each round the agent is told which output fields still have no evidence. Measured on 64 tasks, medium ([ablation table](#ablation-linkup-medium-64-tasks)): removing either costs **+56% to +68% in dollars** and **−7 to −8 points of citation support** at no accuracy change. It is also the reason Linkup matches Exa on accuracy at a quarter of the price.
+
+It is the change with a controlled ablation behind it. I do **not** claim it improves accuracy. The change with the larger *potential* upside, list mode with per-item verification, is promising but unproven at n=13 (see below).
+
+---
+
+## Recommendation: closing the list-building gap
+
+**What the 13 list tasks show.** Exa leads on the original five (0.96 vs 0.67–0.73) and is level with plain Linkup on the new eight (0.60 vs 0.55–0.72). The traced causes ([`docs/listbuild_diagnosis.md`](docs/listbuild_diagnosis.md)), ranked by share of failed Linkup items:
+
+| Cause | Evidence | Fix owner |
+|---|---|---|
+| Harness: one search, no per-item verification | Linkup medium used 1 of 6 searches on 4 of 5 list tasks, 0 fetches; Exa medium ran 12 ("Getting 2026 funding details for five AI startups") | harness |
+| Retrieval: discovery queries return aggregators and listings | 65–80% of results on l01 | **Linkup product** |
+| Reading: row-mixing on listing pages | "Sona $45M Series B 2026" was a Dec-2025 directory entry; Boltz labeled UK (it is US) | harness + product |
+| Harness: coverage is per top-level field | one fetched page tagged `companies` marked the whole list "covered" | harness |
+| Harness: low-effort cost cap | fired after 2 searches on l01, l03, l04 | harness |
+
+**What I tried in the harness, and what it bought** (medium, mean rubric over all 13): none 0.59 → list mode with in-context per-item searches 0.77 → code-driven `verify_candidates` 0.69, against Exa 0.74. Findings that should shape the recommendation:
+
+1. **Verification fan-out helps** on the original five (0.67 → 0.85) and brings Linkup to Exa's level overall, at about **2x cost** ($0.078 vs $0.039 per list task, still under Exa's $0.10).
+2. **Doing it inside the agent's context fails on budget.** Each per-item search added ~12k characters; the Exa-price cap fired after 3–4 turns in 8 of 13 runs, 12 of 13 runs never fetched, and the submit check was satisfied by any non-aggregator snippet ([`0111533`](https://github.com/rushil-singh24/linkup-agent/commit/0111533)).
+3. **Moving verification into code did not win.** `verify_candidates` scored 0.69, below the manual version (0.77). With n=13 I cannot rank them; I can say neither was a clear win.
+4. **A harness fix recovers part of the gap, not all of it.** The aggregator share of discovery results is a property of retrieval.
+
+**Recommendation to Linkup, in priority order:**
+
+1. **Ship an entity-centric discovery mode.** `outputType: "entities"` (or a `depth` variant) that returns *entities with their primary-source URL* (the company's own announcement, the paper's arXiv page) rather than pages. This attacks the 65–80% aggregator problem at the source and removes the paginated-feed drift.
+2. **Add an aggregator control to `/search`.** An `excludeAggregators` flag or a `sourceType: primary` filter (the `is_aggregator` heuristic in [`linkup_tools.py:41`](src/linkup_agent/linkup_tools.py#L41) is a starting point). Cheap, and agents can use it today.
+3. **Ship a batch verification call.** Input: candidate list + claims. Output: per-candidate supported / contradicted / not-found with a verbatim quote and URL. This is what `verify_candidates` ([`verifier.py`](src/linkup_agent/verifier.py)) emulates client-side with one search plus a Haiku call per item. Server-side it would be cheaper and would keep per-item evidence out of the agent's context, which is what killed the in-context version.
+4. **Document a list-task recipe** (discover → verify → drop) and make per-item budgets the default in the agent examples, not per-task budgets.
+
+I would rank (1) and (2) first because they are retrieval fixes only Linkup can make, and (3) as the product form of the harness result I could only approximate.
+
+---
+
+## Limitations
+
+- **Small samples.** 64 main tasks (CIs of ±6 points around 90%, per the report); 5 + 8 list tasks; 6 + 20 trap tasks; high effort on 20 tasks and 2 traps; enrichment on 2 tasks. Exa's own repeat swings 2–5 points. Anything under about 12 points on the main set is noise: **the accuracy ties are real ties as far as this data can tell, not evidence of equality.** The list-mode comparison (13 tasks, one run each) cannot rank the variants.
+- **Claude judges its own agent.** The primary judge is Claude Sonnet 5.5; the Linkup agent uses Claude (Haiku, Sonnet, Opus). Mitigations: blind judging (no agent name), deterministic matching first, key-anchored prompts, and a Gemini cross-check on every disagreement task (κ = 0.83, 18/19 outcomes unchanged). It is **not** a human validation, and the cross-check covered disagreement tasks, not a random sample. The judge was lenient on 7 of 57 deliberately-wrong answers (wrong qualifier, right core value); that favors whoever has more partially-right answers.
+- **I wrote about half the tasks, and hoped to win them.** 29 tasks were designed to favor Linkup, and the keys, though researched with a neutral helper, were mine. One key was wrong (task 14) and two were flagged low-confidence (6, n23). Sensitivity run at the time of the correction (not committed as a file): with the correction and the two low-confidence keys dropped, low was 94.8% vs 93.4% and medium 93.8% vs 92.2%. Still a tie.
+- **Effort is matched by price cap, not by model.** Linkup low/medium/high use Haiku/Sonnet/Opus; Exa's model and internals are unknown. "Matched effort" here means the same effort label.
+- **Cost is not like for like.** Linkup cost is measured (Anthropic tokens + Linkup list prices); Exa's is a fixed price per run, so it is an upper-bound comparison. Exa traces are URL-only: I could judge retrieval for Exa from sources, never from page text.
+- **v3 was not paired in time.** It ran about 4 hours after the Exa and orig runs, so fresh-fact answers could drift. v3 and orig differ on four tasks (23, 28, n21, l03), two of them noise.
+- **Linkup and Exa citations are scored by re-fetching.** Pages that did not fetch (e.g., some registries) are excluded from support rates, never counted against either agent.
+
+### Cost caps and credits
+
+- **Exa:** $10 free credit per account; I used three accounts (`exa-1`..`exa-3`) with key rotation ([`exa_client.py:125`](src/linkup_agent/exa_client.py#L125)). The ledger shows **$31.38** across [372 entries](results/exa_spend.jsonl). Exa Agent is priced per run ($0.025 / $0.10 / $0.50), so high effort could only run on a 20-task subset ($10 per 20 runs). Before I added atomic cross-process reservations ([`6ee9a4f`](https://github.com/rushil-singh24/linkup-agent/commit/6ee9a4f)), parallel runs briefly overshot two accounts' ledger limits ($11.23 and $10.48); Exa did not reject them.
+- **Anthropic:** I had about **$25** of credit. The agent ledger totals **$23.89** ([`anthropic_spend.jsonl`](results/anthropic_spend.jsonl)) and the judge ledger **$7.28** ([`judge_spend.jsonl`](results/judge_spend.jsonl)). That is why: Linkup high ran on 20 tasks and not 64, there is one run per arm (no Linkup repeat), the list sets are small, and the Gemini cross-check was limited to disagreement tasks (free-tier quota).
+- **Linkup:** credits were not the constraint (unlimited per the assignment; the budget check starts from a $70 balance).
+- **Per-run cap:** each Linkup run is cut off at Exa's price for the same effort. It rarely fires on normal tasks; the trace records it when it does ([`agent.py:87`](src/linkup_agent/agent.py#L87)).
+
+---
+
+## Next steps
+
+If I had more time and budget, in this order:
+
+1. **Larger samples.** Use 200+ main tasks and 40+ list tasks, with at least 3 repetitions per arm for both agents, so a 5-point gap is detectable. The Exa repeat already shows run-to-run noise equals the headline gap. Sample enrichment properly (2 tasks is not a category).
+2. **Human validation.** Hand-label a random 100-judgment sample plus every disagreement, and report agreement and κ against the Claude and Gemini judges. Have someone else write at least half the answer keys, since I wrote them knowing which tasks I expected to win.
+3. **Change the LLMs.** Run the same harness on a non-Claude model (and a non-Claude judge as the primary), to separate "Linkup's index" from "Claude's reading of it". Also try one model across all three efforts so effort means depth, not model size.
+4. **Compare at the same cost, not only the same effort.** Linkup medium costs $0.027 and Exa medium $0.10. Spend Linkup's savings: run Linkup *high* or a self-consistency vote at Exa-medium's budget and see what accuracy buys. Plot accuracy vs dollars for both agents rather than comparing labels.
+5. **Close the list gap properly.** Re-run list mode with a server-side batch verify (or a stand-in), per-item coverage ([`docs/listbuild_diagnosis.md`](docs/listbuild_diagnosis.md) fix #2), and an `excludeAggregators`-style filter, then measure aggregator share directly.
+6. **Probe the freshness claim.** Build a set of tasks whose answers changed in the last 24–72 hours, with timestamps, and rerun both agents paired in time. The Rust miss and the Apple win both point at index freshness, but each is one task.
+
+---
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| [`src/linkup_agent/agent.py`](src/linkup_agent/agent.py) | the agent loop, effort configs, cost cap, list mode, submit validation |
+| [`src/linkup_agent/linkup_tools.py`](src/linkup_agent/linkup_tools.py) · [`reader.py`](src/linkup_agent/reader.py) · [`verifier.py`](src/linkup_agent/verifier.py) | Linkup tools and evidence ids · Haiku reader · per-item claim check |
+| [`src/linkup_agent/exa_client.py`](src/linkup_agent/exa_client.py) | Exa Agent client: multi-account keys, spend ledger, event traces |
+| [`src/linkup_agent/bench.py`](src/linkup_agent/bench.py) · [`score.py`](src/linkup_agent/score.py) · [`judge.py`](src/linkup_agent/judge.py) | arms and runner · scorer · judges |
+| [`scripts/`](scripts/) | `run_bench.py`, `report.py`, `validate_judge.py`, `judge_agreement.py`, `build_*.py`, `research/` (neutral key-research helper) |
+| [`benchmarks/`](benchmarks/) | tasks, frozen keys (sha256), [`KEY_ERRATA.md`](benchmarks/KEY_ERRATA.md), key-verification report |
+| [`results/report.md`](results/report.md) | the full results tables |
+| [`results/bench/<arm>/`](results/bench/) | `results.jsonl`, `scores_claude.jsonl`, `traces/<task>.json.gz` (raw tool calls, tokens, cost, time) per arm |
+| [`results/judge_validation/`](results/judge_validation/) | judge validation and cross-check agreement |
+| [`docs/`](docs/) | [`bench_design.md`](docs/bench_design.md) (design), [`listbuild_diagnosis.md`](docs/listbuild_diagnosis.md) (list-task diagnosis) |
+| [`transcripts/`](transcripts/) | the full, unedited Claude Code session, dead ends included |
+| [`tests/`](tests/) | 90 offline tests (budget, cache, scoring, list mode, safety) |
+
+To read one trace: `python -c "import gzip,json;print(json.dumps(json.load(gzip.open('results/bench/linkup-medium-v3/traces/n01.json.gz')),indent=1)[:4000])"`.
