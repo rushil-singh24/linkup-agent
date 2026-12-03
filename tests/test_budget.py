@@ -108,3 +108,40 @@ def test_credit_error_classifier():
 def test_numbered_keys_take_precedence_over_legacy(pool, monkeypatch):
     monkeypatch.setenv("EXA_API_KEY", "legacy")
     assert [a.key for a in pool.accounts()] == ["k1", "k2"]
+
+
+def test_concurrent_reservations_cannot_overdraw(tmp_path, monkeypatch):
+    import threading
+    from linkup_agent import exa_client as ec
+    _clear_exa_env(monkeypatch)
+    monkeypatch.setattr(ec, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setenv("EXA_API_KEY_1", "k1")
+    monkeypatch.setenv("EXA_CREDIT_LIMIT_1", "1.0")
+    monkeypatch.setenv("EXA_API_KEY_2", "k2")
+    monkeypatch.setenv("EXA_CREDIT_LIMIT_2", "1.0")
+    got = []
+
+    def go():
+        try:
+            got.append(ec.reserve_account("high")[0].label)  # $0.50 each: 2 per account, 4 total
+        except ec.ExaBudgetExceeded:
+            got.append(None)
+    ts = [threading.Thread(target=go) for _ in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert sorted(x for x in got if x) == ["exa-1", "exa-1", "exa-2", "exa-2"] and got.count(None) == 2
+    assert ec.spent("exa-1") == 1.0
+
+
+def test_reservation_settled_or_released(tmp_path, monkeypatch):
+    from linkup_agent import exa_client as ec
+    _clear_exa_env(monkeypatch)
+    monkeypatch.setattr(ec, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setenv("EXA_API_KEY_1", "k1")
+    a, rid = ec.reserve_account("medium")
+    assert ec.spent("exa-1") == 0.10
+    ec._record({"account": "exa-1", "reservation_id": rid, "cost_usd": 0.10})  # settled: not double counted
+    assert abs(ec.spent("exa-1") - 0.10) < 1e-9
+    a, rid2 = ec.reserve_account("low")
+    ec.release_reservation(a, rid2)
+    assert abs(ec.spent("exa-1") - 0.10) < 1e-9

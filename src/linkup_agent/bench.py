@@ -30,6 +30,11 @@ BENCH_DIR = REPO_ROOT / "results" / "bench"
 HIGH_SUBSET = ["1", "4", "n21", "9", "12", "n01", "n04", "15", "18", "n18", "20", "23", "n13",
                "25", "27", "n08", "29", "n24", "l01", "l02"]
 
+# Exa medium repeat: every other task within each category (stratified half, fixed rule, 33 tasks).
+REP2_HALF = ["1", "3", "5", "7", "n21", "9", "11", "13", "n01", "n03", "n05", "15", "17", "19", "n19", "n23",
+             "20", "22", "24", "n14", "n16", "25", "27", "n07", "n09", "n11", "29", "n24", "n26", "n28",
+             "l01", "l03", "l05"]
+
 
 @dataclass
 class Arm:
@@ -57,7 +62,7 @@ ARMS = {a.name: a for a in [
     Arm("exa-medium", "exa", "medium", tag=""),
     Arm("exa-high", "exa", "high", tag="", subset=HIGH_SUBSET),
     Arm("exa-low-rep2", "exa", "low", tag="rep2"),
-    Arm("exa-medium-rep2", "exa", "medium", tag="rep2"),
+    Arm("exa-medium-rep2", "exa", "medium", tag="rep2", subset=REP2_HALF),
     Arm("closedbook", "closedbook", "medium"),
 ]}
 

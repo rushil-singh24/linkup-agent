@@ -13,9 +13,11 @@ of EXA_CREDIT_LIMIT and refuse any call that would push spend past EXA_HARD_STOP
 from __future__ import annotations
 
 import json
+from contextlib import contextmanager
 import os
 import sys
 import time
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -78,8 +80,32 @@ def _ledger_rows() -> list[dict]:
 
 
 def spent(account: str | None = None) -> float:
+    """Billed runs plus open reservations (a reservation is closed by the row that settles it, or by a
+    release row if the run never started)."""
     account = account or _account()
-    return sum(float(r.get("cost_usd") or 0.0) for r in _ledger_rows() if r.get("account") == account)
+    rows = [r for r in _ledger_rows() if r.get("account") == account]
+    closed = {r.get("reservation_id") for r in rows if r.get("reservation_id") and not r.get("reservation")}
+    total = 0.0
+    for r in rows:
+        if r.get("reservation"):
+            if r["reservation_id"] not in closed:
+                total += float(r.get("cost_usd") or 0.0)
+        elif not r.get("release"):
+            total += float(r.get("cost_usd") or 0.0)
+    return total
+
+
+@contextmanager
+def _ledger_lock():
+    """Cross-process lock: budget check + reservation must be atomic across threads and processes."""
+    import fcntl
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER.with_suffix(".lock"), "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
 
 
 def exhausted(account: str) -> bool:
@@ -94,6 +120,21 @@ def mark_exhausted(account: str, reason: str) -> None:
 def pool_status() -> list[dict]:
     return [{"account": a.label, "spent": round(spent(a.label), 4), "limit": a.limit,
              "exhausted": exhausted(a.label)} for a in accounts()]
+
+
+def reserve_account(effort: str) -> tuple[ExaAccount, str]:
+    """pick_account + a reservation row, atomically, so concurrent runs cannot overdraw an account."""
+    with _ledger_lock():
+        acct = pick_account(effort)
+        rid = uuid.uuid4().hex
+        _record({"ts": datetime.now(timezone.utc).isoformat(), "account": acct.label, "reservation": True,
+                 "reservation_id": rid, "effort": effort, "cost_usd": FIXED_PRICE.get(effort, 1.0)})
+    return acct, rid
+
+
+def release_reservation(acct: ExaAccount, rid: str) -> None:
+    _record({"ts": datetime.now(timezone.utc).isoformat(), "account": acct.label, "release": True,
+             "reservation_id": rid, "cost_usd": 0.0})
 
 
 def pick_account(effort: str) -> ExaAccount:
@@ -213,18 +254,26 @@ def run_exa_agent(
         return _result(v["raw"], v["events"], effort, hit["latency_s"], v["cost_usd"], cached=True)
 
     while True:
-        acct = pick_account(effort)
+        acct, rid = reserve_account(effort)
         exa = Exa(api_key=acct.key)
         t0 = time.monotonic()
         try:
             run = exa.agent.runs.create(**kwargs)
             break
         except Exception as e:  # out of credits -> mark and rotate; anything else is a real error
+            release_reservation(acct, rid)
             if not _is_credit_error(e):
                 raise
             print(f"[EXA] account {acct.label} rejected for credits ({str(e)[:120]}); rotating.", file=sys.stderr)
             mark_exhausted(acct.label, str(e))
-    finished = exa.agent.runs.poll_until_finished(run.id, poll_interval=3000, timeout_ms=1_800_000)
+    try:
+        finished = exa.agent.runs.poll_until_finished(run.id, poll_interval=3000, timeout_ms=1_800_000)
+    except Exception:
+        # the run was created and may still bill: settle at the fixed price rather than release
+        _record({"ts": datetime.now(timezone.utc).isoformat(), "account": acct.label, "run_id": run.id,
+                 "reservation_id": rid, "task_id": task_id, "effort": effort, "status": "poll_failed",
+                 "cost_usd": FIXED_PRICE[effort]})
+        raise
     latency = round(time.monotonic() - t0, 3)
 
     raw = finished.model_dump(mode="json", by_alias=True) if hasattr(finished, "model_dump") else dict(finished)
@@ -237,6 +286,7 @@ def run_exa_agent(
     _record({
         "ts": datetime.now(timezone.utc).isoformat(),
         "account": acct.label,
+        "reservation_id": rid,
         "run_id": run.id,
         "task_id": task_id,
         "effort": effort,
