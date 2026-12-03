@@ -2606,3 +2606,43 @@
 {"ts": "2026-12-03T03:47:40.912230+00:00", "cost_usd": 0.004582, "note": ""}
 {"ts": "2026-12-03T03:47:44.158436+00:00", "cost_usd": 0.0122, "note": ""}
 {"ts": "2026-12-03T03:47:47.136038+00:00", "cost_usd": 0.012272, "note": ""}
+{"ts": "2026-12-03T17:33:29.820323+00:00", "cost_usd": 0.00076, "note": "low:Who is the current CEO of Anthropic and where is the company"}
+{"ts": "2026-12-03T17:33:29.973684+00:00", "cost_usd": 0.000861, "note": "low:Where is Cohere headquartered and who is its CEO?"}
+{"ts": "2026-12-03T17:33:30.759653+00:00", "cost_usd": 0.00095, "note": "low:What is the current federal funds target rate range set by t"}
+{"ts": "2026-12-03T17:33:30.909789+00:00", "cost_usd": 0.000935, "note": "low:What is the latest stable release version of Python?"}
+{"ts": "2026-12-03T17:33:33.211420+00:00", "cost_usd": 0.00094, "note": "low:Who is the CEO of Mistral AI and where did they study?"}
+{"ts": "2026-12-03T17:33:33.362337+00:00", "cost_usd": 0.000974, "note": "low:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-03T17:33:34.373479+00:00", "cost_usd": 0.000973, "note": "low:What is Alphabet's most recently reported quarterly capital "}
+{"ts": "2026-12-03T17:33:34.624979+00:00", "cost_usd": 0.001005, "note": "low:What was Apple's total net sales in its most recent fiscal y"}
+{"ts": "2026-12-03T17:33:36.390052+00:00", "cost_usd": 0.000796, "note": "low:What year was the Paris bakery 'Du Pain et des Id\u00e9es' founde"}
+{"ts": "2026-12-03T17:33:37.272884+00:00", "cost_usd": 0.001436, "note": "low:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-03T17:33:39.960519+00:00", "cost_usd": 0.001343, "note": "low:What is the latest stable release of the Rust programming la"}
+{"ts": "2026-12-03T17:33:40.373560+00:00", "cost_usd": 0.000941, "note": "low:Unter welcher Handelsregisternummer ist die Celonis SE einge"}
+{"ts": "2026-12-03T17:33:40.871656+00:00", "cost_usd": 0.001157, "note": "low:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-03T17:33:42.193261+00:00", "cost_usd": 0.00161, "note": "low:What is the most recently published 12-month (year-over-year"}
+{"ts": "2026-12-03T17:33:43.443356+00:00", "cost_usd": 0.00087, "note": "low:Who is the current CFO of Snowflake?"}
+{"ts": "2026-12-03T17:33:44.031099+00:00", "cost_usd": 0.000967, "note": "low:What was NVIDIA's total revenue for its fiscal year 2026 (en"}
+{"ts": "2026-12-03T17:33:46.074389+00:00", "cost_usd": 0.000877, "note": "low:What was Mistral AI's exact monthly revenue in March 2025, i"}
+{"ts": "2026-12-03T17:33:47.560920+00:00", "cost_usd": 0.001426, "note": "low:What was the size and date of ElevenLabs' most recent fundin"}
+{"ts": "2026-12-03T17:33:48.911554+00:00", "cost_usd": 0.00119, "note": "low:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T17:33:54.459067+00:00", "cost_usd": 0.002763, "note": "low:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T17:34:07.810948+00:00", "cost_usd": 0.036425, "note": "medium:Who is the current CEO of Anthropic and where is the company"}
+{"ts": "2026-12-03T17:34:08.502463+00:00", "cost_usd": 0.045953, "note": "medium:Where is Cohere headquartered and who is its CEO?"}
+{"ts": "2026-12-03T17:34:10.604492+00:00", "cost_usd": 0.056057, "note": "medium:What is the current federal funds target rate range set by t"}
+{"ts": "2026-12-03T17:34:10.834331+00:00", "cost_usd": 0.04398, "note": "medium:What is the latest stable release version of Python?"}
+{"ts": "2026-12-03T17:34:16.532085+00:00", "cost_usd": 0.039011, "note": "medium:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-03T17:34:17.196172+00:00", "cost_usd": 0.045264, "note": "medium:Who is the CEO of Mistral AI and where did they study?"}
+{"ts": "2026-12-03T17:34:20.249153+00:00", "cost_usd": 0.05572, "note": "medium:What was Apple's total net sales in its most recent fiscal y"}
+{"ts": "2026-12-03T17:34:20.672015+00:00", "cost_usd": 0.060182, "note": "medium:What is Alphabet's most recently reported quarterly capital "}
+{"ts": "2026-12-03T17:34:24.799001+00:00", "cost_usd": 0.046837, "note": "medium:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-03T17:34:25.550942+00:00", "cost_usd": 0.049583, "note": "medium:What year was the Paris bakery 'Du Pain et des Id\u00e9es' founde"}
+{"ts": "2026-12-03T17:34:29.764316+00:00", "cost_usd": 0.049212, "note": "medium:What is the latest stable release of the Rust programming la"}
+{"ts": "2026-12-03T17:34:32.480778+00:00", "cost_usd": 0.051874, "note": "medium:What is the most recently published 12-month (year-over-year"}
+{"ts": "2026-12-03T17:34:32.517336+00:00", "cost_usd": 0.043425, "note": "medium:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-03T17:34:33.605536+00:00", "cost_usd": 0.04636, "note": "medium:Unter welcher Handelsregisternummer ist die Celonis SE einge"}
+{"ts": "2026-12-03T17:34:38.488980+00:00", "cost_usd": 0.047223, "note": "medium:What was NVIDIA's total revenue for its fiscal year 2026 (en"}
+{"ts": "2026-12-03T17:34:41.359495+00:00", "cost_usd": 0.048936, "note": "medium:Who is the current CFO of Snowflake?"}
+{"ts": "2026-12-03T17:34:42.703828+00:00", "cost_usd": 0.042635, "note": "medium:What was the size and date of ElevenLabs' most recent fundin"}
+{"ts": "2026-12-03T17:34:47.973287+00:00", "cost_usd": 0.049336, "note": "medium:What was Mistral AI's exact monthly revenue in March 2025, i"}
+{"ts": "2026-12-03T17:34:51.069348+00:00", "cost_usd": 0.057881, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T17:34:52.092730+00:00", "cost_usd": 0.062455, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}

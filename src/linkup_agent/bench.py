@@ -89,6 +89,9 @@ ARMS = {a.name: a for a in [
     Arm("linkup-medium-listverify", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
         kwargs={"list_mode": "verify"}),
     Arm("linkup-medium-listverify-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": "verify"}),
+    # depth floors (min_searches / min_fetches): low and medium on the same 20 tasks as linkup-high
+    Arm("linkup-low-floor", "linkup", "low", subset=HIGH_SUBSET),
+    Arm("linkup-medium-floor", "linkup", "medium", subset=HIGH_SUBSET),
 ]}
 
 
