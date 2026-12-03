@@ -36,6 +36,7 @@ from anthropic.types.beta import BetaMessage
 from . import cache
 from .linkup_tools import is_aggregator, LinkupTools
 from .reader import make_reader
+from .verifier import TOOL as VERIFY_TOOL, make_verifier
 from .pricing import PRICES, usage_cost as _usage_cost
 from .spend import record_anthropic
 
@@ -121,6 +122,18 @@ LIST_BUDGET = {"low": dict(max_turns=5, max_searches=4, max_fetches=1),
                "medium": dict(max_turns=10, max_searches=12, max_fetches=6),
                "high": dict(max_turns=24, max_searches=30, max_fetches=16)}
 LIST_REPAIRS = 3
+
+LIST_NOTE_VERIFY = """
+This is a LIST task: `{field}` must hold up to {n} items, and every item must satisfy every requirement in the task.
+1. Discover: 1-2 broad searches to collect about {n2} candidates. Listing pages, directories, "top N" articles and
+   funding trackers are fine for finding candidates.
+2. Verify: call verify_candidates ONCE with all candidates (name + the exact values you would report). The harness
+   searches each candidate on its own and checks every claim, returning SUPPORTED / CONTRADICTED / NOT FOUND with
+   evidence ids. Keep candidates whose claims are supported and that meet the requirements; drop contradicted ones;
+   for a NOT FOUND claim either run one targeted search/fetch or drop the candidate. Use the verified values.
+Return fewer items rather than unverified ones. Cite each item at item level (e.g. "{field}.0.amount") with the
+[E#] ids from verification. Each item needs at least one citation that is not an aggregator/listing page.
+"""
 
 LIST_NOTE = """
 This is a LIST task: `{field}` must hold up to {n} items, and every item must satisfy every requirement in the task.
@@ -344,9 +357,12 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
 
 def _run_single(query: str, effort: str, output_schema: dict | None, client: anthropic.Anthropic,
                 tools_factory=None, cost_cap: float | None = None, reader: bool | None = None,
-                coverage: bool | None = None, list_mode: bool = False) -> dict:
+                coverage: bool | None = None, list_mode: bool | str = False) -> dict:
+    """list_mode: False | True/"verify" (code-driven per-item verification) | "manual" (first version:
+    per-item searches by the agent itself, kept for reproducing earlier runs)."""
     cfg = EFFORTS[effort]
     lst = list_field(output_schema) if list_mode else None
+    list_kind = ("verify" if list_mode is True else list_mode) if lst else None
     if lst:
         cfg = EffortConfig(**{**cfg.__dict__, **LIST_BUDGET[effort]})
     use_reader = cfg.reader if reader is None else reader
@@ -374,13 +390,18 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
                            effort=effort, budget=budget,
                            reader_note=READER_NOTE.format(raw=raw_note) if use_reader else "")
     if lst:
-        system += LIST_NOTE.format(field=lst[0], n=lst[1], n2=2 * lst[1])
+        note = LIST_NOTE_VERIFY if list_kind == "verify" else LIST_NOTE
+        system += note.format(field=lst[0], n=lst[1], n2=2 * lst[1])
     max_repairs = LIST_REPAIRS if lst else MAX_REPAIRS
     user = f"Research task:\n{query}"
     if output_schema:
         user += f"\n\nReturn `data` matching this JSON Schema:\n{json.dumps(output_schema, indent=2)}"
     messages: list[dict] = [{"role": "user", "content": user}]
     tool_defs = _tools(cfg_eff, output_schema)
+    verifier = None
+    if list_kind == "verify":
+        tool_defs = tool_defs[:2] + [VERIFY_TOOL] + tool_defs[2:]
+        verifier = make_verifier(client, query, lst[0], lt, cfg.depths[-1])
 
     t0 = time.monotonic()
     llm_calls, events, warnings = [], [], []
@@ -467,6 +488,8 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             elif name == "linkup_fetch":
                 out, err, rec = lt.fetch(b.input.get("url", ""), b.input.get("render_js", False),
                                          bool(b.input.get("raw", False)))
+            elif name == "verify_candidates" and verifier is not None:
+                out, err, rec = verifier(b.input.get("candidates") or [])
             elif name == "submit_answer":
                 return None  # handled below
             else:  # every tool_use must get a tool_result, even a hallucinated tool name
@@ -541,7 +564,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             "real_spend_usd": {"llm": round(llm_real_cost, 6), "reader": reader_real, "linkup": lt.real_cost_usd},
             "warnings": warnings,
             "safety": dict(safety, overshoot_usd=round(max(0.0, total - cap), 6)),
-            "features": {"reader": use_reader, "coverage": use_coverage, "list_mode": bool(lst)},
+            "features": {"reader": use_reader, "coverage": use_coverage, "list_mode": list_kind or False},
             "reader_calls": lt.reader_calls, "coverage": coverage_log,
             "evidence": {e.id: {"kind": e.kind, "url": e.url, "fields": e.fields} for e in lt.evidence.values()},
         },
@@ -551,7 +574,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
 def run_agent(query: str, effort: str = "medium", output_schema: dict | None = None,
               input_data: list[dict] | None = None, max_parallel_rows: int = 4,
               client: anthropic.Anthropic | None = None, tools_factory=None, cost_cap: float | None = None,
-              reader: bool | None = None, coverage: bool | None = None, list_mode: bool = False) -> dict:
+              reader: bool | None = None, coverage: bool | None = None, list_mode: bool | str = False) -> dict:
     if effort not in EFFORTS:
         raise ValueError(f"effort must be one of {list(EFFORTS)}")
     client = client or anthropic.Anthropic()

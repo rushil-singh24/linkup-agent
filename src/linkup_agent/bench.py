@@ -74,17 +74,21 @@ ARMS = {a.name: a for a in [
     Arm("linkup-medium-v2", "linkup", "medium"),
     # list mode (discover -> verify per item, enforced at submit) on the original list tasks
     Arm("linkup-medium-listmode", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
-        kwargs={"list_mode": True}),
+        kwargs={"list_mode": "manual"}),
     # second list set, written after the diagnosis: v2 without list mode, v2 with list mode, and Exa
     Arm("linkup-medium-v2-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl"),
-    Arm("linkup-medium-listmode-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": True}),
+    Arm("linkup-medium-listmode-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": "manual"}),
     Arm("exa-medium-lists2", "exa", "medium", tag="", tasks_file="tasks_lists2.jsonl"),
     # v3 harness: notes inside the last tool_result (v2's separate text block still triggered empty messages)
     Arm("linkup-medium-v3", "linkup", "medium"),
     Arm("linkup-medium-v3-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl"),
     Arm("linkup-medium-listmode-v3", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
-        kwargs={"list_mode": True}),
-    Arm("linkup-medium-listmode-v3-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": True}),
+        kwargs={"list_mode": "manual"}),
+    Arm("linkup-medium-listmode-v3-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": "manual"}),
+    # list mode v2: code-driven per-item verification (verify_candidates: Linkup search + Haiku claim check)
+    Arm("linkup-medium-listverify", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
+        kwargs={"list_mode": "verify"}),
+    Arm("linkup-medium-listverify-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": "verify"}),
 ]}
 
 

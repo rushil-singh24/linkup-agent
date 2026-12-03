@@ -88,3 +88,58 @@ def test_list_mode_off_by_default_keeps_old_behavior():
 
 def test_list_budget_is_larger_than_default():
     assert LIST_BUDGET["medium"]["max_searches"] > agent.EFFORTS["medium"].max_searches
+
+
+class _VerdictClient:
+    """Fake Anthropic client for the verifier: returns a fixed JSON verdict."""
+    def __init__(self, verdict):
+        import json as _j
+        from types import SimpleNamespace as NS
+        self.calls = []
+        outer = self
+
+        def create(**kw):
+            outer.calls.append(kw)
+            return NS(model_dump=lambda mode=None: {"model": "claude-haiku-5-5", "content": [{"type": "text", "text": _j.dumps(verdict)}],
+                                                    "usage": {"input_tokens": 1000, "output_tokens": 100}})
+        self.messages = NS(create=create)
+
+
+def test_verifier_keeps_verbatim_quotes_and_downgrades_invented_ones():
+    from linkup_agent.verifier import make_verifier
+    lt = _tools_with(["https://acme.ai/news", "https://midu.si/all?page=2"])
+    lt.n_search = 0  # fresh budget for the verifier
+    def handler(req):
+        return httpx.Response(200, json={"results": [
+            {"name": "Acme raises", "url": "https://acme.ai/news", "content": "Acme raised a $20M Series A in March 2026."},
+            {"name": "Feed", "url": "https://midu.si/all?page=2", "content": "Acme $25M"}]})
+    lt.http = httpx.Client(transport=httpx.MockTransport(handler))
+    verdict = {"claims": [{"field": "amount", "status": "supported", "source": 1, "quote": "Acme raised a $20M Series A"},
+                          {"field": "date", "status": "supported", "source": 1, "quote": "announced on April 1"}],
+               "meets_requirements": "yes", "reason": "European AI startup"}
+    v = make_verifier(_VerdictClient(verdict), "Find AI startups", "companies", lt, "fast")
+    out, err, rec = v([{"name": "Acme", "claims": {"amount": "$20M", "date": "2026-03"}}])
+    assert not err and "amount: SUPPORTED [E" in out and "date: NOT FOUND" in out  # invented quote dropped
+    eid = rec["verified"][0]["claims"][0]["id"]
+    assert lt.get(eid).url == "https://acme.ai/news" and lt.get(eid).fields == ["companies"]
+    assert lt.reader_calls and lt.reader_calls[-1]["kind"] == "verifier"  # Haiku cost is counted
+    assert any(c.get("purpose") == "verify" for c in lt.calls)  # Linkup search is budgeted + billed
+
+
+def test_agent_exposes_verify_tool_and_cites_its_evidence(monkeypatch):
+    from linkup_agent import verifier as vmod
+    def fake_make(client, task, lf, lt, depth):
+        def verify(cands):
+            ids = [lt.add_evidence("E", "snippet", f"https://{c['name'].lower()}.io/news", "verified quote", [lf]).id for c in cands]
+            return "Verification results: " + " ".join(f"{c['name']} SUPPORTED [{i}]" for c, i in zip(cands, ids)), False, {}
+        return verify
+    monkeypatch.setattr(agent, "make_verifier", fake_make)
+    verify_call = [{"type": "tool_use", "id": "v1", "name": "verify_candidates",
+                    "input": {"candidates": [{"name": "Acme", "claims": {}}, {"name": "Beta", "claims": {}}]}}]
+    good = _submit(1, [{"field": "companies.0.name", "id": "E1"}, {"field": "companies.1.name", "id": "E2"}])
+    c = ScriptedClient([verify_call, good])
+    r = run_agent("Find 2 companies", "medium", LIST_SCHEMA, client=c, tools_factory=_tf([]), reader=False,
+                  list_mode=True, cost_cap=10.0)
+    assert r["trace"]["stop"] == "submitted" and r["trace"]["repairs"] == 0
+    assert r["trace"]["features"]["list_mode"] == "verify"
+    assert [x["url"] for x in r["citations"]] == ["https://acme.io/news", "https://beta.io/news"]

@@ -176,6 +176,30 @@ class LinkupTools:
         self.calls.append(rec)
         return ("\n\n".join(lines) or "No results.") + "\n\n" + self.remaining(), False, rec
 
+    def raw_search(self, query: str, depth: str = "standard", max_results: int = 5) -> tuple[list[dict], dict]:
+        """A budgeted, billed search whose results are NOT shown to the agent (used by the list-mode
+        verifier, which hands them to a Haiku checker). Returns (results, call record)."""
+        depth = depth if depth in self.allowed_depths else self.allowed_depths[-1]
+        if err := self._reserve("search", depth):
+            return [], {"tool": "verify_search", "error": err, "cost_usd": 0.0}
+        body: dict[str, Any] = {"q": query, "depth": depth, "outputType": "searchResults"}
+        t0 = time.monotonic()
+        rec: dict[str, Any] = {"tool": "linkup_search", "args": body, "cost_usd": SEARCH_COST[depth], "purpose": "verify"}
+        try:
+            data, meta = self._post("search", body, SEARCH_COST[depth])
+            results = (data.get("results") or [])[:max_results]
+        except Exception as e:
+            rec.update(latency_s=round(time.monotonic() - t0, 3), error=str(e)[:300], cost_usd=0.0)
+            self.calls.append(rec)
+            return [], rec
+        rec.update(latency_s=meta["latency_s"], cached=meta["cached"], n_results=len(results),
+                   urls=[x.get("url") for x in results])
+        self.calls.append(rec)
+        return results, rec
+
+    def add_evidence(self, prefix: str, kind: str, url: str, text: str, fields=None) -> Evidence:
+        return self._add(prefix, kind, url, text, fields)
+
     def fetch(self, url: str, render_js: bool = False, raw: bool = False) -> tuple[str, bool, dict]:
         if err := self._reserve("fetch", raw=raw):
             return err, True, {}
