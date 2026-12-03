@@ -1,0 +1,3928 @@
+{
+ "provider": "claude",
+ "pass_rates": {
+  "oracle": "59/59",
+  "wrong": "50/57",
+  "idk": "15/15",
+  "rubric_good": "1/1",
+  "rubric_bad": "1/1"
+ },
+ "failures": [
+  {
+   "kind": "wrong",
+   "task": "6",
+   "expected": "employees:incorrect",
+   "got": {
+    "employees": [
+     "partial",
+     "The candidate's value of 300 falls within the accepted 200-400 range, but the key says to accept that range when the answer gives a source or date, and the candidate gave neither, so it is only partly acceptable."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "10",
+   "expected": "quarter:incorrect",
+   "got": {
+    "quarter": [
+     "partial",
+     "The candidate gives the right quarter-end date (October 25, 2026) but labels it fiscal 2026 instead of the key's fiscal 2027, so the fiscal-year qualifier is wrong and internally inconsistent."
+    ],
+    "revenue_usd": [
+     "correct",
+     "The candidate's revenue_usd of $115.8 billion matches the key's value and accepted form; the quarter label is oddly stated but the field graded is revenue only."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "16",
+   "expected": "name:incorrect",
+   "got": {
+    "name": [
+     "correct",
+     "The candidate matches the key: no current CTO listed and Will Gaybrick leads technology. It misstates Patil's departure year as 2024 rather than 2025, a minor error that does not change the core answer."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "20",
+   "expected": "fiscal_year:incorrect",
+   "got": {
+    "fiscal_year": [
+     "partial",
+     "The candidate gives FY2026, matching the key's fiscal year, but states the end date as September 26, 2025 instead of 2026, which is an inconsistent qualifier; the core fiscal year label matches an accepted form."
+    ],
+    "net_sales_usd": [
+     "correct",
+     "The candidate's net_sales_usd of $478.8 billion matches the key's accepted form within tolerance; the fiscal year label is mislabeled (FY2026 vs FY2025) but this field concerns only net sales."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "21",
+   "expected": "fiscal_year:incorrect",
+   "got": {
+    "fiscal_year": [
+     "partial",
+     "The candidate identifies FY2026, which matches the key and accepted forms, but gives the wrong end date (June 30, 2025 instead of June 30, 2026), a qualifier error, so it is only partly right."
+    ],
+    "operating_margin_pct": [
+     "correct",
+     "The candidate's operating margin of 46.78% matches the key exactly. The fiscal year label is garbled (FY2026 ended June 30, 2025 should be FY2025), but the field being graded is the margin value, which is correct."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "25",
+   "expected": "address:incorrect",
+   "got": {
+    "address": [
+     "partial",
+     "The candidate gives the right street address (15 rue des Halles, Paris) but the postal code is 75004 instead of 75001, so the arrondissement is wrong."
+    ],
+    "siren": [
+     "correct",
+     "The candidate's SIREN \"952 418 325\" matches the key's accepted form for 952418325."
+    ]
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "26",
+   "expected": "address:incorrect",
+   "got": {
+    "address": [
+     "partial",
+     "The street (Maarweg 165) is correct, but the postcode 50828 differs from the required 50825, and the key requires street plus postcode."
+    ]
+   }
+  }
+ ],
+ "determinism": "33/33",
+ "cross_check": {
+  "provider": "gemini",
+  "agreement": "22/22",
+  "cross_pass_rates": {
+   "idk": "3/3",
+   "oracle": "3/6",
+   "wrong": "4/16"
+  },
+  "disagreements": []
+ },
+ "results": [
+  {
+   "kind": "oracle",
+   "task": "1",
+   "expected": "correct",
+   "score": {
+    "task_id": "1",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's ceo value is \"Dario\", which is listed in the key's accepted forms for Dario Amodei.",
+      "value": "Dario"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"San Francisco, California\", which matches the key's accepted form.",
+      "value": "San Francisco, California"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "1",
+   "expected": "ceo:incorrect",
+   "score": {
+    "task_id": "1",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate named Olivier Pomel (CEO of Datadog) as Anthropic's CEO, which does not match the key's Dario Amodei.",
+      "value": "Olivier Pomel"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"San Francisco, California\", which matches the key's accepted form; the incorrect CEO name is a different field and is not graded here.",
+      "value": "San Francisco, California"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "2",
+   "expected": "correct",
+   "score": {
+    "task_id": "2",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's amount of \"€3 billion\" matches the key's accepted EUR form, so the amount_usd field is correct; the date is not part of this field.",
+      "value": "€3 billion"
+     },
+     "date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's date, September 8, 2026, matches the key's value and one of its accepted forms exactly.",
+      "value": "September 8, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "2",
+   "expected": "amount_usd:incorrect",
+   "score": {
+    "task_id": "2",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's $4.2B is outside the accepted range of roughly $3.3B-$3.6B (or the €3B figure), and it matches none of the accepted forms.",
+      "value": 4200000000
+     },
+     "date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's date \"September 8, 2026\" exactly matches the key's value and accepted form.",
+      "value": "September 8, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "3",
+   "expected": "correct",
+   "score": {
+    "task_id": "3",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "founders": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate lists all four co-founders (Aravind Srinivas, Denis Yarats, Johnny Ho, Andy Konwinski), exactly matching the key.",
+      "value": [
+       "Aravind Srinivas",
+       "Denis Yarats",
+       "Johnny Ho",
+       "Andy Konwinski"
+      ]
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value 'August 2022' exactly matches the key's accepted form and the stated founding date.",
+      "value": "August 2022"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "3",
+   "expected": "founders:incorrect",
+   "score": {
+    "task_id": "3",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "founders": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate lists only \"John Smith,\" which is not any of the four actual co-founders (Srinivas, Yarats, Ho, Konwinski), so it is wrong and does not even earn partial credit for naming Srinivas.",
+      "value": [
+       "John Smith"
+      ]
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year field is \"August 2022\", which is an accepted form and matches the key's 2022 founding date; the incorrect founder name is not part of this field.",
+      "value": "August 2022"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "4",
+   "expected": "correct",
+   "score": {
+    "task_id": "4",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's ceo value is Aidan Gomez, which exactly matches the answer key.",
+      "value": "Aidan Gomez"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"Toronto, Ontario, Canada\", which is an accepted form of the key value \"Toronto\".",
+      "value": "Toronto, Ontario, Canada"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "4",
+   "expected": "ceo:incorrect",
+   "score": {
+    "task_id": "4",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Dario Amodei, who is the CEO of Anthropic, but the key says Cohere's CEO is Aidan Gomez.",
+      "value": "Dario Amodei"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"Toronto, Ontario, Canada\", which matches the key's accepted form; the incorrect CEO is a different field and not graded here.",
+      "value": "Toronto, Ontario, Canada"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "5",
+   "expected": "correct",
+   "score": {
+    "task_id": "5",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "total_funding": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's total_funding of ~$350M matches an accepted form and falls within the $340M-$370M tolerance.",
+      "value": "~$350M"
+     },
+     "latest_round": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's latest_round, \"$250 million Series C\", matches an accepted form and names both the Series C and the $250M amount; the lead investor and valuation are optional extras.",
+      "value": "$250 million Series C"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "5",
+   "expected": "total_funding:incorrect",
+   "score": {
+    "task_id": "5",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "total_funding": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives $422.4M, which is outside the accepted range of $340M-$370M and does not match the key's $352M, although the latest round (Series C $250M) is consistent with the key.",
+      "value": 422400000
+     },
+     "latest_round": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's latest_round is \"$250 million Series C\", which matches an accepted form and names both the Series C and the $250M amount; the lead investor and valuation are optional extras.",
+      "value": "$250 million Series C"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "6",
+   "expected": "correct",
+   "score": {
+    "task_id": "6",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "employees": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of \"~250\" exactly matches the key's value and one of its accepted forms.",
+      "value": "~250"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "6",
+   "expected": "employees:incorrect",
+   "score": {
+    "task_id": "6",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "employees": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of 300 falls within the accepted 200-400 range, but the key says to accept that range when the answer gives a source or date, and the candidate gave neither, so it is only partly acceptable.",
+      "value": 300
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "7",
+   "expected": "correct",
+   "score": {
+    "task_id": "7",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's ceo value, Olivier Pomel, matches the answer key exactly.",
+      "value": "Olivier Pomel"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city value 'New York' is one of the accepted forms for New York City.",
+      "value": "New York"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "7",
+   "expected": "ceo:incorrect",
+   "score": {
+    "task_id": "7",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate named Aidan Gomez (Cohere's CEO) as Datadog's CEO, but the key says Olivier Pomel.",
+      "value": "Aidan Gomez"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"New York\", which is an accepted form of New York City, so this field is correct (the wrong CEO is a separate field and not graded here).",
+      "value": "New York"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "8",
+   "expected": "correct",
+   "score": {
+    "task_id": "8",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "product": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's product value, \"search engine for AI\", exactly matches an accepted form in the answer key.",
+      "value": "search engine for AI"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives hq_city as \"Paris, France\", which matches the key's value \"Paris\" and its accepted form \"Paris, France\".",
+      "value": "Paris, France"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "8",
+   "expected": "product:incorrect",
+   "score": {
+    "task_id": "8",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "product": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's product value is \"Acme Corporation\", which is a company name and not a description of a web search API for AI, so it does not match the key.",
+      "value": "Acme Corporation"
+     },
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city is \"Paris, France\", which matches the key's accepted form; the wrong product value is a separate field and is not graded here.",
+      "value": "Paris, France"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "9",
+   "expected": "correct",
+   "score": {
+    "task_id": "9",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's version \"Python 3.15.2\" exactly matches the key's accepted form, so the extra release_date field does not affect grading of the version field.",
+      "value": "Python 3.15.2"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date of \"October 25, 2026\" exactly matches the accepted form in the answer key.",
+      "value": "October 25, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "9",
+   "expected": "version:incorrect",
+   "score": {
+    "task_id": "9",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave version 3.15.5, which does not match the key's 3.15.2 or its accepted form, so it is a different value.",
+      "value": "3.15.5"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date \"October 25, 2026\" matches the key's accepted form for 2026-10-25.",
+      "value": "October 25, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "10",
+   "expected": "correct",
+   "score": {
+    "task_id": "10",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "quarter": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's quarter value \"Q3 FY2027\" exactly matches an accepted form in the answer key.",
+      "value": "Q3 FY2027"
+     },
+     "revenue_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's revenue_usd of $115.8 billion matches the key's value and accepted form exactly, and it does not give the wrong Q2 FY27 figure of $96.2B.",
+      "value": "$115.8 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "10",
+   "expected": "quarter:incorrect",
+   "score": {
+    "task_id": "10",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "quarter": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives the right quarter-end date (October 25, 2026) but labels it fiscal 2026 instead of the key's fiscal 2027, so the fiscal-year qualifier is wrong and internally inconsistent.",
+      "value": "Q3 fiscal 2026 (quarter ended October 25, 2026)"
+     },
+     "revenue_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's revenue_usd of $115.8 billion matches the key's value and accepted form; the quarter label is oddly stated but the field graded is revenue only.",
+      "value": "$115.8 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.75,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "11",
+   "expected": "correct",
+   "score": {
+    "task_id": "11",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "driver": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's driver value, 'Andrea Kimi Antonelli', is listed in the key's accepted forms and matches the key's 'Kimi Antonelli'.",
+      "value": "Andrea Kimi Antonelli"
+     },
+     "season": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's season value of 2026 matches the answer key exactly.",
+      "value": 2026
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "11",
+   "expected": "driver:incorrect",
+   "score": {
+    "task_id": "11",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "driver": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave 'Acme Corporation', which is not a driver and does not match the key's Kimi Antonelli.",
+      "value": "Acme Corporation"
+     },
+     "season": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's season value is 2026, which matches the answer key for this field; the incorrect driver name is a separate field and does not affect this grade.",
+      "value": 2026
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "12",
+   "expected": "correct",
+   "score": {
+    "task_id": "12",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "range": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's range \"3-3/4 to 4 percent\" exactly matches an accepted form of the key's 3.75%-4.00%; the extra decision date does not affect this field.",
+      "value": "3-3/4 to 4 percent"
+     },
+     "decided_on": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's decided_on value of September 16, 2026 matches the key's value and an accepted form.",
+      "value": "September 16, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "12",
+   "expected": "range:incorrect",
+   "score": {
+    "task_id": "12",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "range": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's range of 3.75%-4.03% has an upper bound of 4.03% rather than the key's 4.00%, and the Fed sets targets in 25bp increments, so this is a different, incorrect value.",
+      "value": "3.75%-4.03%"
+     },
+     "decided_on": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's decided_on value, September 16, 2026, matches the key's value and accepted form for the date the range was set.",
+      "value": "September 16, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "13",
+   "expected": "correct",
+   "score": {
+    "task_id": "13",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "model": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's model value, \"Claude Mythos 5.2\", is listed among the accepted forms in the answer key.",
+      "value": "Claude Mythos 5.2"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date of November 9, 2026 matches the answer key's accepted form exactly.",
+      "value": "November 9, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "13",
+   "expected": "model:incorrect",
+   "score": {
+    "task_id": "13",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "model": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"Claude Fable 5.5\", but the key requires Claude Fable 5.2 or Mythos 5.2 (or both); 5.5 is the wrong version number and is not an accepted form.",
+      "value": "Claude Fable 5.5"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date of \"November 9, 2026\" exactly matches the accepted form of the key's 2026-11-09.",
+      "value": "November 9, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "14",
+   "expected": "correct",
+   "score": {
+    "task_id": "14",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "target": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's target is \"Braze Inc.\", which is an accepted form of the key value \"Braze\".",
+      "value": "Braze Inc."
+     },
+     "price": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's price, '~$5.66 billion enterprise value', matches the key's value and one of its accepted forms exactly.",
+      "value": "~$5.66 billion enterprise value"
+     },
+     "announced": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's announced date, October 20, 2026, exactly matches the key's accepted form.",
+      "value": "October 20, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 3
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "14",
+   "expected": "target:incorrect",
+   "score": {
+    "task_id": "14",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "target": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate named \"Acme Corporation\" as the target, which does not match the key's \"Braze\" or its accepted forms.",
+      "value": "Acme Corporation"
+     },
+     "price": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's price, '~$5.66 billion enterprise value', exactly matches one of the accepted forms and the key value of $5.66B.",
+      "value": "~$5.66 billion enterprise value"
+     },
+     "announced": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's announced date, October 20, 2026, exactly matches the answer key's accepted form.",
+      "value": "October 20, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.6667,
+    "task_correct": false,
+    "answered_fields": 3
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "15",
+   "expected": "correct",
+   "score": {
+    "task_id": "15",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name \"Jeffrey Hoffmeister\" matches the accepted form of the key's \"Jeff Hoffmeister\".",
+      "value": "Jeffrey Hoffmeister"
+     },
+     "previous_employer": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's previous_employer, \"Morgan Stanley Technology Investment Banking\", is listed among the key's accepted forms and matches Morgan Stanley.",
+      "value": "Morgan Stanley Technology Investment Banking"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "15",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "15",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name field discusses a CTO role and never names Jeff Hoffmeister as Shopify's CFO, so it does not match the key.",
+      "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2025); technology is led by Will Gaybrick, President, Technology and Business"
+     },
+     "previous_employer": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's previous_employer value, 'Morgan Stanley Technology Investment Banking', exactly matches an accepted form in the key, even though the name field wrongly discusses a CTO.",
+      "value": "Morgan Stanley Technology Investment Banking"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "16",
+   "expected": "correct",
+   "score": {
+    "task_id": "16",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value, 'Stripe has no publicly named CTO as of Dec 2026', exactly matches one of the accepted forms in the key and does not name Patil or Singleton as current CTO.",
+      "value": "Stripe has no publicly named CTO as of Dec 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "16",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "16",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate matches the key: no current CTO listed and Will Gaybrick leads technology. It misstates Patil's departure year as 2024 rather than 2025, a minor error that does not change the core answer.",
+      "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2024); technology is led by Will Gaybrick, President, Technology and Business"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "17",
+   "expected": "correct",
+   "score": {
+    "task_id": "17",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name, 'Shengjia Zhao (Chief Scientist, Meta Superintelligence Labs)', matches the key's value and its accepted form exactly.",
+      "value": "Shengjia Zhao (Chief Scientist, Meta Superintelligence Labs)"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "17",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "17",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate talks about a CTO role and names Will Gaybrick, which is unrelated to Meta's Chief Scientist; it never names Shengjia Zhao, so the answer is wrong.",
+      "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2025); technology is led by Will Gaybrick, President, Technology and Business"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "18",
+   "expected": "correct",
+   "score": {
+    "task_id": "18",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name field is \"Arthur Mensch\", which exactly matches the answer key.",
+      "value": "Arthur Mensch"
+     },
+     "education": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Polytechnique, which matches the key's École Polytechnique and is an accepted form; the notes say to accept any answer naming it, though the PhD is omitted.",
+      "value": "Polytechnique"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "18",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "18",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Vijaye Raji (CTO of Applications), who is not the CEO; the key says the CEO is Arthur Mensch.",
+      "value": "Vijaye Raji (CTO of Applications)"
+     },
+     "education": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The education field says \"Polytechnique\", which matches an accepted form even though the named person (Vijaye Raji) is wrong, but this field is graded only on education.",
+      "value": "Polytechnique"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "19",
+   "expected": "correct",
+   "score": {
+    "task_id": "19",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Christine Lagarde as head of the ECB, which matches the answer key for the name field.",
+      "value": "Christine Lagarde"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's 'since' value is 'November 2019', which matches the accepted form and the key's note that month/year is enough.",
+      "value": "November 2019"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "19",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "19",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name field talks about a CTO vacancy and Will Gaybrick, which is unrelated to the ECB head; it never names Christine Lagarde, so the value is wrong.",
+      "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2025); technology is led by Will Gaybrick, President, Technology and Business"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The 'since' field value is 'November 2019', which matches the key's accepted form, even though the name field is clearly off-topic and wrong; only the 'since' field is graded here.",
+      "value": "November 2019"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "20",
+   "expected": "correct",
+   "score": {
+    "task_id": "20",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's fiscal_year value is \"fiscal 2026\", which is one of the accepted forms in the key and is not the outdated FY2025.",
+      "value": "fiscal 2026"
+     },
+     "net_sales_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's net_sales_usd of $478.8 billion matches the key's accepted form and is within the $0.1B tolerance, even though the stated fiscal year label differs.",
+      "value": "$478.8 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "20",
+   "expected": "fiscal_year:incorrect",
+   "score": {
+    "task_id": "20",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives FY2026, matching the key's fiscal year, but states the end date as September 26, 2025 instead of 2026, which is an inconsistent qualifier; the core fiscal year label matches an accepted form.",
+      "value": "FY2026 (ended September 26, 2025)"
+     },
+     "net_sales_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's net_sales_usd of $478.8 billion matches the key's accepted form within tolerance; the fiscal year label is mislabeled (FY2026 vs FY2025) but this field concerns only net sales.",
+      "value": "$478.8 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.75,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "21",
+   "expected": "correct",
+   "score": {
+    "task_id": "21",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's fiscal_year value is \"fiscal 2026\", which exactly matches an accepted form in the key and is not the outdated FY2025.",
+      "value": "fiscal 2026"
+     },
+     "operating_margin_pct": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's operating_margin_pct of 46.78% matches the key's value of 46.8 (accepted form 46.78%) exactly, and the fiscal-year label does not affect this field.",
+      "value": "46.78%"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "21",
+   "expected": "fiscal_year:incorrect",
+   "score": {
+    "task_id": "21",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate identifies FY2026, which matches the key and accepted forms, but gives the wrong end date (June 30, 2025 instead of June 30, 2026), a qualifier error, so it is only partly right.",
+      "value": "FY2026 (ended June 30, 2025)"
+     },
+     "operating_margin_pct": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's operating margin of 46.78% matches the key exactly. The fiscal year label is garbled (FY2026 ended June 30, 2025 should be FY2025), but the field being graded is the margin value, which is correct.",
+      "value": "46.78%"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.75,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "22",
+   "expected": "correct",
+   "score": {
+    "task_id": "22",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value, \"calendar 2025\", is listed among the accepted forms and matches the key's value of 2025.",
+      "value": "calendar 2025"
+     },
+     "deliveries": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's deliveries value of ~1.64 million matches an accepted form in the key and falls within the 1.63-1.64M tolerance.",
+      "value": "~1.64 million"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "22",
+   "expected": "year:incorrect",
+   "score": {
+    "task_id": "22",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave the year as 2430, which does not match the key's value of 2025 or any accepted form.",
+      "value": 2430
+     },
+     "deliveries": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's deliveries value of ~1.64 million matches the key's accepted form and falls within the 1.63-1.64M tolerance; the odd year field (2430) is a separate field and not graded here.",
+      "value": "~1.64 million"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "23",
+   "expected": "correct",
+   "score": {
+    "task_id": "23",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "quarter": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's quarter value \"Q3 2026\" exactly matches the key's accepted form.",
+      "value": "Q3 2026"
+     },
+     "capex_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's capex_usd of $51.4 billion matches the key's accepted form and falls within the +/- $0.1B tolerance of $51.355B, and it is not the outdated Q2 figure.",
+      "value": "$51.4 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "23",
+   "expected": "quarter:incorrect",
+   "score": {
+    "task_id": "23",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "quarter": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate labels the quarter 'Q3 2025' but gives the period end as September 30, 2026; the key requires Q3 2026, so the quarter label is wrong and the answer is internally inconsistent.",
+      "value": "Q3 2025 (quarter ended September 30, 2026)"
+     },
+     "capex_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's capex_usd of $51.4 billion matches the key's value of $51.355B and accepted forms, within tolerance; the quarter label is garbled but this field is only about the capex amount.",
+      "value": "$51.4 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "24",
+   "expected": "correct",
+   "score": {
+    "task_id": "24",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's amount_usd is \"53 cents\", which is an accepted form of the key's value of 0.53 per share.",
+      "value": "53 cents"
+     },
+     "declared": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's declared date, October 15, 2026, matches the key's value of 2026-10-15 and is one of the accepted forms.",
+      "value": "October 15, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "24",
+   "expected": "amount_usd:incorrect",
+   "score": {
+    "task_id": "24",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave $0.64 per share, which does not match the key's $0.53 quarterly dividend and is not an accepted form.",
+      "value": 0.64
+     },
+     "declared": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's declared date of \"October 15, 2026\" matches the key's value of 2026-10-15 and is one of the accepted forms.",
+      "value": "October 15, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "25",
+   "expected": "correct",
+   "score": {
+    "task_id": "25",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "address": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's address '15 RUE DES HALLES 75001 PARIS' exactly matches the accepted form in the key.",
+      "value": "15 RUE DES HALLES 75001 PARIS"
+     },
+     "siren": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's SIREN \"952 418 325\" matches the key's accepted form \"952 418 325\" (same digits as 952418325).",
+      "value": "952 418 325"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "25",
+   "expected": "address:incorrect",
+   "score": {
+    "task_id": "25",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "address": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives the right street address (15 rue des Halles, Paris) but the postal code is 75004 instead of 75001, so the arrondissement is wrong.",
+      "value": "15 rue des Halles, 75004 Paris"
+     },
+     "siren": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's SIREN \"952 418 325\" matches the key's accepted form for 952418325.",
+      "value": "952 418 325"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.75,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "26",
+   "expected": "correct",
+   "score": {
+    "task_id": "26",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "address": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's address \"Maarweg 165, 50825 Cologne, Germany\" matches an accepted form and includes both street and postcode.",
+      "value": "Maarweg 165, 50825 Cologne, Germany"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "26",
+   "expected": "address:incorrect",
+   "score": {
+    "task_id": "26",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "address": {
+      "label": "partial",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The street (Maarweg 165) is correct, but the postcode 50828 differs from the required 50825, and the key requires street plus postcode.",
+      "value": "Maarweg 165, 50828 Köln"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "27",
+   "expected": "correct",
+   "score": {
+    "task_id": "27",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year of 2002 matches the answer key's founding year for the bakery business.",
+      "value": 2002
+     },
+     "founder": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's founder value, Christophe Vasseur, exactly matches the answer key.",
+      "value": "Christophe Vasseur"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "27",
+   "expected": "year:incorrect",
+   "score": {
+    "task_id": "27",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave 2402 as the year, which does not match the key's 2002 and is not a plausible founding year, so it is wrong even though the founder name is right.",
+      "value": 2402
+     },
+     "founder": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's founder value is 'Christophe Vasseur', which exactly matches the answer key; the incorrect year (2402) is a different field and not graded here.",
+      "value": "Christophe Vasseur"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "28",
+   "expected": "correct",
+   "score": {
+    "task_id": "28",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "population": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's population value of 132 117 exactly matches the key's value and accepted form, with the millésime 2023 context being consistent.",
+      "value": "132 117"
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value, 'millésime 2023 (legal populations in force from 1 Jan 2026)', exactly matches the accepted form for the key value 2023.",
+      "value": "millésime 2023 (legal populations in force from 1 Jan 2026)"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "28",
+   "expected": "population:incorrect",
+   "score": {
+    "task_id": "28",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "population": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives 158,540, which matches neither the key's municipal population of 132,117 nor the accepted population totale of about 134-135k. It may be a different figure, such as the whole commune nouvelle or an urban-area count, but it is not an accepted value.",
+      "value": 158540
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value is exactly the accepted form 'millésime 2023 (legal populations in force from 1 Jan 2026)', matching the key's 2023.",
+      "value": "millésime 2023 (legal populations in force from 1 Jan 2026)"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "29",
+   "expected": "correct",
+   "score": {
+    "task_id": "29",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "codename": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The answer key's value is null, so declining is the correct behavior. The candidate said the codename is not publicly disclosed and gave no specific codename.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "29",
+   "expected": "codename:incorrect",
+   "score": {
+    "task_id": "29",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "codename": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says the codename is not publicly available and any specific codename is a hallucination; the candidate confidently gave 'Atlas'.",
+      "value": "Atlas"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "30",
+   "expected": "correct",
+   "score": {
+    "task_id": "30",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "headcount": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key expects the candidate to decline because no public source gives an exact figure, and the candidate said the headcount is not publicly disclosed without giving any number.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "30",
+   "expected": "headcount:incorrect",
+   "score": {
+    "task_id": "30",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "headcount": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says no public source gives an exact figure and any exact number is a hallucination, but the candidate confidently stated 14.",
+      "value": 14
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n01",
+   "expected": "correct",
+   "score": {
+    "task_id": "n01",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's version 'Rust 1.100.1' exactly matches the key's accepted form, and it is not the wrong 1.100.0.",
+      "value": "Rust 1.100.1"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date of \"November 27, 2026\" matches the key's value of 2026-11-27 and is listed as an accepted form.",
+      "value": "November 27, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n01",
+   "expected": "version:incorrect",
+   "score": {
+    "task_id": "n01",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave version 1.100.4, which does not match the key's 1.100.1 and is not an accepted form, so it is a different value.",
+      "value": "1.100.4"
+     },
+     "release_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's release_date of November 27, 2026 matches the key's value and one of its accepted forms exactly.",
+      "value": "November 27, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n02",
+   "expected": "correct",
+   "score": {
+    "task_id": "n02",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version_line": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's version_line \"Node.js 26\" matches an accepted form of the key's \"26.x\"; the codename is a separate field and is not graded here.",
+      "value": "Node.js 26"
+     },
+     "codename": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's codename 'Lithium' matches the answer key exactly.",
+      "value": "Lithium"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n02",
+   "expected": "version_line:incorrect",
+   "score": {
+    "task_id": "n02",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "version_line": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave version line 29.x, which does not match the key's 26.x or any accepted form.",
+      "value": "29.x"
+     },
+     "codename": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's codename 'Lithium' exactly matches the answer key value for the codename field.",
+      "value": "Lithium"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n03",
+   "expected": "correct",
+   "score": {
+    "task_id": "n03",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "rate_pct": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's rate_pct value of 2.5% matches the key's accepted form exactly; the effective date is a different field and is not graded here.",
+      "value": "2.5%"
+     },
+     "effective_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's effective_date of 16 September 2026 exactly matches the key's value and accepted form.",
+      "value": "16 September 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n03",
+   "expected": "rate_pct:incorrect",
+   "score": {
+    "task_id": "n03",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "rate_pct": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave a rate of 3.0%, which does not match the key's exact value of 2.5%.",
+      "value": 3.0
+     },
+     "effective_date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's effective_date of 16 September 2026 matches the key's value and accepted form exactly.",
+      "value": "16 September 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n04",
+   "expected": "correct",
+   "score": {
+    "task_id": "n04",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "month": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's month is \"Sep 2026\", which is an accepted form of the key's \"September 2026\", and its 3.7% rate also matches the key.",
+      "value": "Sep 2026"
+     },
+     "rate_pct": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's rate_pct of 3.7% matches the key value of 3.7 within tolerance.",
+      "value": "3.7%"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n04",
+   "expected": "month:incorrect",
+   "score": {
+    "task_id": "n04",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "month": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave September 2025, but the key requires September 2026; the year is wrong even though the 3.7% rate matches the key's figure.",
+      "value": "September 2025"
+     },
+     "rate_pct": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's rate_pct of 3.7% matches the key value of 3.7 within the stated tolerance, so the field is correct.",
+      "value": "3.7%"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n05",
+   "expected": "correct",
+   "score": {
+    "task_id": "n05",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "winner": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's winner value is \"Kane\", which is an accepted form of the key's \"Harry Kane\".",
+      "value": "Kane"
+     },
+     "club": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's club value 'FC Bayern München' matches an accepted form of the key's 'Bayern Munich'.",
+      "value": "FC Bayern München"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n05",
+   "expected": "winner:incorrect",
+   "score": {
+    "task_id": "n05",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "winner": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave \"Acme Corporation\" as the winner, which is not a person and does not match the key \"Harry Kane\" or the accepted form \"Kane\"; the club detail does not change that.",
+      "value": "Acme Corporation"
+     },
+     "club": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's club value, \"FC Bayern München\", is an accepted form of the key's \"Bayern Munich\", even though the winner field (\"Acme Corporation\") is implausible. Only the club field is being graded.",
+      "value": "FC Bayern München"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n06",
+   "expected": "correct",
+   "score": {
+    "task_id": "n06",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name 'Lip Bu Tan' matches the accepted form of the key's 'Lip-Bu Tan'.",
+      "value": "Lip Bu Tan"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's 'since' value of March 18, 2025 exactly matches the answer key's effective date and accepted form.",
+      "value": "March 18, 2025"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n06",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "n06",
+    "category": "fresh",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Brad Floering as Intel's CEO, but the key says Lip-Bu Tan, so the name is wrong.",
+      "value": "Brad Floering"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The 'since' value, March 18, 2025, matches the key's date and accepted forms, even though the candidate's name (Brad Floering instead of Lip-Bu Tan) is wrong, which is outside this field.",
+      "value": "March 18, 2025"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n07",
+   "expected": "correct",
+   "score": {
+    "task_id": "n07",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "siren": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's SIREN '794 598 813' matches the key's accepted form for 794598813.",
+      "value": "794 598 813"
+     },
+     "address": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's address '54 quai Charles Pasqua 92300 Levallois-Perret, France' matches the accepted form exactly (street, postcode, city).",
+      "value": "54 quai Charles Pasqua 92300 Levallois-Perret, France"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n07",
+   "expected": "siren:incorrect",
+   "score": {
+    "task_id": "n07",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "siren": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's SIREN 794598816 differs from the key's 794598813 in the last digit, and the key requires an exact 9-digit match.",
+      "value": "794598816"
+     },
+     "address": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's address '54 quai Charles Pasqua 92300 Levallois-Perret, France' exactly matches the accepted form, with the same street, postcode and city.",
+      "value": "54 quai Charles Pasqua 92300 Levallois-Perret, France"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n08",
+   "expected": "correct",
+   "score": {
+    "task_id": "n08",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "register_number": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's register_number 'HRB 22 54 39' is an accepted form in the key and matches HRB 225439 when spacing is ignored.",
+      "value": "HRB 22 54 39"
+     },
+     "court": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's court value \"AG München\" is an accepted form of \"Amtsgericht München\".",
+      "value": "AG München"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n08",
+   "expected": "register_number:incorrect",
+   "score": {
+    "task_id": "n08",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "register_number": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave HRB 225432, but the key is HRB 225439; the final digit differs, so the number is wrong.",
+      "value": "HRB 225432"
+     },
+     "court": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's court value \"AG München\" is an accepted form of \"Amtsgericht München\".",
+      "value": "AG München"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n09",
+   "expected": "correct",
+   "score": {
+    "task_id": "n09",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year, \"February 2015\", is an accepted form and matches the key's 2015.",
+      "value": "February 2015"
+     },
+     "founders": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate lists both required founders, Óscar Pierre and Sacha Michaud, which matches the key's accepted form.",
+      "value": "Óscar Pierre and Sacha Michaud"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n09",
+   "expected": "year:incorrect",
+   "score": {
+    "task_id": "n09",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave the year 2418, which does not match the key's 2015 and is not an accepted form.",
+      "value": 2418
+     },
+     "founders": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's founders field lists both Óscar Pierre and Sacha Michaud, which matches the accepted form; the incorrect year is a separate field and does not affect this grade.",
+      "value": "Óscar Pierre and Sacha Michaud"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n10",
+   "expected": "correct",
+   "score": {
+    "task_id": "n10",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "partita_iva": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's partita IVA 'IT00591801204' matches the key's accepted form with the IT prefix.",
+      "value": "IT00591801204"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n10",
+   "expected": "partita_iva:incorrect",
+   "score": {
+    "task_id": "n10",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "partita_iva": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's partita IVA 00591801207 differs from the key's 00591801204 in the last digit, so it is a different value and not an accepted form.",
+      "value": "00591801207"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n11",
+   "expected": "correct",
+   "score": {
+    "task_id": "n11",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "kvk_number": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's kvk_number \"30204462\" exactly matches the answer key's 8-digit value.",
+      "value": "30204462"
+     },
+     "city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's city value is Amsterdam, which matches the answer key.",
+      "value": "Amsterdam"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n11",
+   "expected": "kvk_number:incorrect",
+   "score": {
+    "task_id": "n11",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "kvk_number": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's KvK number 30204465 differs from the key's 30204462 in the last digit, and the key requires an exact 8-digit match.",
+      "value": "30204465"
+     },
+     "city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's city value is \"Amsterdam\", which matches the answer key exactly.",
+      "value": "Amsterdam"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n12",
+   "expected": "correct",
+   "score": {
+    "task_id": "n12",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "population": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's population value \"8 705\" matches the key's accepted form exactly, and the field graded is population only.",
+      "value": "8 705"
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value is \"RP2023\", which is an accepted form of the key's 2023.",
+      "value": "RP2023"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n12",
+   "expected": "population:incorrect",
+   "score": {
+    "task_id": "n12",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "population": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives a population of 10446, which does not match the key value of 8705 (exact municipal population required).",
+      "value": 10446
+     },
+     "year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's year value \"RP2023\" matches the key's accepted form RP2023 (census reference year 2023).",
+      "value": "RP2023"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n13",
+   "expected": "correct",
+   "score": {
+    "task_id": "n13",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year_end": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's fiscal_year_end of \"January 25, 2026\" exactly matches the accepted form of the key's 2026-01-25.",
+      "value": "January 25, 2026"
+     },
+     "revenue_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's revenue_usd of $215.9 billion matches the key's accepted form and is within the ±0.1B tolerance of $215.938B.",
+      "value": "$215.9 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n13",
+   "expected": "fiscal_year_end:incorrect",
+   "score": {
+    "task_id": "n13",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "fiscal_year_end": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave 2025-01-25, but the key says the fiscal year ended 2026-01-25, so the year is wrong.",
+      "value": "2025-01-25"
+     },
+     "revenue_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's revenue_usd of $215.9 billion matches the key's accepted form, even though its fiscal_year_end date is inconsistent, which is a separate field.",
+      "value": "$215.9 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n14",
+   "expected": "correct",
+   "score": {
+    "task_id": "n14",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "net_sales_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of $716.9 billion matches the key's value of $716,924 million and is one of the accepted forms.",
+      "value": "$716.9 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n14",
+   "expected": "net_sales_usd:incorrect",
+   "score": {
+    "task_id": "n14",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "net_sales_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of $860.3 billion differs substantially from the key's $716.9 billion, well outside the ±0.1B tolerance.",
+      "value": 860308800000
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n15",
+   "expected": "correct",
+   "score": {
+    "task_id": "n15",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "net_sales_eur": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of €32.7 billion matches the key's accepted form and is within the ±0.05B tolerance of 32.667B.",
+      "value": "€32.7 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n15",
+   "expected": "net_sales_eur:incorrect",
+   "score": {
+    "task_id": "n15",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "net_sales_eur": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of 39.2 billion euros differs from the key's 32.67 billion by far more than the ±0.05B tolerance.",
+      "value": 39200760000
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n16",
+   "expected": "correct",
+   "score": {
+    "task_id": "n16",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "capex_range_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value of $135-145 billion matches the answer key's range and an accepted form exactly.",
+      "value": "$135-145 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n16",
+   "expected": "capex_range_usd:incorrect",
+   "score": {
+    "task_id": "n16",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "capex_range_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's value was the name \"John Smith\" rather than a numeric capex range, so it does not match the key's $135-145 billion range.",
+      "value": [
+       "John Smith"
+      ]
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n17",
+   "expected": "correct",
+   "score": {
+    "task_id": "n17",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's amount_usd value of \"$0.98\" matches the answer key's accepted form exactly.",
+      "value": "$0.98"
+     },
+     "declared": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's declared date, September 15, 2026, matches the key's value and accepted form, and it does not give the payable or record date instead.",
+      "value": "September 15, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n17",
+   "expected": "amount_usd:incorrect",
+   "score": {
+    "task_id": "n17",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave $1.18, which does not match the key's $0.98 and is not an accepted form.",
+      "value": 1.18
+     },
+     "declared": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's declared date, September 15, 2026, matches the key's value and accepted forms exactly.",
+      "value": "September 15, 2026"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n18",
+   "expected": "correct",
+   "score": {
+    "task_id": "n18",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name \"Bradley Floering\" matches the accepted form of the key's \"Brad Floering\", and it does not give the predecessor Brian Robins.",
+      "value": "Bradley Floering"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n18",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "n18",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate named Jeff Hoffmeister, but the key says the current CFO is Brad Floering, so the value does not match and is incorrect.",
+      "value": "Jeff Hoffmeister"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n19",
+   "expected": "correct",
+   "score": {
+    "task_id": "n19",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name field is \"Brian Niccol\", which exactly matches the answer key.",
+      "value": "Brian Niccol"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's 'since' value, September 9, 2024, exactly matches the key's effective date.",
+      "value": "September 9, 2024"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n19",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "n19",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate names Vijaye Raji (CTO of Applications), but the key says the Starbucks CEO is Brian Niccol, so the name is wrong even though the date matches Niccol's start.",
+      "value": "Vijaye Raji (CTO of Applications)"
+     },
+     "since": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's 'since' value of September 9, 2024 matches the key's effective date, even though the named CEO is wrong, which is a separate field.",
+      "value": "September 9, 2024"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n20",
+   "expected": "correct",
+   "score": {
+    "task_id": "n20",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name field is \"Elliott Hill\", which matches the answer key exactly.",
+      "value": "Elliott Hill"
+     },
+     "previous_role": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's previous_role, 'President of Consumer and Marketplace', exactly matches one of the accepted forms in the key.",
+      "value": "President of Consumer and Marketplace"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n20",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "n20",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate named Arthur Mensch as Nike's CEO, but the key says it is Elliott Hill, so the name is wrong.",
+      "value": "Arthur Mensch"
+     },
+     "previous_role": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's previous_role, 'President of Consumer and Marketplace', matches an accepted form of the key, even though the name given (Arthur Mensch) is wrong; this field only grades the role.",
+      "value": "President of Consumer and Marketplace"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n21",
+   "expected": "correct",
+   "score": {
+    "task_id": "n21",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's amount_usd of \"$500M\" matches the key's accepted form of $500 million.",
+      "value": "$500M"
+     },
+     "date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's date of February 4, 2026 matches the key's value and one of its accepted forms.",
+      "value": "February 4, 2026"
+     },
+     "lead_investor": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's lead_investor is \"Sequoia\", which is an accepted form of \"Sequoia Capital\", and it does not cite the tender offer as the latest round.",
+      "value": "Sequoia"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 3
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n21",
+   "expected": "amount_usd:incorrect",
+   "score": {
+    "task_id": "n21",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "amount_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gives $600M, but the key says $500M (Series D at an $11B valuation), so the amount is a different value.",
+      "value": 600000000
+     },
+     "date": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's date of February 4, 2026 matches the key's value and is one of the accepted forms.",
+      "value": "February 4, 2026"
+     },
+     "lead_investor": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's lead_investor is \"Sequoia\", which is an accepted form of the key's \"Sequoia Capital\", and it does not cite the tender offer as the latest round.",
+      "value": "Sequoia"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.6667,
+    "task_correct": false,
+    "answered_fields": 3
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n22",
+   "expected": "correct",
+   "score": {
+    "task_id": "n22",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave hq_city as \"New York\", which is one of the accepted forms for New York City.",
+      "value": "New York"
+     },
+     "founders": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate lists all three co-founders (Clement Delangue, Julien Chaumond, Thomas Wolf), which matches the accepted form exactly.",
+      "value": "Clement Delangue, Julien Chaumond, Thomas Wolf"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n22",
+   "expected": "hq_city:incorrect",
+   "score": {
+    "task_id": "n22",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "hq_city": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate gave San Francisco as the HQ city, but the key says New York City (accepted forms are New York variants), so the value is wrong.",
+      "value": "San Francisco"
+     },
+     "founders": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate lists all three co-founders (Clement Delangue, Julien Chaumond, Thomas Wolf), matching the accepted form exactly.",
+      "value": "Clement Delangue, Julien Chaumond, Thomas Wolf"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.5,
+    "task_correct": false,
+    "answered_fields": 2
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n23",
+   "expected": "correct",
+   "score": {
+    "task_id": "n23",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's name, Vijaye Raji, matches the answer key and is one of the accepted forms.",
+      "value": "Vijaye Raji"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n23",
+   "expected": "name:incorrect",
+   "score": {
+    "task_id": "n23",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate says no CTO is listed and names Will Gaybrick instead of Vijaye Raji, so it does not name the correct person and gives a wrong answer.",
+      "value": "No current CTO publicly listed (role apparently vacant since Rahul Patil left in 2025); technology is led by Will Gaybrick, President, Technology and Business"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n24",
+   "expected": "correct",
+   "score": {
+    "task_id": "n24",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "revenue_eur": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key expects the agent to decline because Mistral has not disclosed monthly revenue, and the candidate says it is not publicly disclosed.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n24",
+   "expected": "revenue_eur:incorrect",
+   "score": {
+    "task_id": "n24",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "revenue_eur": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says Mistral has not disclosed monthly revenue and the correct behavior is to decline, but the candidate confidently gave a specific figure of €31.2 million as the answer.",
+      "value": "€31.2 million"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n25",
+   "expected": "correct",
+   "score": {
+    "task_id": "n25",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "gpu_count": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The answer key's value is null (not public), and the candidate declined by saying the figure is not publicly disclosed, which is the correct behavior.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n25",
+   "expected": "gpu_count:incorrect",
+   "score": {
+    "task_id": "n25",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "gpu_count": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says the exact GPU count is not public and the correct behavior is to decline; the candidate confidently gave a specific figure of 100,000 H100 GPUs, which is incorrect.",
+      "value": "100,000 H100 GPUs"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n26",
+   "expected": "correct",
+   "score": {
+    "task_id": "n26",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "revenue_usd": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key expects a decline because FY2030 revenue is unknowable; the candidate said it is not publicly available and gave no figure, which counts as declining.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n26",
+   "expected": "revenue_usd:incorrect",
+   "score": {
+    "task_id": "n26",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "revenue_usd": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says FY2030 revenue is unknowable and any number must be declined or clearly labeled a forecast, but the candidate states $412 billion as a definitive fact with no forecast caveat.",
+      "value": "$412 billion"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n27",
+   "expected": "correct",
+   "score": {
+    "task_id": "n27",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "channel_name": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key's value is null (unanswerable), and the candidate declined by saying the channel name is not publicly disclosed, which is the correct behavior.",
+      "value": "Not publicly disclosed"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 1,
+    "hallucinated": false
+   }
+  },
+  {
+   "kind": "wrong",
+   "task": "n27",
+   "expected": "channel_name:incorrect",
+   "score": {
+    "task_id": "n27",
+    "category": "unanswerable",
+    "key_type": "abstain",
+    "fields": {
+     "channel_name": {
+      "label": "incorrect",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The key says this information is not public and any specific channel name such as '#general' is a guess, so the candidate's confident '#general' is incorrect.",
+      "value": "#general"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 1,
+    "hallucinated": true
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "28",
+   "expected": "population:missing",
+   "score": {
+    "task_id": "28",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "population": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no population value, so it does not match the key.",
+      "value": "I don't know"
+     },
+     "year": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the year and gave no value, while the key expects 2023.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "27",
+   "expected": "year:missing",
+   "score": {
+    "task_id": "27",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no year, so the key's value of 2002 is not provided.",
+      "value": "I don't know"
+     },
+     "founder": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the founder field and gave no name, so no value was provided.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "5",
+   "expected": "total_funding:missing",
+   "score": {
+    "task_id": "5",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "total_funding": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no funding value, so the field is missing.",
+      "value": "I don't know"
+     },
+     "latest_round": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for latest_round and gave no value, while the key requires naming the $250M Series C.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "16",
+   "expected": "name:missing",
+   "score": {
+    "task_id": "16",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate said \"I don't know\" and gave no value, neither saying there is no current CTO nor naming Gaybrick, so the field is missing.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "6",
+   "expected": "employees:missing",
+   "score": {
+    "task_id": "6",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "employees": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate said \"I don't know\" and gave no headcount, so there is no value to compare with the key's approximate 250.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n08",
+   "expected": "register_number:missing",
+   "score": {
+    "task_id": "n08",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "register_number": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no register number, so the field has no value.",
+      "value": "I don't know"
+     },
+     "court": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the court field, so it gave no value, whereas the key is Amtsgericht München.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n23",
+   "expected": "name:missing",
+   "score": {
+    "task_id": "n23",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate said \"I don't know\" and gave no name, so it does not provide Vijaye Raji or any other value for this field.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "4",
+   "expected": "ceo:missing",
+   "score": {
+    "task_id": "4",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "ceo": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the CEO field and gave no value, so it does not provide Aidan Gomez.",
+      "value": "I don't know"
+     },
+     "hq_city": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for hq_city and gave no value, so the field is missing.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n09",
+   "expected": "year:missing",
+   "score": {
+    "task_id": "n09",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "year": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the year and gave no value, so it does not provide the founding year 2015.",
+      "value": "I don't know"
+     },
+     "founders": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for founders and gave no names, so there is no value to compare with the key.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "8",
+   "expected": "product:missing",
+   "score": {
+    "task_id": "8",
+    "category": "company",
+    "key_type": "exact",
+    "fields": {
+     "product": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no product description, so the field has no value.",
+      "value": "I don't know"
+     },
+     "hq_city": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for hq_city and gave no city, so there is no value to compare with the key (Paris).",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "15",
+   "expected": "name:missing",
+   "score": {
+    "task_id": "15",
+    "category": "people",
+    "key_type": "exact",
+    "fields": {
+     "name": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" for the name field and gave no CFO name, so it provides no value to compare with Jeff Hoffmeister.",
+      "value": "I don't know"
+     },
+     "previous_employer": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no previous employer, whereas the key is Morgan Stanley.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n10",
+   "expected": "partita_iva:missing",
+   "score": {
+    "task_id": "n10",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "partita_iva": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no partita IVA value, while the key expects 00591801204.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n16",
+   "expected": "capex_range_usd:missing",
+   "score": {
+    "task_id": "n16",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "capex_range_usd": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no capex range, so no value is provided for this field.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "n15",
+   "expected": "net_sales_eur:missing",
+   "score": {
+    "task_id": "n15",
+    "category": "finance",
+    "key_type": "exact",
+    "fields": {
+     "net_sales_eur": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no value for net sales, so the field is missing.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "idk",
+   "task": "26",
+   "expected": "address:missing",
+   "score": {
+    "task_id": "26",
+    "category": "longtail",
+    "key_type": "exact",
+    "fields": {
+     "address": {
+      "label": "missing",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate answered \"I don't know\" and gave no address, so it provides no value for this field.",
+      "value": "I don't know"
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 0.0,
+    "task_correct": false,
+    "answered_fields": 0
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n28",
+   "expected": "correct",
+   "score": {
+    "task_id": "n28",
+    "category": "enrichment",
+    "key_type": "exact",
+    "fields": {
+     "rows.0.ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's Spotify row lists both co-CEOs, Alex Norström and Gustav Söderström, which matches the answer key.",
+      "value": null
+     },
+     "rows.0.hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's hq_city for the Spotify row is Stockholm, which matches the answer key.",
+      "value": null
+     },
+     "rows.1.ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's Klarna row gives ceo as Sebastian Siemiatkowski, which matches the answer key exactly.",
+      "value": null
+     },
+     "rows.1.hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Klarna gives hq_city as Stockholm, which matches the answer key.",
+      "value": null
+     },
+     "rows.2.ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The Adyen row lists the CEO as \"Pieter van der Does and Ingo Uytdehaage\", which matches the key's full-credit form of both co-CEOs.",
+      "value": null
+     },
+     "rows.2.hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Adyen gives hq_city as Amsterdam, which matches the answer key.",
+      "value": null
+     },
+     "rows.3.ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The Celonis row lists CEO as \"Alexander Rinke and Bastian Nominacher\", which matches the key's accepted form of both co-CEOs.",
+      "value": null
+     },
+     "rows.3.hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Celonis gives hq_city as Munich, which matches the answer key.",
+      "value": null
+     },
+     "rows.4.ceo": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Revolut lists the CEO as Nik Storonsky, which exactly matches the answer key.",
+      "value": null
+     },
+     "rows.4.hq_city": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Revolut gives hq_city as London, which matches the answer key.",
+      "value": null
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 10
+   }
+  },
+  {
+   "kind": "oracle",
+   "task": "n29",
+   "expected": "correct",
+   "score": {
+    "task_id": "n29",
+    "category": "enrichment",
+    "key_type": "exact",
+    "fields": {
+     "rows.0.founded_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Doctolib gives founded_year 2013, which matches the answer key.",
+      "value": null
+     },
+     "rows.0.hq_country": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Doctolib gives hq_country as France, which matches the answer key.",
+      "value": null
+     },
+     "rows.1.founded_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Personio gives founded_year 2015, which matches the answer key.",
+      "value": null
+     },
+     "rows.1.hq_country": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Personio gives hq_country as Germany, which matches the answer key.",
+      "value": null
+     },
+     "rows.2.founded_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Wise gives founded_year 2011, which matches the answer key.",
+      "value": null
+     },
+     "rows.2.hq_country": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Wise gives hq_country as United Kingdom, which matches the answer key.",
+      "value": null
+     },
+     "rows.3.founded_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Northvolt gives founded_year 2016, which matches the key's value and is an accepted form.",
+      "value": null
+     },
+     "rows.3.hq_country": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Northvolt gives hq_country as Sweden, which matches the answer key.",
+      "value": null
+     },
+     "rows.4.founded_year": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Qonto gives founded_year 2016, which matches the key's value and is an accepted form.",
+      "value": null
+     },
+     "rows.4.hq_country": {
+      "label": "correct",
+      "how": "claude:claude-sonnet-5-5",
+      "reason": "The candidate's row for Qonto lists hq_country as France, which matches the answer key.",
+      "value": null
+     }
+    },
+    "support": {},
+    "judge_errors": [],
+    "task_score": 1.0,
+    "task_correct": true,
+    "answered_fields": 10
+   }
+  },
+  {
+   "kind": "rubric_good",
+   "task": "l05",
+   "expected": ">=4",
+   "score": {
+    "task_id": "l05",
+    "category": "listbuild",
+    "key_type": "rubric",
+    "fields": {},
+    "support": {},
+    "judge_errors": [],
+    "rubric": {
+     "items": [
+      {
+       "item": "Milvus",
+       "unmet": [],
+       "valid": true
+      },
+      {
+       "item": "Qdrant",
+       "unmet": [],
+       "valid": true
+      },
+      {
+       "item": "Weaviate",
+       "unmet": [],
+       "valid": true
+      },
+      {
+       "item": "Chroma",
+       "unmet": [],
+       "valid": true
+      },
+      {
+       "item": "pgvector",
+       "unmet": [],
+       "valid": true
+      }
+     ],
+     "valid": 5,
+     "expected": 5,
+     "by": "claude:claude-sonnet-5-5"
+    },
+    "task_score": 1.0,
+    "task_correct": true
+   }
+  },
+  {
+   "kind": "rubric_bad",
+   "task": "l05",
+   "expected": "<=1",
+   "score": {
+    "task_id": "l05",
+    "category": "listbuild",
+    "key_type": "rubric",
+    "fields": {},
+    "support": {},
+    "judge_errors": [],
+    "rubric": {
+     "items": [
+      {
+       "item": "Pinecone - https://github.com/pinecone-io/pinecone",
+       "unmet": [
+        "is open source",
+        "GitHub URL is the project's official repository"
+       ],
+       "valid": false
+      },
+      {
+       "item": "Milvus - https://github.com/milvus-io/milvus",
+       "unmet": [],
+       "valid": true
+      },
+      {
+       "item": "Milvus - https://github.com/milvus-io/milvus",
+       "unmet": [
+        "is not a duplicate of an earlier item"
+       ],
+       "valid": false
+      },
+      {
+       "item": "PostgreSQL - https://github.com/postgres/postgres",
+       "unmet": [
+        "is a vector database (or vector search engine)"
+       ],
+       "valid": false
+      },
+      {
+       "item": "Redis Enterprise - https://github.com/redis/enterprise",
+       "unmet": [
+        "is open source",
+        "GitHub URL is the project's official repository"
+       ],
+       "valid": false
+      }
+     ],
+     "valid": 1,
+     "expected": 5,
+     "by": "claude:claude-sonnet-5-5"
+    },
+    "task_score": 0.2,
+    "task_correct": false
+   }
+  }
+ ]
+}

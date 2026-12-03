@@ -172,6 +172,8 @@ def gemini_json(system: str, prompt: str, schema: dict, model: str | None = None
         if hit is not None:
             v = hit["value"]
             return v["parsed"], {"cached": True, "latency_s": hit.get("latency_s"), "model_version": v.get("model_version")}
+    if os.environ.get("JUDGE_GEMINI_CACHE_ONLY") == "1":  # report on what is already judged; no requests
+        raise JudgeError("gemini cache-only: not judged yet")
     errors = []
     for m in pool:
         if m in _exhausted():

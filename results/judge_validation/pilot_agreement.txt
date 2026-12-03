@@ -1,0 +1,2 @@
+judged pairs: 28  agreement: 28/28 = 100.0%
+Cohen's kappa: 1.00
