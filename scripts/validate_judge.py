@@ -136,7 +136,7 @@ def summarize(results):
 
 
 def flat_labels(results):
-    return {(kind, tid, f): v["label"] for kind, tid, _, s in results for f, v in s["fields"].items()}
+    return {(kind, tid, f): v["label"] for kind, tid, _, s in results for f, v in s["fields"].items() if v["label"]}
 
 
 tasks = load_bench_tasks()
