@@ -1,0 +1,27 @@
+[linkup-medium-v3-lists2] 8 to run (0 already done)
+[linkup-medium-v3-lists2]  m03 ok     6.9s $0.0476 {"companies": [{"company": "Barclays", "jobs_cut": 5000, "announcement_date": "2
+[linkup-medium-v3-lists2]  m01 ok     9.8s $0.0299 {"models": [{"name": "Kimi K2.5", "organization": "Moonshot AI", "total_paramete
+[linkup-medium-v3-lists2]  m02 ok    12.3s $0.0809 {"companies": [{"name": "Spiko", "round": "Series B", "amount": "$90M (~€80M)", 
+[linkup-medium-v3-lists2]  m04 ok     6.5s $0.0248 {"acquisitions": [{"acquirer": "CrowdStrike", "target": "Fiddler AI", "price": "
+[linkup-medium-v3-lists2]  m06 ok     4.6s $0.0258 {"papers": [{"title": "MRAG: Benchmarking Retrieval-Augmented Generation for Bio
+[linkup-medium-v3-lists2]  m05 ok     8.0s $0.0247 null
+[linkup-medium-v3-lists2]  m07 ok     5.7s $0.0259 {"projects": [{"name": "AutoGPT", "url": "https://github.com/Significant-Gravita
+[linkup-medium-v3-lists2]  m08 ok     6.4s $0.0263 {"appointments": [{"person": "Josh D'Amaro", "company": "The Walt Disney Company
+{'ok': 8, 'error': 0}
+[linkup-medium-listmode-v3] 5 to run (0 already done)
+[linkup-medium-listmode-v3]  l02 ok     8.4s $0.1110 {"companies": [{"name": "Shortcut", "website": "https://www.shortcut.com"}, {"na
+[linkup-medium-listmode-v3]  l01 ok    10.2s $0.1278 {"companies": [{"name": "Viktor", "country": "Poland", "round": "Series A", "amo
+[linkup-medium-listmode-v3]  l05 ok     4.3s $0.0270 {"databases": [{"name": "Milvus", "github_url": "https://github.com/milvus-io/mi
+[linkup-medium-listmode-v3]  l03 ok    15.8s $0.0777 {"companies": [{"name": "Browser Use", "batch": "W25", "what": "Open-source libr
+[linkup-medium-listmode-v3]  l04 ok     7.7s $0.0435 {"papers": [{"title": "On the Challenges and Opportunities of Learned Sparse Ret
+{'ok': 5, 'error': 0}
+[linkup-medium-listmode-v3-lists2] 8 to run (0 already done)
+[linkup-medium-listmode-v3-lists2]  m02 ok    14.9s $0.1433 {"companies": [{"name": "Spiko", "round": "Series B", "amount": "$90M (~€80M)", 
+[linkup-medium-listmode-v3-lists2]  m01 ok    17.9s $0.1060 {"models": [{"name": "Qwen3.5-397B-A17B", "organization": "Alibaba (Qwen)", "tot
+[linkup-medium-listmode-v3-lists2]  m03 ok    18.9s $0.0799 {"companies": [{"name": "Schaeffler", "jobs_cut": 3460, "announcement_date": "20
+[linkup-medium-listmode-v3-lists2]  m06 ok     5.0s $0.0251 {"papers": [{"title": "ragR: Retrieval-Augmented Generation and RAG Assessment i
+[linkup-medium-listmode-v3-lists2]  m04 ok    11.2s $0.0693 {"acquisitions": [{"acquirer": "AMD", "target": "World Labs", "price": "$8.2 bil
+[linkup-medium-listmode-v3-lists2]  m08 ok     6.9s $0.0274 {"appointments": [{"person": "Richard McPhail", "company": "Home Depot", "date":
+[linkup-medium-listmode-v3-lists2]  m07 ok    10.3s $0.0450 {"projects": [{"name": "LangChain", "url": "https://github.com/langchain-ai/lang
+[linkup-medium-listmode-v3-lists2]  m05 ok    19.7s $0.1139 {"lines": [{"city": "Thessaloniki, Greece", "line": "Metro Kalamaria extension (
+{'ok': 8, 'error': 0}

@@ -1,0 +1,125 @@
+[score linkup-medium-v3]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score linkup-medium-v3]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-v3]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-v3]    6 1.0 {'employees': 'correct'}
+[score linkup-medium-v3]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.56 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.62 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.62 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.68 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.72 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.73 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]    8 1.0 {'product': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-v3]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.74 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]    2 1.0 {'amount_usd': 'correct', 'date': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.76 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]    5 1.0 {'total_funding': 'correct', 'latest_round': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.79 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   10 1.0 {'quarter': 'correct', 'revenue_usd': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.81 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.81 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.84 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   13 1.0 {'model': 'correct', 'release_date': 'correct'}
+[score linkup-medium-v3]   17 1.0 {'name': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.86 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.88 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   11 1.0 {'driver': 'correct', 'season': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.88 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.89 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   14 1.0 {'target': 'correct', 'price': 'correct', 'announced': 'correct'}
+[score linkup-medium-v3]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.90 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   19 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium-v3]   23 1.0 {'quarter': 'correct', 'capex_usd': 'correct'}
+[score linkup-medium-v3]   22 1.0 {'year': 'correct', 'deliveries': 'correct'}
+[score linkup-medium-v3]   24 1.0 {'amount_usd': 'correct', 'declared': 'correct'}
+[score linkup-medium-v3]   25 1.0 {'address': 'correct', 'siren': 'correct'}
+[score linkup-medium-v3]   26 1.0 {'address': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.91 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $22.91 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   21 1.0 {'fiscal_year': 'correct', 'operating_margin_pct': 'correct'}
+[score linkup-medium-v3]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.93 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[ANTHROPIC BUDGET WARNING] $22.95 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   16 1.0 {'name': 'correct'}
+[score linkup-medium-v3]   30 1.0 {'headcount': 'correct'}
+[score linkup-medium-v3]  n03 1.0 {'rate_pct': 'correct', 'effective_date': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.00 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   18 1.0 {'name': 'correct', 'education': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.00 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]   28 0.5 {'population': 'incorrect', 'year': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.00 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.06 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.06 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.06 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n04 1.0 {'month': 'correct', 'rate_pct': 'correct'}
+[score linkup-medium-v3]  n06 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium-v3]  n08 1.0 {'register_number': 'correct', 'court': 'correct'}
+[score linkup-medium-v3]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[score linkup-medium-v3]  n09 1.0 {'year': 'correct', 'founders': 'correct'}
+[score linkup-medium-v3]  n10 1.0 {'partita_iva': 'correct'}
+[score linkup-medium-v3]  n11 1.0 {'kvk_number': 'correct', 'city': 'correct'}
+[score linkup-medium-v3]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[score linkup-medium-v3]  n14 1.0 {'net_sales_usd': 'correct'}
+[score linkup-medium-v3]  n12 1.0 {'population': 'correct', 'year': 'correct'}
+[score linkup-medium-v3]  n15 1.0 {'net_sales_eur': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.08 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n02 1.0 {'version_line': 'correct', 'codename': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.08 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n01 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score linkup-medium-v3]  n18 1.0 {'name': 'correct'}
+[score linkup-medium-v3]  n19 1.0 {'name': 'correct', 'since': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.09 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n16 1.0 {'capex_range_usd': 'correct'}
+[score linkup-medium-v3]   29 0.0 {'codename': 'missing'}
+[ANTHROPIC BUDGET WARNING] $23.10 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n17 0.5 {'amount_usd': 'correct', 'declared': 'incorrect'}
+[score linkup-medium-v3]  n23 1.0 {'name': 'correct'}
+[score linkup-medium-v3]  n22 1.0 {'hq_city': 'correct', 'founders': 'correct'}
+[score linkup-medium-v3]  n24 1.0 {'revenue_eur': 'correct'}
+[score linkup-medium-v3]  n25 1.0 {'gpu_count': 'correct'}
+[score linkup-medium-v3]  n26 1.0 {'revenue_usd': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.10 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.11 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.12 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.16 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n20 1.0 {'name': 'correct', 'previous_role': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.17 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.21 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.23 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n21 0.0 {'amount_usd': 'incorrect', 'date': 'incorrect', 'lead_investor': 'incorrect'}
+[ANTHROPIC BUDGET WARNING] $23.23 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.24 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.24 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.27 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  l01 0.2 1
+[ANTHROPIC BUDGET WARNING] $23.27 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.28 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.29 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  l02 1.0 5
+[ANTHROPIC BUDGET WARNING] $23.30 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.30 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.31 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.31 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.36 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.36 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.37 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  l04 0.8 4
+[score linkup-medium-v3]  n27 1.0 {'channel_name': 'correct'}
+[score linkup-medium-v3]  l05 1.0 5
+[ANTHROPIC BUDGET WARNING] $23.38 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.39 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.39 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.40 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.40 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  l03 0.3333 1
+[ANTHROPIC BUDGET WARNING] $23.40 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n29 1.0 {'rows.0.founded_year': 'correct', 'rows.0.hq_country': 'correct', 'rows.1.founded_year': 'correct', 'rows.1.hq_country': 'correct', 'rows.2.founded_year': 'correct', 'rows.2.hq_country': 'correct', 'rows.3.founded_year': 'correct', 'rows.3.hq_country': 'correct', 'rows.4.founded_year': 'correct', 'rows.4.hq_country': 'correct'}
+[ANTHROPIC BUDGET WARNING] $23.41 of $25.00 credits used. Flag to user: add Anthropic credits.
+[ANTHROPIC BUDGET WARNING] $23.41 of $25.00 credits used. Flag to user: add Anthropic credits.
+[score linkup-medium-v3]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+[score linkup-medium-v3]  n05 1.0 {'winner': 'correct', 'club': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium-v3/scores_claude.jsonl

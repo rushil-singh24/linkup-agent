@@ -1,0 +1,30 @@
+[linkup-medium-listverify] 5 to run (0 already done)
+[ANTHROPIC BUDGET WARNING] $22.98 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify]  l02 ok    11.0s $0.0613 {"companies": [{"name": "Jira (Atlassian)", "website": "https://www.atlassian.co
+[ANTHROPIC BUDGET WARNING] $23.05 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify]  l01 ok    11.8s $0.0654 {"companies": [{"name": "Reonic", "country": "Germany", "round": "Series B", "am
+[ANTHROPIC BUDGET WARNING] $23.16 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify]  l03 ok    17.9s $0.0660 {"companies": [{"name": "Mastra", "batch": "YC W25", "product": "Open-source Typ
+[ANTHROPIC BUDGET WARNING] $23.21 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify]  l04 ok     7.8s $0.0506 {"papers": [{"arxiv_id": "2603.22008", "title": "On the Challenges and Opportuni
+[ANTHROPIC BUDGET WARNING] $23.35 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify]  l05 ok    15.6s $0.0702 {"databases": [{"name": "Milvus", "github": "https://github.com/milvus-io/milvus
+{'ok': 5, 'error': 0}
+[linkup-medium-listverify-lists2] 8 to run (0 already done)
+[ANTHROPIC BUDGET WARNING] $23.46 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m03 ok    13.1s $0.0923 {"companies": [{"name": "Kroger", "jobs_cut": 3000, "announcement_date": "2026-1
+[ANTHROPIC BUDGET WARNING] $23.51 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m01 ok    15.2s $0.0731 {"models": [{"name": "Kimi K2.5", "organization": "Moonshot AI", "total_paramete
+[ANTHROPIC BUDGET WARNING] $23.55 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m02 ok    19.7s $0.0765 {"companies": [{"name": "Dust", "round": "Series B", "amount": "$40M", "lead_inv
+[ANTHROPIC BUDGET WARNING] $23.58 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m06 ok     7.3s $0.0329 {"papers": [{"title": "ragR: Retrieval-Augmented Generation and RAG Assessment i
+[ANTHROPIC BUDGET WARNING] $23.62 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m04 ok    12.9s $0.0653 {"acquisitions": [{"acquirer": "AMD", "target": "World Labs", "price": "$8.2 bil
+[ANTHROPIC BUDGET WARNING] $23.68 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m05 ok    15.4s $0.0929 {"lines": [{"city": "Munich", "line": "Tram line 14 (Westtangente, Fürstenrieder
+[ANTHROPIC BUDGET WARNING] $23.72 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m07 ok    14.8s $0.0722 {"projects": [{"name": "LangChain", "url": "https://github.com/langchain-ai/lang
+[ANTHROPIC BUDGET WARNING] $23.76 of $25.00 credits used. Flag to user: add Anthropic credits.
+[linkup-medium-listverify-lists2]  m08 ok    14.8s $0.0692 {"appointments": [{"person": "Henrique Braun", "company": "Coca-Cola", "date": "
+{'ok': 8, 'error': 0}

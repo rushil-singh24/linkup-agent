@@ -2159,3 +2159,450 @@
 {"ts": "2026-12-03T03:10:41.243606+00:00", "cost_usd": 0.006718, "note": ""}
 {"ts": "2026-12-03T03:10:41.259974+00:00", "cost_usd": 0.008164, "note": ""}
 {"ts": "2026-12-03T03:10:41.826592+00:00", "cost_usd": 0.005678, "note": ""}
+{"ts": "2026-12-03T03:36:00.975611+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:36:00.982420+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:36:00.992787+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:36:00.998635+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:36:01.003928+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:36:01.011785+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:36:01.017525+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:36:01.022460+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:36:01.027631+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.205136+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:37:12.365884+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:37:12.380596+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.388196+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.394393+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.402456+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.408465+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.413596+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:12.418650+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.253491+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:37:40.260225+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:37:40.271420+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:37:40.277781+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:37:40.288695+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.295107+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.301251+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.309979+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.315976+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.321107+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:37:40.326254+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.405844+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:38:13.412413+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:38:13.423200+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:38:13.428939+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:38:13.440023+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.446282+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.451858+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.459929+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.465574+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.470696+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:38:13.475916+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:38:27.252527+00:00", "cost_usd": 0.017948, "note": "medium:Where is Cohere headquartered and who is its CEO?"}
+{"ts": "2026-12-03T03:38:27.511135+00:00", "cost_usd": 0.018041, "note": "medium:Who founded Perplexity AI and in what year?"}
+{"ts": "2026-12-03T03:38:30.109751+00:00", "cost_usd": 0.021533, "note": "medium:What was the size and date of Mistral AI's most recent fundi"}
+{"ts": "2026-12-03T03:38:31.458862+00:00", "cost_usd": 0.013297, "note": "medium:How many employees does Hugging Face have, approximately?"}
+{"ts": "2026-12-03T03:38:31.626259+00:00", "cost_usd": 0.041987, "note": "medium:Find 5 companies that announced layoffs of at least 500 empl"}
+{"ts": "2026-12-03T03:38:33.342034+00:00", "cost_usd": 0.021217, "note": "medium:What is Exa (exa.ai)'s total disclosed funding and its lates"}
+{"ts": "2026-12-03T03:38:34.466096+00:00", "cost_usd": 0.02718, "note": "medium:Find 5 open-weight large language models released in 2026 wi"}
+{"ts": "2026-12-03T03:38:34.650032+00:00", "cost_usd": 0.008771, "note": "medium:Who is the CEO of Datadog and where is it headquartered?"}
+{"ts": "2026-12-03T03:38:35.314189+00:00", "cost_usd": 0.02021, "note": "medium:What does the startup Linkup (linkup.so) sell, and where is "}
+{"ts": "2026-12-03T03:38:36.158384+00:00", "cost_usd": 0.023537, "note": "medium:What was Nvidia's revenue in its most recently reported fisc"}
+{"ts": "2026-12-03T03:38:37.619833+00:00", "cost_usd": 0.101043, "note": "medium:Find 5 companies that announced layoffs of at least 500 empl"}
+{"ts": "2026-12-03T03:38:38.441159+00:00", "cost_usd": 0.023641, "note": "medium:Find 5 acquisitions of AI startups announced in 2026 by publ"}
+{"ts": "2026-12-03T03:38:38.769960+00:00", "cost_usd": 0.012539, "note": "medium:What is the latest stable release version of Python?"}
+{"ts": "2026-12-03T03:38:38.770853+00:00", "cost_usd": 0.101628, "note": "medium:List 5 French startups that announced a Series B or later fu"}
+{"ts": "2026-12-03T03:38:39.816246+00:00", "cost_usd": 0.021934, "note": "medium:What is the latest Claude model released by Anthropic?"}
+{"ts": "2026-12-03T03:38:40.341653+00:00", "cost_usd": 0.02209, "note": "medium:Who won the most recent Formula 1 World Drivers' Championshi"}
+{"ts": "2026-12-03T03:38:41.390300+00:00", "cost_usd": 0.024248, "note": "medium:Find 4 new metro, tram or light-rail lines (or line extensio"}
+{"ts": "2026-12-03T03:38:41.629706+00:00", "cost_usd": 0.061665, "note": "medium:List 5 French startups that announced a Series B or later fu"}
+{"ts": "2026-12-03T03:38:42.005863+00:00", "cost_usd": 0.035598, "note": "medium:What is the current federal funds target rate range set by t"}
+{"ts": "2026-12-03T03:38:42.112270+00:00", "cost_usd": 0.078751, "note": "medium:Find 5 open-weight large language models released in 2026 wi"}
+{"ts": "2026-12-03T03:38:43.321599+00:00", "cost_usd": 0.017735, "note": "medium:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-03T03:38:43.687098+00:00", "cost_usd": 0.025228, "note": "medium:Find 5 arXiv papers posted in 2026 about evaluating retrieva"}
+{"ts": "2026-12-03T03:38:44.866515+00:00", "cost_usd": 0.021998, "note": "medium:Who is the current Chief Scientist at Meta AI (FAIR) or Meta"}
+{"ts": "2026-12-03T03:38:47.418632+00:00", "cost_usd": 0.0289, "note": "medium:What was the most recent large acquisition announced by Sale"}
+{"ts": "2026-12-03T03:38:47.878975+00:00", "cost_usd": 0.020729, "note": "medium:Who is the CEO of Mistral AI and where did they study?"}
+{"ts": "2026-12-03T03:38:48.566148+00:00", "cost_usd": 0.028199, "note": "medium:List 5 open-source projects on GitHub for building AI agents"}
+{"ts": "2026-12-03T03:38:48.631102+00:00", "cost_usd": 0.024328, "note": "medium:Name 5 people who were appointed CEO of a Fortune 500 compan"}
+{"ts": "2026-12-03T03:38:48.969560+00:00", "cost_usd": 0.027559, "note": "medium:Who is the head of the European Central Bank and since when?"}
+{"ts": "2026-12-03T03:38:51.754022+00:00", "cost_usd": 0.04376, "note": "medium:Who is the CTO of Stripe?"}
+{"ts": "2026-12-03T03:38:52.403231+00:00", "cost_usd": 0.020096, "note": "medium:What was Apple's total net sales in its most recent fiscal y"}
+{"ts": "2026-12-03T03:38:52.923826+00:00", "cost_usd": 0.023921, "note": "medium:What was Microsoft's operating margin in its most recent fis"}
+{"ts": "2026-12-03T03:38:53.179428+00:00", "cost_usd": 0.024215, "note": "medium:What was Tesla's total automotive deliveries in its most rec"}
+{"ts": "2026-12-03T03:38:54.811872+00:00", "cost_usd": 0.023247, "note": "medium:What is Alphabet's most recently reported quarterly capital "}
+{"ts": "2026-12-03T03:38:55.743014+00:00", "cost_usd": 0.016855, "note": "medium:Was ist die Adresse des Hauptsitzes von DeepL in K\u00f6ln?"}
+{"ts": "2026-12-03T03:38:56.790578+00:00", "cost_usd": 0.018138, "note": "medium:What dividend per share did Coca-Cola most recently declare?"}
+{"ts": "2026-12-03T03:38:56.927837+00:00", "cost_usd": 0.021673, "note": "medium:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-03T03:38:58.361514+00:00", "cost_usd": 0.016705, "note": "medium:What year was the Paris bakery 'Du Pain et des Id\u00e9es' founde"}
+{"ts": "2026-12-03T03:38:58.925806+00:00", "cost_usd": 0.08841, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T03:39:00.269553+00:00", "cost_usd": 0.087191, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T03:39:00.787734+00:00", "cost_usd": 0.015843, "note": "medium:What was the exact headcount of Linkup's engineering team on"}
+{"ts": "2026-12-03T03:39:01.637880+00:00", "cost_usd": 0.016604, "note": "medium:What is the population of Annecy, France per the latest INSE"}
+{"ts": "2026-12-03T03:39:02.556295+00:00", "cost_usd": 0.060965, "note": "medium:Find 3 companies from Y Combinator's Winter 2025 (W25) batch"}
+{"ts": "2026-12-03T03:39:04.454541+00:00", "cost_usd": 0.027805, "note": "medium:Find 5 open-source vector databases with their GitHub reposi"}
+{"ts": "2026-12-03T03:39:05.811140+00:00", "cost_usd": 0.01797, "note": "medium:What is the European Central Bank's current deposit facility"}
+{"ts": "2026-12-03T03:39:07.302560+00:00", "cost_usd": 0.04113, "note": "medium:Find 5 research papers posted to arXiv in 2026 about learned"}
+{"ts": "2026-12-03T03:39:08.321734+00:00", "cost_usd": 0.02562, "note": "medium:What is the latest stable release of the Rust programming la"}
+{"ts": "2026-12-03T03:39:09.201221+00:00", "cost_usd": 0.025563, "note": "medium:What is the current Active LTS release line of Node.js and i"}
+{"ts": "2026-12-03T03:39:09.530185+00:00", "cost_usd": 0.091316, "note": "medium:Find 5 acquisitions of AI startups announced in 2026 by publ"}
+{"ts": "2026-12-03T03:39:11.273514+00:00", "cost_usd": 0.020594, "note": "medium:Who won the 2026 men's Ballon d'Or?"}
+{"ts": "2026-12-03T03:39:11.995367+00:00", "cost_usd": 0.022514, "note": "medium:Who is the current CEO of Intel, and since when?"}
+{"ts": "2026-12-03T03:39:12.038145+00:00", "cost_usd": 0.037102, "note": "medium:What is the most recently published 12-month (year-over-year"}
+{"ts": "2026-12-03T03:39:14.818220+00:00", "cost_usd": 0.017862, "note": "medium:Unter welcher Handelsregisternummer ist die Celonis SE einge"}
+{"ts": "2026-12-03T03:39:15.135789+00:00", "cost_usd": 0.019949, "note": "medium:Quel est le num\u00e9ro SIREN de la soci\u00e9t\u00e9 Doctolib (Doctolib SA"}
+{"ts": "2026-12-03T03:39:15.464876+00:00", "cost_usd": 0.106489, "note": "medium:Find 4 new metro, tram or light-rail lines (or line extensio"}
+{"ts": "2026-12-03T03:39:15.691875+00:00", "cost_usd": 0.020846, "note": "medium:\u00bfEn qu\u00e9 a\u00f1o se fund\u00f3 la empresa espa\u00f1ola Glovo y qui\u00e9nes fue"}
+{"ts": "2026-12-03T03:39:17.047255+00:00", "cost_usd": 0.050344, "note": "medium:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-03T03:39:17.567620+00:00", "cost_usd": 0.020789, "note": "medium:Qual \u00e8 la partita IVA di Automobili Lamborghini S.p.A.?"}
+{"ts": "2026-12-03T03:39:18.085549+00:00", "cost_usd": 0.019409, "note": "medium:Wat is het KvK-nummer van Mollie B.V. en in welke stad is he"}
+{"ts": "2026-12-03T03:39:20.709492+00:00", "cost_usd": 0.02271, "note": "medium:What was NVIDIA's total revenue for its fiscal year 2026 (en"}
+{"ts": "2026-12-03T03:39:21.431034+00:00", "cost_usd": 0.018902, "note": "medium:Quelle est la population municipale de Chamonix-Mont-Blanc s"}
+{"ts": "2026-12-03T03:39:21.531908+00:00", "cost_usd": 0.023717, "note": "medium:What were ASML's total net sales for the full year 2025, in "}
+{"ts": "2026-12-03T03:39:22.035973+00:00", "cost_usd": 0.021281, "note": "medium:What were Amazon's total net sales for full-year 2025?"}
+{"ts": "2026-12-03T03:39:24.573897+00:00", "cost_usd": 0.016839, "note": "medium:Who is the current CEO of Starbucks, and when did they take "}
+{"ts": "2026-12-03T03:39:25.131601+00:00", "cost_usd": 0.019671, "note": "medium:What full-year 2026 capital expenditures range did Meta guid"}
+{"ts": "2026-12-03T03:39:25.817747+00:00", "cost_usd": 0.020603, "note": "medium:Who is the current CFO of Snowflake?"}
+{"ts": "2026-12-03T03:39:26.005306+00:00", "cost_usd": 0.009481, "note": "medium:What quarterly dividend per share did Microsoft most recentl"}
+{"ts": "2026-12-03T03:39:29.099307+00:00", "cost_usd": 0.022253, "note": "medium:What was the size and date of ElevenLabs' most recent fundin"}
+{"ts": "2026-12-03T03:39:29.149824+00:00", "cost_usd": 0.027887, "note": "medium:Find 5 arXiv papers posted in 2026 about evaluating retrieva"}
+{"ts": "2026-12-03T03:39:29.929102+00:00", "cost_usd": 0.018488, "note": "medium:Where is Hugging Face headquartered, and who are its co-foun"}
+{"ts": "2026-12-03T03:39:32.485696+00:00", "cost_usd": 0.016454, "note": "medium:What was Mistral AI's exact monthly revenue in March 2025, i"}
+{"ts": "2026-12-03T03:39:33.847053+00:00", "cost_usd": 0.040232, "note": "medium:List 5 open-source projects on GitHub for building AI agents"}
+{"ts": "2026-12-03T03:39:34.558267+00:00", "cost_usd": 0.020427, "note": "medium:What is the exact number of GPUs in Anthropic's largest inte"}
+{"ts": "2026-12-03T03:39:35.790692+00:00", "cost_usd": 0.020844, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:39:37.486763+00:00", "cost_usd": 0.009155, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:39:37.553838+00:00", "cost_usd": 0.021094, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:39:37.787631+00:00", "cost_usd": 0.022106, "note": "medium:What will NVIDIA's total revenue be for its fiscal year 2030"}
+{"ts": "2026-12-03T03:39:37.855642+00:00", "cost_usd": 0.016029, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:39:38.534601+00:00", "cost_usd": 0.00922, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:39:40.333206+00:00", "cost_usd": 0.008875, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:39:40.905045+00:00", "cost_usd": 0.017546, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:39:43.251665+00:00", "cost_usd": 0.022704, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T03:39:43.274597+00:00", "cost_usd": 0.015394, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:39:44.576441+00:00", "cost_usd": 0.022079, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T03:39:45.349261+00:00", "cost_usd": 0.054829, "note": "medium:What was the name of the first internal Slack channel create"}
+{"ts": "2026-12-03T03:39:49.928321+00:00", "cost_usd": 0.093799, "note": "medium:Name 5 people who were appointed CEO of a Fortune 500 compan"}
+{"ts": "2026-12-03T03:39:52.472802+00:00", "cost_usd": 0.035802, "note": "medium:Find 5 research papers posted to arXiv in 2026 about learned"}
+{"ts": "2026-12-03T03:39:54.262083+00:00", "cost_usd": 0.041402, "note": "medium:Find 5 open-source vector databases with their GitHub reposi"}
+{"ts": "2026-12-03T03:40:03.766017+00:00", "cost_usd": 0.068781, "note": "medium:Find 3 companies from Y Combinator's Winter 2025 (W25) batch"}
+{"ts": "2026-12-03T03:40:38.512791+00:00", "cost_usd": 0.003407, "note": "medium:Who is the current CEO of Anthropic and where is the company"}
+{"ts": "2026-12-03T03:40:54.860446+00:00", "cost_usd": 0.003565, "note": "medium:Who is OpenAI's CTO of Applications?"}
+{"ts": "2026-12-03T03:42:46.968551+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:42:47.129338+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:42:47.140447+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:42:47.146129+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:42:47.156635+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.163148+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.168848+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.176658+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.182502+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.187545+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:47.192748+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.469623+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:42:53.476351+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:42:53.487273+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:42:53.492938+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:42:53.503706+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.510011+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.515871+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.524054+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.529795+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.535286+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:42:53.540704+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.495652+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:43:10.502286+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:43:10.512977+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:43:10.519093+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:43:10.529596+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.535885+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.541628+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.549734+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.555299+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.560347+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:43:10.565711+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:43:16.435338+00:00", "cost_usd": 0.013209, "note": "medium:Where is Cohere headquartered and who is its CEO?"}
+{"ts": "2026-12-03T03:43:16.692323+00:00", "cost_usd": 0.013408, "note": "medium:Who founded Perplexity AI and in what year?"}
+{"ts": "2026-12-03T03:43:17.748033+00:00", "cost_usd": 0.0124, "note": "medium:Who is the current CEO of Anthropic and where is the company"}
+{"ts": "2026-12-03T03:43:20.187057+00:00", "cost_usd": 0.010339, "note": "medium:Who is the CEO of Datadog and where is it headquartered?"}
+{"ts": "2026-12-03T03:43:20.306009+00:00", "cost_usd": 0.008188, "note": "medium:How many employees does Hugging Face have, approximately?"}
+{"ts": "2026-12-03T03:43:20.711774+00:00", "cost_usd": 0.037602, "note": "medium:Find 5 companies that announced layoffs of at least 500 empl"}
+{"ts": "2026-12-03T03:43:21.591233+00:00", "cost_usd": 0.015694, "note": "medium:What is Exa (exa.ai)'s total disclosed funding and its lates"}
+{"ts": "2026-12-03T03:43:22.544090+00:00", "cost_usd": 0.020466, "note": "medium:What was the size and date of Mistral AI's most recent fundi"}
+{"ts": "2026-12-03T03:43:23.084665+00:00", "cost_usd": 0.015046, "note": "medium:What does the startup Linkup (linkup.so) sell, and where is "}
+{"ts": "2026-12-03T03:43:23.561530+00:00", "cost_usd": 0.02489, "note": "medium:Find 5 open-weight large language models released in 2026 wi"}
+{"ts": "2026-12-03T03:43:23.656817+00:00", "cost_usd": 0.009576, "note": ""}
+{"ts": "2026-12-03T03:43:24.039320+00:00", "cost_usd": 0.00831, "note": ""}
+{"ts": "2026-12-03T03:43:24.561235+00:00", "cost_usd": 0.010846, "note": ""}
+{"ts": "2026-12-03T03:43:24.766137+00:00", "cost_usd": 0.019294, "note": "medium:What was Nvidia's revenue in its most recently reported fisc"}
+{"ts": "2026-12-03T03:43:24.845342+00:00", "cost_usd": 0.011186, "note": ""}
+{"ts": "2026-12-03T03:43:24.952122+00:00", "cost_usd": 0.007766, "note": ""}
+{"ts": "2026-12-03T03:43:25.103926+00:00", "cost_usd": 0.007648, "note": ""}
+{"ts": "2026-12-03T03:43:25.536084+00:00", "cost_usd": 0.006566, "note": ""}
+{"ts": "2026-12-03T03:43:25.579076+00:00", "cost_usd": 0.007102, "note": ""}
+{"ts": "2026-12-03T03:43:25.871348+00:00", "cost_usd": 0.008676, "note": ""}
+{"ts": "2026-12-03T03:43:25.896603+00:00", "cost_usd": 0.008374, "note": ""}
+{"ts": "2026-12-03T03:43:26.108537+00:00", "cost_usd": 0.008331, "note": "medium:What is the latest stable release version of Python?"}
+{"ts": "2026-12-03T03:43:26.129177+00:00", "cost_usd": 0.010068, "note": ""}
+{"ts": "2026-12-03T03:43:26.157200+00:00", "cost_usd": 0.060935, "note": "medium:List 5 French startups that announced a Series B or later fu"}
+{"ts": "2026-12-03T03:43:26.457790+00:00", "cost_usd": 0.015747, "note": "medium:Who won the most recent Formula 1 World Drivers' Championshi"}
+{"ts": "2026-12-03T03:43:26.605974+00:00", "cost_usd": 0.021798, "note": ""}
+{"ts": "2026-12-03T03:43:27.240667+00:00", "cost_usd": 0.01975, "note": "medium:Find 5 acquisitions of AI startups announced in 2026 by publ"}
+{"ts": "2026-12-03T03:43:27.255637+00:00", "cost_usd": 0.015701, "note": "medium:What is the current federal funds target rate range set by t"}
+{"ts": "2026-12-03T03:43:27.319297+00:00", "cost_usd": 0.021624, "note": ""}
+{"ts": "2026-12-03T03:43:27.802173+00:00", "cost_usd": 0.00743, "note": ""}
+{"ts": "2026-12-03T03:43:28.206082+00:00", "cost_usd": 0.011724, "note": ""}
+{"ts": "2026-12-03T03:43:28.587697+00:00", "cost_usd": 0.015834, "note": "medium:What is the latest Claude model released by Anthropic?"}
+{"ts": "2026-12-03T03:43:29.114755+00:00", "cost_usd": 0.012203, "note": "medium:Who is the CFO of Shopify, and where did they work before?"}
+{"ts": "2026-12-03T03:43:29.848210+00:00", "cost_usd": 0.011084, "note": ""}
+{"ts": "2026-12-03T03:43:30.276614+00:00", "cost_usd": 0.01064, "note": ""}
+{"ts": "2026-12-03T03:43:30.363629+00:00", "cost_usd": 0.010804, "note": ""}
+{"ts": "2026-12-03T03:43:30.600669+00:00", "cost_usd": 0.006956, "note": ""}
+{"ts": "2026-12-03T03:43:30.776118+00:00", "cost_usd": 0.020753, "note": "medium:Find 5 arXiv papers posted in 2026 about evaluating retrieva"}
+{"ts": "2026-12-03T03:43:30.923638+00:00", "cost_usd": 0.016989, "note": "medium:Who is the current Chief Scientist at Meta AI (FAIR) or Meta"}
+{"ts": "2026-12-03T03:43:31.601486+00:00", "cost_usd": 0.019743, "note": "medium:Find 4 new metro, tram or light-rail lines (or line extensio"}
+{"ts": "2026-12-03T03:43:31.610502+00:00", "cost_usd": 0.007236, "note": ""}
+{"ts": "2026-12-03T03:43:31.797615+00:00", "cost_usd": 0.011454, "note": ""}
+{"ts": "2026-12-03T03:43:32.922571+00:00", "cost_usd": 0.020914, "note": "medium:List 5 open-source projects on GitHub for building AI agents"}
+{"ts": "2026-12-03T03:43:33.059683+00:00", "cost_usd": 0.016095, "note": "medium:Who is the CEO of Mistral AI and where did they study?"}
+{"ts": "2026-12-03T03:43:34.065112+00:00", "cost_usd": 0.009464, "note": ""}
+{"ts": "2026-12-03T03:43:34.156044+00:00", "cost_usd": 0.007348, "note": ""}
+{"ts": "2026-12-03T03:43:34.647946+00:00", "cost_usd": 0.023447, "note": "medium:What was the most recent large acquisition announced by Sale"}
+{"ts": "2026-12-03T03:43:34.802850+00:00", "cost_usd": 0.015982, "note": ""}
+{"ts": "2026-12-03T03:43:36.684095+00:00", "cost_usd": 0.013038, "note": ""}
+{"ts": "2026-12-03T03:43:37.022756+00:00", "cost_usd": 0.02584, "note": "medium:Who is the head of the European Central Bank and since when?"}
+{"ts": "2026-12-03T03:43:37.169143+00:00", "cost_usd": 0.021275, "note": "medium:Name 5 people who were appointed CEO of a Fortune 500 compan"}
+{"ts": "2026-12-03T03:43:37.407062+00:00", "cost_usd": 0.014668, "note": "medium:What was Apple's total net sales in its most recent fiscal y"}
+{"ts": "2026-12-03T03:43:39.351886+00:00", "cost_usd": 0.01618, "note": "medium:What was Microsoft's operating margin in its most recent fis"}
+{"ts": "2026-12-03T03:43:40.255432+00:00", "cost_usd": 0.018796, "note": "medium:What is Alphabet's most recently reported quarterly capital "}
+{"ts": "2026-12-03T03:43:40.556320+00:00", "cost_usd": 0.009608, "note": ""}
+{"ts": "2026-12-03T03:43:40.826143+00:00", "cost_usd": 0.009894, "note": ""}
+{"ts": "2026-12-03T03:43:41.694743+00:00", "cost_usd": 0.018171, "note": "medium:What was Tesla's total automotive deliveries in its most rec"}
+{"ts": "2026-12-03T03:43:43.854948+00:00", "cost_usd": 0.013294, "note": "medium:What dividend per share did Coca-Cola most recently declare?"}
+{"ts": "2026-12-03T03:43:44.012035+00:00", "cost_usd": 0.016789, "note": "medium:Quelle est l'adresse du si\u00e8ge social de Mistral AI selon le "}
+{"ts": "2026-12-03T03:43:44.524208+00:00", "cost_usd": 0.012439, "note": "medium:Was ist die Adresse des Hauptsitzes von DeepL in K\u00f6ln?"}
+{"ts": "2026-12-03T03:43:45.006058+00:00", "cost_usd": 0.01007, "note": ""}
+{"ts": "2026-12-03T03:43:45.617218+00:00", "cost_usd": 0.08098, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T03:43:46.193858+00:00", "cost_usd": 0.057966, "note": "medium:Who is the CTO of Stripe?"}
+{"ts": "2026-12-03T03:43:47.093556+00:00", "cost_usd": 0.012026, "note": "medium:What year was the Paris bakery 'Du Pain et des Id\u00e9es' founde"}
+{"ts": "2026-12-03T03:43:47.420147+00:00", "cost_usd": 0.092844, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T03:43:47.667775+00:00", "cost_usd": 0.010875, "note": "medium:What is the population of Annecy, France per the latest INSE"}
+{"ts": "2026-12-03T03:43:49.811982+00:00", "cost_usd": 0.014778, "note": "medium:What is the latest stable release of the Rust programming la"}
+{"ts": "2026-12-03T03:43:50.348709+00:00", "cost_usd": 0.009916, "note": "medium:What was the exact headcount of Linkup's engineering team on"}
+{"ts": "2026-12-03T03:43:51.705420+00:00", "cost_usd": 0.022049, "note": "medium:Find 5 open-source vector databases with their GitHub reposi"}
+{"ts": "2026-12-03T03:43:53.016990+00:00", "cost_usd": 0.052681, "note": "medium:Find 3 companies from Y Combinator's Winter 2025 (W25) batch"}
+{"ts": "2026-12-03T03:43:53.240929+00:00", "cost_usd": 0.01277, "note": "medium:What is the European Central Bank's current deposit facility"}
+{"ts": "2026-12-03T03:43:53.286206+00:00", "cost_usd": 0.033483, "note": "medium:Find 5 research papers posted to arXiv in 2026 about learned"}
+{"ts": "2026-12-03T03:43:55.216436+00:00", "cost_usd": 0.017611, "note": "medium:What is the current Active LTS release line of Node.js and i"}
+{"ts": "2026-12-03T03:43:55.640486+00:00", "cost_usd": 0.015273, "note": "medium:Who won the 2026 men's Ballon d'Or?"}
+{"ts": "2026-12-03T03:43:56.674191+00:00", "cost_usd": 0.032903, "note": "medium:What is the most recently published 12-month (year-over-year"}
+{"ts": "2026-12-03T03:43:57.562614+00:00", "cost_usd": 0.017327, "note": "medium:Who is the current CEO of Intel, and since when?"}
+{"ts": "2026-12-03T03:43:58.932471+00:00", "cost_usd": 0.011384, "note": ""}
+{"ts": "2026-12-03T03:43:59.253892+00:00", "cost_usd": 0.012901, "note": "medium:Unter welcher Handelsregisternummer ist die Celonis SE einge"}
+{"ts": "2026-12-03T03:43:59.463095+00:00", "cost_usd": 0.014621, "note": "medium:Quel est le num\u00e9ro SIREN de la soci\u00e9t\u00e9 Doctolib (Doctolib SA"}
+{"ts": "2026-12-03T03:44:00.664609+00:00", "cost_usd": 0.015369, "note": "medium:\u00bfEn qu\u00e9 a\u00f1o se fund\u00f3 la empresa espa\u00f1ola Glovo y qui\u00e9nes fue"}
+{"ts": "2026-12-03T03:44:01.597879+00:00", "cost_usd": 0.016035, "note": "medium:Qual \u00e8 la partita IVA di Automobili Lamborghini S.p.A.?"}
+{"ts": "2026-12-03T03:44:01.987288+00:00", "cost_usd": 0.014271, "note": "medium:Wat is het KvK-nummer van Mollie B.V. en in welke stad is he"}
+{"ts": "2026-12-03T03:44:04.246431+00:00", "cost_usd": 0.017038, "note": "medium:What was NVIDIA's total revenue for its fiscal year 2026 (en"}
+{"ts": "2026-12-03T03:44:05.367804+00:00", "cost_usd": 0.01693, "note": "medium:What were Amazon's total net sales for full-year 2025?"}
+{"ts": "2026-12-03T03:44:07.131857+00:00", "cost_usd": 0.024134, "note": "medium:Quelle est la population municipale de Chamonix-Mont-Blanc s"}
+{"ts": "2026-12-03T03:44:07.471195+00:00", "cost_usd": 0.01901, "note": "medium:What were ASML's total net sales for the full year 2025, in "}
+{"ts": "2026-12-03T03:44:08.229392+00:00", "cost_usd": 0.108345, "note": "medium:List 5 French startups that announced a Series B or later fu"}
+{"ts": "2026-12-03T03:44:09.026706+00:00", "cost_usd": 0.014489, "note": "medium:What full-year 2026 capital expenditures range did Meta guid"}
+{"ts": "2026-12-03T03:44:09.732144+00:00", "cost_usd": 0.011268, "note": "medium:What quarterly dividend per share did Microsoft most recentl"}
+{"ts": "2026-12-03T03:44:11.201838+00:00", "cost_usd": 0.083987, "note": "medium:Find 5 open-weight large language models released in 2026 wi"}
+{"ts": "2026-12-03T03:44:11.701912+00:00", "cost_usd": 0.015204, "note": "medium:Who is the current CFO of Snowflake?"}
+{"ts": "2026-12-03T03:44:12.000278+00:00", "cost_usd": 0.012333, "note": "medium:Who is the current CEO of Starbucks, and when did they take "}
+{"ts": "2026-12-03T03:44:12.195059+00:00", "cost_usd": 0.063897, "note": "medium:Find 5 companies that announced layoffs of at least 500 empl"}
+{"ts": "2026-12-03T03:44:12.490653+00:00", "cost_usd": 0.013324, "note": "medium:Who is the current CEO of Nike, and what role did they hold "}
+{"ts": "2026-12-03T03:44:12.756745+00:00", "cost_usd": 0.058888, "note": "medium:What was the exact internal codename of Linkup's first searc"}
+{"ts": "2026-12-03T03:44:14.981495+00:00", "cost_usd": 0.014408, "note": "medium:What was the size and date of ElevenLabs' most recent fundin"}
+{"ts": "2026-12-03T03:44:15.019719+00:00", "cost_usd": 0.014937, "note": "medium:Who is OpenAI's CTO of Applications?"}
+{"ts": "2026-12-03T03:44:15.600135+00:00", "cost_usd": 0.013079, "note": "medium:Where is Hugging Face headquartered, and who are its co-foun"}
+{"ts": "2026-12-03T03:44:15.694438+00:00", "cost_usd": 0.011503, "note": "medium:What was Mistral AI's exact monthly revenue in March 2025, i"}
+{"ts": "2026-12-03T03:44:17.228658+00:00", "cost_usd": 0.020097, "note": "medium:Find 5 arXiv papers posted in 2026 about evaluating retrieva"}
+{"ts": "2026-12-03T03:44:18.442206+00:00", "cost_usd": 0.011767, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:44:18.901643+00:00", "cost_usd": 0.015791, "note": "medium:What is the exact number of GPUs in Anthropic's largest inte"}
+{"ts": "2026-12-03T03:44:19.415073+00:00", "cost_usd": 0.016152, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:44:19.505658+00:00", "cost_usd": 0.054344, "note": "medium:Find 5 acquisitions of AI startups announced in 2026 by publ"}
+{"ts": "2026-12-03T03:44:20.211859+00:00", "cost_usd": 0.010825, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:44:20.393648+00:00", "cost_usd": 0.014942, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:44:21.165875+00:00", "cost_usd": 0.019163, "note": "medium:What will NVIDIA's total revenue be for its fiscal year 2030"}
+{"ts": "2026-12-03T03:44:21.209091+00:00", "cost_usd": 0.010461, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:44:21.382217+00:00", "cost_usd": 0.011059, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:44:21.435371+00:00", "cost_usd": 0.010656, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:44:22.705291+00:00", "cost_usd": 0.012625, "note": "medium:For each company, find its current CEO and headquarters city"}
+{"ts": "2026-12-03T03:44:22.789142+00:00", "cost_usd": 0.011264, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:44:25.206846+00:00", "cost_usd": 0.010306, "note": "medium:For each company, find the year it was founded and its count"}
+{"ts": "2026-12-03T03:44:25.622979+00:00", "cost_usd": 0.017551, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T03:44:26.299803+00:00", "cost_usd": 0.017907, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T03:44:26.416428+00:00", "cost_usd": 0.02237, "note": "medium:Name 5 people who were appointed CEO of a Fortune 500 compan"}
+{"ts": "2026-12-03T03:44:27.529797+00:00", "cost_usd": 0.034958, "note": "medium:List 5 open-source projects on GitHub for building AI agents"}
+{"ts": "2026-12-03T03:44:30.850772+00:00", "cost_usd": 0.020293, "note": "medium:Find 5 research papers posted to arXiv in 2026 about learned"}
+{"ts": "2026-12-03T03:44:30.968501+00:00", "cost_usd": 0.088934, "note": "medium:Find 4 new metro, tram or light-rail lines (or line extensio"}
+{"ts": "2026-12-03T03:44:33.372225+00:00", "cost_usd": 0.063477, "note": "medium:What was the name of the first internal Slack channel create"}
+{"ts": "2026-12-03T03:44:33.491543+00:00", "cost_usd": 0.031323, "note": "medium:Find 5 open-source vector databases with their GitHub reposi"}
+{"ts": "2026-12-03T03:44:38.719624+00:00", "cost_usd": 0.064999, "note": "medium:Find 3 companies from Y Combinator's Winter 2025 (W25) batch"}
+{"ts": "2026-12-03T03:46:02.371402+00:00", "cost_usd": 1.8e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:46:02.378991+00:00", "cost_usd": 1.2e-05, "note": "low:Find 2 companies"}
+{"ts": "2026-12-03T03:46:02.388577+00:00", "cost_usd": 1.2e-05, "note": "medium:Find 2 companies"}
+{"ts": "2026-12-03T03:46:02.398450+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:46:02.404221+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:46:02.414187+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.420460+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.426216+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.434043+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.439809+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.445239+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:46:02.450451+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:46:15.772720+00:00", "cost_usd": 0.002594, "note": ""}
+{"ts": "2026-12-03T03:46:15.931809+00:00", "cost_usd": 0.002516, "note": ""}
+{"ts": "2026-12-03T03:46:15.936572+00:00", "cost_usd": 0.003026, "note": ""}
+{"ts": "2026-12-03T03:46:15.940947+00:00", "cost_usd": 0.0027, "note": ""}
+{"ts": "2026-12-03T03:46:15.962089+00:00", "cost_usd": 0.009326, "note": ""}
+{"ts": "2026-12-03T03:46:15.988216+00:00", "cost_usd": 0.016864, "note": ""}
+{"ts": "2026-12-03T03:46:16.115664+00:00", "cost_usd": 0.011102, "note": ""}
+{"ts": "2026-12-03T03:46:16.264341+00:00", "cost_usd": 0.005326, "note": ""}
+{"ts": "2026-12-03T03:46:16.444959+00:00", "cost_usd": 0.002696, "note": ""}
+{"ts": "2026-12-03T03:46:16.454940+00:00", "cost_usd": 0.00255, "note": ""}
+{"ts": "2026-12-03T03:46:16.656862+00:00", "cost_usd": 0.013884, "note": ""}
+{"ts": "2026-12-03T03:46:16.844612+00:00", "cost_usd": 0.010548, "note": ""}
+{"ts": "2026-12-03T03:46:16.883974+00:00", "cost_usd": 0.010116, "note": ""}
+{"ts": "2026-12-03T03:46:16.986573+00:00", "cost_usd": 0.009934, "note": ""}
+{"ts": "2026-12-03T03:46:17.025521+00:00", "cost_usd": 0.009686, "note": ""}
+{"ts": "2026-12-03T03:46:17.065690+00:00", "cost_usd": 0.002612, "note": ""}
+{"ts": "2026-12-03T03:46:17.161726+00:00", "cost_usd": 0.013288, "note": ""}
+{"ts": "2026-12-03T03:46:17.208542+00:00", "cost_usd": 0.010226, "note": ""}
+{"ts": "2026-12-03T03:46:17.494811+00:00", "cost_usd": 0.002678, "note": ""}
+{"ts": "2026-12-03T03:46:17.532123+00:00", "cost_usd": 0.005892, "note": ""}
+{"ts": "2026-12-03T03:46:17.569676+00:00", "cost_usd": 0.007556, "note": ""}
+{"ts": "2026-12-03T03:46:17.753088+00:00", "cost_usd": 0.005264, "note": ""}
+{"ts": "2026-12-03T03:46:17.785580+00:00", "cost_usd": 0.002588, "note": ""}
+{"ts": "2026-12-03T03:46:18.014092+00:00", "cost_usd": 0.006044, "note": ""}
+{"ts": "2026-12-03T03:46:18.149679+00:00", "cost_usd": 0.011704, "note": ""}
+{"ts": "2026-12-03T03:46:18.190945+00:00", "cost_usd": 0.002508, "note": ""}
+{"ts": "2026-12-03T03:46:18.243833+00:00", "cost_usd": 0.001414, "note": ""}
+{"ts": "2026-12-03T03:46:18.656398+00:00", "cost_usd": 0.010866, "note": ""}
+{"ts": "2026-12-03T03:46:19.066049+00:00", "cost_usd": 0.00525, "note": ""}
+{"ts": "2026-12-03T03:46:19.150869+00:00", "cost_usd": 0.01064, "note": ""}
+{"ts": "2026-12-03T03:46:19.298335+00:00", "cost_usd": 0.00467, "note": ""}
+{"ts": "2026-12-03T03:46:19.320004+00:00", "cost_usd": 0.00964, "note": ""}
+{"ts": "2026-12-03T03:46:19.355663+00:00", "cost_usd": 0.006536, "note": ""}
+{"ts": "2026-12-03T03:46:19.368809+00:00", "cost_usd": 0.004432, "note": ""}
+{"ts": "2026-12-03T03:46:19.592470+00:00", "cost_usd": 0.002804, "note": ""}
+{"ts": "2026-12-03T03:46:19.628871+00:00", "cost_usd": 0.006034, "note": ""}
+{"ts": "2026-12-03T03:46:20.032434+00:00", "cost_usd": 0.002598, "note": ""}
+{"ts": "2026-12-03T03:46:20.038352+00:00", "cost_usd": 0.009118, "note": ""}
+{"ts": "2026-12-03T03:46:20.122944+00:00", "cost_usd": 0.011938, "note": ""}
+{"ts": "2026-12-03T03:46:20.538380+00:00", "cost_usd": 0.007428, "note": ""}
+{"ts": "2026-12-03T03:46:20.619865+00:00", "cost_usd": 0.00567, "note": ""}
+{"ts": "2026-12-03T03:46:20.834501+00:00", "cost_usd": 0.007374, "note": ""}
+{"ts": "2026-12-03T03:46:21.161787+00:00", "cost_usd": 0.002708, "note": ""}
+{"ts": "2026-12-03T03:46:21.166850+00:00", "cost_usd": 0.004144, "note": ""}
+{"ts": "2026-12-03T03:46:21.205838+00:00", "cost_usd": 0.003308, "note": ""}
+{"ts": "2026-12-03T03:46:21.408090+00:00", "cost_usd": 0.004344, "note": ""}
+{"ts": "2026-12-03T03:46:21.494507+00:00", "cost_usd": 0.009406, "note": ""}
+{"ts": "2026-12-03T03:46:21.857613+00:00", "cost_usd": 0.00352, "note": ""}
+{"ts": "2026-12-03T03:46:22.384212+00:00", "cost_usd": 0.00324, "note": ""}
+{"ts": "2026-12-03T03:46:22.748492+00:00", "cost_usd": 0.00258, "note": ""}
+{"ts": "2026-12-03T03:46:22.858299+00:00", "cost_usd": 0.002752, "note": ""}
+{"ts": "2026-12-03T03:46:22.987357+00:00", "cost_usd": 0.004396, "note": ""}
+{"ts": "2026-12-03T03:46:23.012681+00:00", "cost_usd": 0.003174, "note": ""}
+{"ts": "2026-12-03T03:46:23.050903+00:00", "cost_usd": 0.00374, "note": ""}
+{"ts": "2026-12-03T03:46:23.532531+00:00", "cost_usd": 0.005276, "note": ""}
+{"ts": "2026-12-03T03:46:24.259569+00:00", "cost_usd": 0.004504, "note": ""}
+{"ts": "2026-12-03T03:46:24.476285+00:00", "cost_usd": 0.00255, "note": ""}
+{"ts": "2026-12-03T03:46:24.604301+00:00", "cost_usd": 0.020002, "note": ""}
+{"ts": "2026-12-03T03:46:24.614796+00:00", "cost_usd": 0.00272, "note": ""}
+{"ts": "2026-12-03T03:46:24.750748+00:00", "cost_usd": 0.002692, "note": ""}
+{"ts": "2026-12-03T03:46:24.797238+00:00", "cost_usd": 0.004258, "note": ""}
+{"ts": "2026-12-03T03:46:24.981166+00:00", "cost_usd": 0.005832, "note": ""}
+{"ts": "2026-12-03T03:46:25.085780+00:00", "cost_usd": 0.003022, "note": ""}
+{"ts": "2026-12-03T03:46:25.467583+00:00", "cost_usd": 0.031282, "note": "medium:List 5 companies whose product is similar to Linear (issue t"}
+{"ts": "2026-12-03T03:46:25.921512+00:00", "cost_usd": 0.010536, "note": ""}
+{"ts": "2026-12-03T03:46:25.921934+00:00", "cost_usd": 0.006066, "note": ""}
+{"ts": "2026-12-03T03:46:26.045834+00:00", "cost_usd": 0.002584, "note": ""}
+{"ts": "2026-12-03T03:46:26.135958+00:00", "cost_usd": 0.004118, "note": ""}
+{"ts": "2026-12-03T03:46:26.195851+00:00", "cost_usd": 0.002368, "note": ""}
+{"ts": "2026-12-03T03:46:26.243365+00:00", "cost_usd": 0.007406, "note": ""}
+{"ts": "2026-12-03T03:46:26.274335+00:00", "cost_usd": 0.035393, "note": "medium:Find 5 European AI startups that announced a Series A or lat"}
+{"ts": "2026-12-03T03:46:26.761015+00:00", "cost_usd": 0.00566, "note": ""}
+{"ts": "2026-12-03T03:46:27.111026+00:00", "cost_usd": 0.003518, "note": ""}
+{"ts": "2026-12-03T03:46:27.650063+00:00", "cost_usd": 0.002258, "note": ""}
+{"ts": "2026-12-03T03:46:27.979870+00:00", "cost_usd": 0.005326, "note": ""}
+{"ts": "2026-12-03T03:46:27.980865+00:00", "cost_usd": 0.00518, "note": ""}
+{"ts": "2026-12-03T03:46:28.266588+00:00", "cost_usd": 0.00584, "note": ""}
+{"ts": "2026-12-03T03:46:28.808371+00:00", "cost_usd": 0.00507, "note": ""}
+{"ts": "2026-12-03T03:46:29.056042+00:00", "cost_usd": 0.0041, "note": ""}
+{"ts": "2026-12-03T03:46:29.451209+00:00", "cost_usd": 0.002524, "note": ""}
+{"ts": "2026-12-03T03:46:29.454500+00:00", "cost_usd": 0.002556, "note": ""}
+{"ts": "2026-12-03T03:46:29.721476+00:00", "cost_usd": 0.00327, "note": ""}
+{"ts": "2026-12-03T03:46:30.464662+00:00", "cost_usd": 0.00346, "note": ""}
+{"ts": "2026-12-03T03:46:30.601134+00:00", "cost_usd": 0.004096, "note": ""}
+{"ts": "2026-12-03T03:46:31.074142+00:00", "cost_usd": 0.005674, "note": ""}
+{"ts": "2026-12-03T03:46:31.214790+00:00", "cost_usd": 0.00298, "note": ""}
+{"ts": "2026-12-03T03:46:31.455552+00:00", "cost_usd": 0.004066, "note": ""}
+{"ts": "2026-12-03T03:46:31.524401+00:00", "cost_usd": 0.004154, "note": ""}
+{"ts": "2026-12-03T03:46:32.312048+00:00", "cost_usd": 0.040999, "note": "medium:Find 3 companies from Y Combinator's Winter 2025 (W25) batch"}
+{"ts": "2026-12-03T03:46:32.702869+00:00", "cost_usd": 0.004672, "note": ""}
+{"ts": "2026-12-03T03:46:32.807563+00:00", "cost_usd": 0.002986, "note": ""}
+{"ts": "2026-12-03T03:46:33.119383+00:00", "cost_usd": 0.003636, "note": ""}
+{"ts": "2026-12-03T03:46:33.278802+00:00", "cost_usd": 0.040598, "note": "medium:Find 5 research papers posted to arXiv in 2026 about learned"}
+{"ts": "2026-12-03T03:46:33.476648+00:00", "cost_usd": 0.003644, "note": ""}
+{"ts": "2026-12-03T03:46:33.906006+00:00", "cost_usd": 0.013214, "note": ""}
+{"ts": "2026-12-03T03:46:34.644278+00:00", "cost_usd": 0.003268, "note": ""}
+{"ts": "2026-12-03T03:46:35.234672+00:00", "cost_usd": 0.003588, "note": ""}
+{"ts": "2026-12-03T03:46:35.272647+00:00", "cost_usd": 0.003082, "note": ""}
+{"ts": "2026-12-03T03:46:35.456188+00:00", "cost_usd": 0.00358, "note": ""}
+{"ts": "2026-12-03T03:46:35.940953+00:00", "cost_usd": 0.003108, "note": ""}
+{"ts": "2026-12-03T03:46:36.292675+00:00", "cost_usd": 0.003604, "note": ""}
+{"ts": "2026-12-03T03:46:36.386690+00:00", "cost_usd": 0.00702, "note": ""}
+{"ts": "2026-12-03T03:46:36.665576+00:00", "cost_usd": 0.011392, "note": ""}
+{"ts": "2026-12-03T03:46:37.010402+00:00", "cost_usd": 0.003058, "note": ""}
+{"ts": "2026-12-03T03:46:38.336156+00:00", "cost_usd": 0.004746, "note": ""}
+{"ts": "2026-12-03T03:46:38.730816+00:00", "cost_usd": 0.007616, "note": ""}
+{"ts": "2026-12-03T03:46:38.791867+00:00", "cost_usd": 0.003126, "note": ""}
+{"ts": "2026-12-03T03:46:40.391768+00:00", "cost_usd": 0.003526, "note": ""}
+{"ts": "2026-12-03T03:46:40.472082+00:00", "cost_usd": 0.006466, "note": ""}
+{"ts": "2026-12-03T03:46:40.502593+00:00", "cost_usd": 0.00313, "note": ""}
+{"ts": "2026-12-03T03:46:40.607058+00:00", "cost_usd": 0.003622, "note": ""}
+{"ts": "2026-12-03T03:46:41.504467+00:00", "cost_usd": 0.003848, "note": ""}
+{"ts": "2026-12-03T03:46:41.817843+00:00", "cost_usd": 0.004414, "note": ""}
+{"ts": "2026-12-03T03:46:41.824431+00:00", "cost_usd": 0.003196, "note": ""}
+{"ts": "2026-12-03T03:46:41.867684+00:00", "cost_usd": 0.040217, "note": "medium:Find 5 open-source vector databases with their GitHub reposi"}
+{"ts": "2026-12-03T03:46:42.976401+00:00", "cost_usd": 0.00375, "note": ""}
+{"ts": "2026-12-03T03:46:43.218067+00:00", "cost_usd": 0.003534, "note": ""}
+{"ts": "2026-12-03T03:46:43.524629+00:00", "cost_usd": 0.003268, "note": ""}
+{"ts": "2026-12-03T03:46:43.878620+00:00", "cost_usd": 0.01104, "note": ""}
+{"ts": "2026-12-03T03:46:44.409729+00:00", "cost_usd": 0.003936, "note": ""}
+{"ts": "2026-12-03T03:46:44.835868+00:00", "cost_usd": 0.0036, "note": ""}
+{"ts": "2026-12-03T03:46:45.020518+00:00", "cost_usd": 0.003532, "note": ""}
+{"ts": "2026-12-03T03:46:45.340015+00:00", "cost_usd": 0.003728, "note": ""}
+{"ts": "2026-12-03T03:46:45.887358+00:00", "cost_usd": 0.003472, "note": ""}
+{"ts": "2026-12-03T03:46:46.436429+00:00", "cost_usd": 0.003174, "note": ""}
+{"ts": "2026-12-03T03:46:46.525884+00:00", "cost_usd": 0.006, "note": ""}
+{"ts": "2026-12-03T03:46:47.720771+00:00", "cost_usd": 0.003114, "note": ""}
+{"ts": "2026-12-03T03:46:50.731686+00:00", "cost_usd": 0.003598, "note": ""}
+{"ts": "2026-12-03T03:46:52.007599+00:00", "cost_usd": 0.00348, "note": ""}
+{"ts": "2026-12-03T03:46:56.810192+00:00", "cost_usd": 0.052292, "note": "medium:Find 5 companies that announced layoffs of at least 500 empl"}
+{"ts": "2026-12-03T03:46:57.082393+00:00", "cost_usd": 0.043088, "note": "medium:Find 5 open-weight large language models released in 2026 wi"}
+{"ts": "2026-12-03T03:47:01.621046+00:00", "cost_usd": 0.046498, "note": "medium:List 5 French startups that announced a Series B or later fu"}
+{"ts": "2026-12-03T03:47:08.939979+00:00", "cost_usd": 0.027853, "note": "medium:Find 5 arXiv papers posted in 2026 about evaluating retrieva"}
+{"ts": "2026-12-03T03:47:09.708185+00:00", "cost_usd": 0.035303, "note": "medium:Find 5 acquisitions of AI startups announced in 2026 by publ"}
+{"ts": "2026-12-03T03:47:12.536333+00:00", "cost_usd": 0.062919, "note": "medium:Find 4 new metro, tram or light-rail lines (or line extensio"}
+{"ts": "2026-12-03T03:47:23.774117+00:00", "cost_usd": 0.042162, "note": "medium:List 5 open-source projects on GitHub for building AI agents"}
+{"ts": "2026-12-03T03:47:24.504724+00:00", "cost_usd": 0.039193, "note": "medium:Name 5 people who were appointed CEO of a Fortune 500 compan"}
+{"ts": "2026-12-03T03:47:28.249761+00:00", "cost_usd": 0.012196, "note": ""}
+{"ts": "2026-12-03T03:47:29.415901+00:00", "cost_usd": 0.00815, "note": ""}
+{"ts": "2026-12-03T03:47:29.878213+00:00", "cost_usd": 0.006804, "note": ""}
+{"ts": "2026-12-03T03:47:31.405567+00:00", "cost_usd": 0.010362, "note": ""}
+{"ts": "2026-12-03T03:47:31.674625+00:00", "cost_usd": 0.004154, "note": ""}
+{"ts": "2026-12-03T03:47:35.568524+00:00", "cost_usd": 0.00891, "note": ""}
+{"ts": "2026-12-03T03:47:36.732145+00:00", "cost_usd": 0.011892, "note": ""}
+{"ts": "2026-12-03T03:47:38.273955+00:00", "cost_usd": 0.009878, "note": ""}
+{"ts": "2026-12-03T03:47:38.312269+00:00", "cost_usd": 0.016652, "note": ""}
+{"ts": "2026-12-03T03:47:39.548649+00:00", "cost_usd": 0.012346, "note": ""}
+{"ts": "2026-12-03T03:47:40.912230+00:00", "cost_usd": 0.004582, "note": ""}
+{"ts": "2026-12-03T03:47:44.158436+00:00", "cost_usd": 0.0122, "note": ""}
+{"ts": "2026-12-03T03:47:47.136038+00:00", "cost_usd": 0.012272, "note": ""}

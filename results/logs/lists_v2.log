@@ -1,0 +1,17 @@
+[linkup-medium-v2-lists2] 8 to run (0 already done)
+[linkup-medium-v2-lists2]  m03 ok     7.2s $0.0520 {"companies": [{"company": "Barclays", "jobs_cut": 5000, "announcement_date": "2
+[linkup-medium-v2-lists2]  m01 ok    10.1s $0.0322 {"models": [{"name": "Kimi K2.5", "organization": "Moonshot AI", "total_paramete
+[linkup-medium-v2-lists2]  m04 ok     6.8s $0.0286 {"acquisitions": [{"acquirer": "AMD", "target": "World Labs", "price": "$8.2 bil
+[linkup-medium-v2-lists2]  m05 ok     6.9s $0.0292 {"lines": [{"city": "Munich", "line": "Tram 14 (Fürstenrieder Straße–Ammerseestr
+[linkup-medium-v2-lists2]  m02 ok    17.2s $0.0817 {"companies": [{"name": "Spiko", "round": "Series B", "amount": "$90M (~€80M)", 
+[linkup-medium-v2-lists2]  m06 ok     5.2s $0.0302 {"papers": [{"title": "RAGe: A Retrieval-Augmented Generation Evaluation Framewo
+[linkup-medium-v2-lists2]  m07 ok     7.2s $0.0332 {"projects": [{"name": "LangChain", "url": "https://github.com/langchain-ai/lang
+[linkup-medium-v2-lists2]  m08 ok     7.0s $0.0293 {"appointments": [{"name": "Steve Ledbetter", "company": "HF Sinclair", "date": 
+{'ok': 8, 'error': 0}
+[linkup-medium-listmode] 5 to run (0 already done)
+[linkup-medium-listmode]  l02 ok    10.2s $0.1184 {"companies": [{"name": "Shortcut", "website": "https://www.shortcut.com", "prod
+[linkup-medium-listmode]  l01 ok    11.6s $0.1172 {"companies": [{"name": "Reonic", "country": "Germany", "round": "Series B", "am
+[linkup-medium-listmode]  l03 ok    13.9s $0.0860 {"companies": [{"name": "Woz (WOZCODE)", "batch": "W25", "product": "Claude Code
+[linkup-medium-listmode]  l05 ok     4.2s $0.0328 {"databases": [{"name": "Milvus", "github_url": "https://github.com/milvus-io/mi
+[linkup-medium-listmode]  l04 ok     8.4s $0.0511 {"papers": [{"title": "On the Challenges and Opportunities of Learned Sparse Ret
+{'ok': 5, 'error': 0}

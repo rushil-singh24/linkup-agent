@@ -1,0 +1,20 @@
+[pair linkup-medium-listmode-lists2 + exa-medium-lists2] 8 tasks
+[linkup-medium-listmode-lists2]  m03 ok    12.9s $0.1310 {"companies": [{"company": "Kroger", "jobs_cut": 3000, "announcement_date": "202
+[linkup-medium-listmode-lists2]  m02 ok    14.0s $0.1366 {"companies": [{"name": "Spiko", "round": "Series B", "amount": "$90M", "lead_in
+[linkup-medium-listmode-lists2]  m01 ok    17.4s $0.0988 {"models": [{"name": "DeepSeek-V4-Pro", "organization": "DeepSeek", "total_param
+[exa-medium-lists2]  m03 ok    26.7s $0.1000 {"companies": [{"company": "Netflix", "jobs_cut": "nearly 1,000", "announcement_
+[exa-medium-lists2]  m02 ok    28.2s $0.1000 {"companies": [{"round": "Series B", "amount": "$200 million", "company": "Harma
+[linkup-medium-listmode-lists2]  m04 ok    14.3s $0.1163 {"acquisitions": [{"acquirer": "AMD", "target": "World Labs", "price": "$8.2 bil
+[linkup-medium-listmode-lists2]  m05 ok    20.1s $0.1375 {"lines": [{"city": "Thessaloniki", "line": "Metro Line 2 (Kalamaria extension, 
+[exa-medium-lists2]  m01 ok    53.0s $0.1000 {"models": [{"model_name": "Qwen3.5-397B-A17B", "organization": "Alibaba (Qwen T
+[exa-medium-lists2]  m05 ok    25.4s $0.1000 {"lines": [{"city": "Brest", "line_name": "Tram line B", "opening_date": "2026-0
+[EXA POOL WARNING] $27.00 of $30.00 across all Exa accounts used. Flag to user: add another Exa account/key.
+[linkup-medium-listmode-lists2]  m06 ok     7.6s $0.0329 {"papers": [{"title": "ragR: Retrieval-Augmented Generation and RAG Assessment i
+[linkup-medium-listmode-lists2]  m07 ok    11.5s $0.0502 {"projects": [{"name": "LangChain", "url": "https://github.com/langchain-ai/lang
+[exa-medium-lists2]  m04 ok    40.3s $0.1000 {"acquisitions": [{"price": "$900 million, subject to adjustments", "target": "M
+[EXA POOL WARNING] $27.10 of $30.00 across all Exa accounts used. Flag to user: add another Exa account/key.
+[exa-medium-lists2]  m06 ok    20.9s $0.1000 {"papers": [{"title": "RAGPerf: An End-to-End Benchmarking Framework for Retriev
+[linkup-medium-listmode-lists2]  m08 ok    11.7s $0.1238 {"appointments": [{"name": "John Furner", "company": "Walmart", "date": "2026-02
+[exa-medium-lists2]  m07 ok    34.7s $0.1000 {"projects": [{"name": "AutoGPT", "repository_url": "https://github.com/Signific
+[exa-medium-lists2]  m08 ok    36.9s $0.1000 {"appointments": [{"person": "Frederick M. Lowery", "company": "Henry Schein", "
+{'linkup-medium-listmode-lists2': {'ok': 8, 'error': 0}, 'exa-medium-lists2': {'ok': 8, 'error': 0}}

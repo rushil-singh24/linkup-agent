@@ -1,0 +1,66 @@
+[linkup-medium-v2] 64 to run (0 already done)
+[linkup-medium-v2]    4 ok     2.9s $0.0229 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-medium-v2]    3 ok     3.1s $0.0230 {"founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, Andy Konwinski", "year"
+[linkup-medium-v2]    2 ok     5.7s $0.0265 {"amount_usd": 3490000000, "date": "2026-09-08"}
+[linkup-medium-v2]    6 ok     3.9s $0.0183 {"employees": 250}
+[linkup-medium-v2]    1 ERROR RuntimeError: Anthropic returned an empty message 3 times
+[linkup-medium-v2]    5 ok     6.1s $0.0262 {"total_funding": "$357M", "latest_round": "$250M Series C (May 20, 2026, led by
+[linkup-medium-v2]    7 ok     4.5s $0.0138 {"ceo": "Olivier Pomel", "hq_city": "New York"}
+[linkup-medium-v2]    8 ok     3.8s $0.0252 {"product": "Web search API / infrastructure for LLMs and AI agents (real-time, 
+[linkup-medium-v2]   10 ok     2.8s $0.0285 {"quarter": "Q3 fiscal 2027 (ended October 25, 2026)", "revenue_usd": 1158000000
+[linkup-medium-v2]    9 ok     6.5s $0.0135 {"version": "3.15.2", "release_date": "2026-10-25"}
+[linkup-medium-v2]   13 ok     3.6s $0.0269 {"model": "Claude Fable 5.2 (alongside Claude Mythos 5.2)", "release_date": "202
+[linkup-medium-v2]   11 ok     5.7s $0.0271 {"driver": "Kimi Antonelli", "season": "2026"}
+[linkup-medium-v2]   12 ok     6.7s $0.0456 {"range": "3.75%-4.00%", "decided_on": "2026-10-28"}
+[linkup-medium-v2]   15 ok     3.5s $0.0227 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[linkup-medium-v2]   17 ok     2.8s $0.0270 {"name": "Shengjia Zhao"}
+[linkup-medium-v2]   14 ok     8.6s $0.0349 {"target": "Braze (NASDAQ: BRZE)", "price": "approximately $5.66 billion enterpr
+[linkup-medium-v2]   18 ok     4.5s $0.0257 {"name": "Arthur Mensch", "education": "École Polytechnique (X2011), Télécom Par
+[linkup-medium-v2]   19 ok     4.1s $0.0376 {"name": "Christine Lagarde", "since": "2019-11-01"}
+[linkup-medium-v2]   16 ok    11.4s $0.0598 {"name": null}
+[linkup-medium-v2]   20 ok     5.0s $0.0251 {"fiscal_year": "2026", "net_sales_usd": 478834000000}
+[linkup-medium-v2]   21 ok     5.0s $0.0289 {"fiscal_year": "FY2026", "operating_margin_pct": 46.8}
+[linkup-medium-v2]   22 ok     4.2s $0.0292 {"year": 2025, "deliveries": 1636129}
+[linkup-medium-v2]   23 ok     3.0s $0.0282 {"quarter": "Q3 2026", "capex_usd": 51355000000}
+[linkup-medium-v2]   26 ok     2.5s $0.0219 {"address": "Maarweg 165, 50825 Köln"}
+[linkup-medium-v2]   24 ok     4.4s $0.0231 {"amount_usd": 0.53, "declared": "2026-10-15"}
+[linkup-medium-v2]   25 ok     4.0s $0.0267 {"address": "15 rue des Halles, 75001 Paris", "siren": "952418325"}
+[linkup-medium-v2]   27 ok     3.5s $0.0217 {"year": 2002, "founder": "Christophe Vasseur"}
+[linkup-medium-v2]   30 ok     3.8s $0.0208 null
+[linkup-medium-v2]   28 ok     5.9s $0.0216 {"population": 131272, "year": 2022}
+[linkup-medium-v2]  n03 ok     4.2s $0.0230 {"rate_pct": "2.50", "effective_date": "2026-09-16"}
+[linkup-medium-v2]  n01 ok     9.9s $0.0326 {"version": "1.100.1", "release_date": "2026-11-27"}
+[linkup-medium-v2]  n02 ok     8.4s $0.0316 {"version_line": "26", "codename": "Lithium"}
+[linkup-medium-v2]  n05 ok     2.9s $0.0256 {"winner": "Harry Kane", "club": "Bayern Munich"}
+[linkup-medium-v2]  n06 ok     2.8s $0.0275 {"name": "Lip-Bu Tan", "since": "2025-03-18"}
+[linkup-medium-v2]  n04 ok     6.2s $0.0471 {"month": "September 2026", "rate_pct": 3.7}
+[linkup-medium-v2]  n08 ok     2.8s $0.0229 {"register_number": "HRB 225439", "court": "Amtsgericht München"}
+[linkup-medium-v2]  n07 ok     3.8s $0.0249 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[linkup-medium-v2]  n09 ok     3.6s $0.0258 {"year": "2014", "founders": "Oscar Pierre y Sacha Michaud"}
+[linkup-medium-v2]   29 ok    20.2s $0.0763 {"codename": null}
+[linkup-medium-v2]  n10 ok     2.7s $0.0258 {"partita_iva": "00591801204"}
+[linkup-medium-v2]  n11 ok     2.9s $0.0244 {"kvk_number": "30204462", "city": "Amsterdam"}
+[linkup-medium-v2]  n13 ok     3.6s $0.0277 {"fiscal_year_end": "2026-01-25", "revenue_usd": 215938000000}
+[linkup-medium-v2]  n12 ok     5.7s $0.0239 {"population": 8705, "year": 2023}
+[linkup-medium-v2]  n15 ok     3.4s $0.0287 {"net_sales_eur": 32667000000}
+[linkup-medium-v2]  n14 ok     4.4s $0.0263 {"net_sales_usd": 716900000000}
+[linkup-medium-v2]  n19 ok     2.5s $0.0218 {"name": "Brian Niccol", "since": "2024-09-09"}
+[linkup-medium-v2]  n16 ok     4.4s $0.0247 {"capex_range_usd": "$135-145 billion"}
+[linkup-medium-v2]  n18 ok     4.3s $0.0256 {"name": "Brad Floering"}
+[linkup-medium-v2]  n17 ok     4.6s $0.0145 {"amount_usd": 0.98, "declared": "2026-12-02"}
+[linkup-medium-v2]  n21 ok     4.0s $0.0273 {"amount_usd": 500000000, "date": "2026-02-04", "lead_investor": "Sequoia Capita
+[linkup-medium-v2]  n22 ok     4.1s $0.0235 {"hq_city": "New York City", "founders": "Clément Delangue, Julien Chaumond, Tho
+[linkup-medium-v2]  n23 ERROR RuntimeError: Anthropic returned an empty message 3 times
+[linkup-medium-v2]  n24 ok     3.4s $0.0215 {"revenue_eur": null}
+[linkup-medium-v2]  n20 ERROR RuntimeError: Anthropic returned an empty message 3 times
+[linkup-medium-v2]  n25 ok     4.6s $0.0254 {"gpu_count": null}
+[linkup-medium-v2]  n26 ok     5.6s $0.0271 {"revenue_usd": null}
+[linkup-medium-v2]  n28 ok     8.3s $0.1029 {"rows": [{"input": {"company": "Spotify"}, "output": {"ceo": "Alex Norström and
+[linkup-medium-v2]  l01 ok     5.4s $0.0277 {"companies": [{"name": "Boltz", "country": "UK", "round": "Series A", "amount":
+[linkup-medium-v2]  n29 ERROR RuntimeError: Anthropic returned an empty message 3 times
+[linkup-medium-v2]  l02 ok     3.6s $0.0271 {"companies": [{"name": "Jira (Atlassian)", "website": "https://www.atlassian.co
+[linkup-medium-v2]  n27 ok    12.8s $0.0758 {"channel_name": null}
+[linkup-medium-v2]  l04 ok     9.2s $0.0408 {"papers": [{"title": "On the Challenges and Opportunities of Learned Sparse Ret
+[linkup-medium-v2]  l05 ok     9.7s $0.0464 {"databases": [{"name": "Milvus", "github_url": "https://github.com/milvus-io/mi
+[linkup-medium-v2]  l03 ok    20.5s $0.0898 {"companies": [{"name": "Mastra", "batch": "W25", "product": "Open-source JavaSc
+{'ok': 60, 'error': 4}
