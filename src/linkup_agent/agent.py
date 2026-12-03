@@ -59,20 +59,59 @@ class EffortConfig:
     reader: bool = False    # Haiku reads fetched pages, main model sees passages only
     coverage: bool = False  # after each round, tell the agent which fields lack evidence
     max_raw: int = 0        # raw-page escape hatch when the reader is on
+    min_searches: int = 0   # depth floor: submit_answer is rejected until this many searches succeeded
+    min_fetches: int = 0    # ... and this many fetches (see depth_status for the waivers)
 
 
 EFFORTS: dict[str, EffortConfig] = {
     "low": EffortConfig("claude-haiku-5-5", "low", max_turns=4, max_searches=3, max_fetches=1, max_deep=0,
-                        depths=("fast",), result_chars=700, fetch_chars=6000, verify=False, max_tokens=8000),
+                        depths=("fast",), result_chars=700, fetch_chars=6000, verify=False, max_tokens=8000,
+                        min_searches=1, min_fetches=0),
     # medium tuned 2026-12-02 from measured cost: the unanswerable trap (task 29) spent $0.158 at 10 turns /
     # 8 searches vs the $0.10 Exa-price cap; normal tasks used <=5 turns and <=2 searches, so they are unaffected.
     "medium": EffortConfig("claude-sonnet-5-5", "medium", max_turns=7, max_searches=6, max_fetches=4, max_deep=0,
                            depths=("fast", "standard"), result_chars=1200, fetch_chars=15000, verify=False,
-                           max_tokens=16000, reader=True, coverage=True),
+                           max_tokens=16000, reader=True, coverage=True, min_searches=3, min_fetches=1),
     "high": EffortConfig("claude-opus-5-5", "high", max_turns=20, max_searches=20, max_fetches=12, max_deep=3,
                          depths=("fast", "standard", "deep"), result_chars=1500, fetch_chars=30000, verify=True,
-                         max_tokens=32000, reader=True, coverage=True, max_raw=2),
+                         max_tokens=32000, reader=True, coverage=True, max_raw=2, min_searches=6, min_fetches=3),
 }
+
+# Depth floors (min_searches / min_fetches above). Before them, effort only set maximums and measured depth was
+# flat: low and medium both averaged ~1.3 searches and ~0.1 fetches (README, "Effort levels"). The floor is a depth
+# guarantee, not a quality claim: it did not move accuracy in the benchmark.
+
+
+def depth_status(cfg: EffortConfig, lt, turn: int, safety: dict) -> dict:
+    """Has the run done the minimum research for its effort level?
+
+    Only calls that succeeded count (a failed call reduces the count, it does not waive the floor). The floor is
+    waived, with the reason recorded, when the safety stop or turn limit fires, or when the budget for a kind of
+    call is used up so the floor can no longer be reached."""
+    ok_s, ok_f = lt.ok_searches, lt.ok_fetches
+    need_s, need_f = max(cfg.min_searches - ok_s, 0), max(cfg.min_fetches - ok_f, 0)
+    waived = None
+    if need_s or need_f:
+        if safety.get("hard_fired") or safety.get("soft_fired"):
+            waived = f"safety_{safety.get('hard_fired') or safety.get('soft_fired')}"
+        elif turn >= cfg.max_turns - 1:
+            waived = "turn_limit"
+        elif (need_s and lt.n_search >= lt.max_searches) or (need_f and lt.n_fetch >= lt.max_fetches):
+            waived = "budget_exhausted"
+    return {"min_searches": cfg.min_searches, "min_fetches": cfg.min_fetches, "ok_searches": ok_s, "ok_fetches": ok_f,
+            "failed_searches": lt.n_search - ok_s, "failed_fetches": lt.n_fetch - ok_f,
+            "met": not (need_s or need_f), "short_by": {"searches": need_s, "fetches": need_f}, "waived": waived}
+
+
+def depth_error(d: dict, effort: str) -> str | None:
+    if d["met"] or d["waived"]:
+        return None
+    parts = [f"{n} more successful {k}" for k, n in (("searches", d["short_by"]["searches"]),
+                                                       ("fetches", d["short_by"]["fetches"])) if n]
+    return (f"Research depth: effort={effort} requires at least {d['min_searches']} successful searches and "
+            f"{d['min_fetches']} fetches before you submit; you have {d['ok_searches']} and {d['ok_fetches']}. "
+            f"Do {' and '.join(parts)} (aim them at the fields you are least sure of), then submit.")
+
 
 SERVER_FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5"}
 MAX_REPAIRS = 2
@@ -105,7 +144,7 @@ Finishing:
 - End by calling submit_answer exactly once with your final answer. Never answer in plain text.
 - Every claim needs a citation by evidence id. Each search result, extracted passage and page you receive is labeled with an id like [S3], [E7] or [P2]; cite that id for each field. When citing a whole page (P#), also give a short verbatim quote from it.
 - If the information is not publicly available or you could not find reliable evidence, set unanswerable=true and explain briefly. Do not guess; a confident wrong answer is worse than no answer.
-- Your effort level is {effort}; you have {budget}. Spend it on what the answer needs, not more."""
+- Your effort level is {effort}; you have {budget}.{minimum} Spend the rest on what the answer needs, not more."""
 
 READER_NOTE = """- linkup_fetch does not return the raw page: a reader extracts the verbatim passages relevant to your task, labeled [E#] and tagged with the fields they support. If it found nothing relevant, try another source.{raw}
 """
@@ -386,8 +425,10 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
     budget = f"{cfg.max_searches} searches ({cfg.max_deep} deep), {cfg.max_fetches} fetches and {cfg.max_turns} turns"
     raw_note = (f" To read a whole page instead, call linkup_fetch with raw=true (max {cfg.max_raw} per run)."
                 if cfg_eff.max_raw else "")
+    minimum = (f" Before submitting you must complete at least {cfg.min_searches} successful searches"
+               f"{f' and {cfg.min_fetches} fetches' if cfg.min_fetches else ''}; a submission with less is rejected.")
     system = SYSTEM.format(today=date.today().isoformat(), verify=VERIFY if cfg.verify else "",
-                           effort=effort, budget=budget,
+                           effort=effort, budget=budget, minimum=minimum,
                            reader_note=READER_NOTE.format(raw=raw_note) if use_reader else "")
     if lst:
         note = LIST_NOTE_VERIFY if list_kind == "verify" else LIST_NOTE
@@ -515,14 +556,20 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             errs, warns = validate_submission(sub, output_schema, lt)
             if lst:
                 errs += validate_list_items(sub, lst[0], lt)
-            events.append({"turn": turn, "tool": "submit_answer", "errors": errs, "warnings": warns})
-            if not errs or repairs >= max_repairs or safety["hard_fired"]:
+            dstat = depth_status(cfg, lt, turn, safety)
+            derr = depth_error(dstat, effort)
+            events.append({"turn": turn, "tool": "submit_answer", "errors": errs + ([derr] if derr else []),
+                           "warnings": warns})
+            if not (errs or derr) or repairs >= max_repairs or safety["hard_fired"]:
                 final, stop = sub, "submitted" if not errs else "submitted_with_errors"
                 warnings += warns + [f"unresolved: {e}" for e in errs]
+                if derr:  # repairs ran out: keep the answer, record that the floor was not reached
+                    warnings.append(f"depth floor not met after {repairs} repairs: {derr}")
                 break
             repairs += 1
             tool_results.append({"type": "tool_result", "tool_use_id": submits[-1].id, "is_error": True,
-                                 "content": "Answer rejected:\n- " + "\n- ".join(errs) + "\nFix these and call submit_answer again."})
+                                 "content": "Answer rejected:\n- " + "\n- ".join(errs + ([derr] if derr else []))
+                                 + "\nFix these and call submit_answer again."})
         messages.append({"role": "user", "content": tool_results})
         if lst and not submits:
             primary = {e.url for e in lt.evidence.values() if not is_aggregator(e.url)}
@@ -558,6 +605,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             "wall_s": round(time.monotonic() - t0, 3),  # this execution (fast on cache hits)
             "tool_calls": lt.calls, "tool_events": events, "llm_calls": llm_calls,
             "n_searches": lt.n_search, "n_deep": lt.n_deep, "n_fetches": lt.n_fetch,
+            "depth": depth_status(cfg, lt, turn, safety),
             "tokens": tokens,
             "cost_usd": {"llm": round(llm_cost, 6), "reader": reader_cost, "linkup": linkup_cost,
                          "total": round(total, 6)},

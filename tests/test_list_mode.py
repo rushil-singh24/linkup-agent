@@ -137,7 +137,10 @@ def test_agent_exposes_verify_tool_and_cites_its_evidence(monkeypatch):
     verify_call = [{"type": "tool_use", "id": "v1", "name": "verify_candidates",
                     "input": {"candidates": [{"name": "Acme", "claims": {}}, {"name": "Beta", "claims": {}}]}}]
     good = _submit(1, [{"field": "companies.0.name", "id": "E1"}, {"field": "companies.1.name", "id": "E2"}])
-    c = ScriptedClient([verify_call, good])
+    # the stubbed verifier does no searching, so meet the medium depth floor (3 searches, 1 fetch) first
+    warm = [{"type": "tool_use", "id": f"w{i}", "name": "linkup_search", "input": {"query": f"q{i}", "depth": "fast"}}
+            for i in range(3)] + [{"type": "tool_use", "id": "wf", "name": "linkup_fetch", "input": {"url": "https://a.com"}}]
+    c = ScriptedClient([warm, verify_call, good])
     r = run_agent("Find 2 companies", "medium", LIST_SCHEMA, client=c, tools_factory=_tf([]), reader=False,
                   list_mode=True, cost_cap=10.0)
     assert r["trace"]["stop"] == "submitted" and r["trace"]["repairs"] == 0

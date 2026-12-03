@@ -119,6 +119,18 @@ class LinkupTools:
         return (f"[budget left: {self.max_searches - self.n_search} searches "
                 f"({max(self.max_deep - self.n_deep, 0)} deep), {self.max_fetches - self.n_fetch} fetches{raw}]")
 
+    def _failed(self, tool: str) -> int:
+        return sum(1 for c in self.calls if c.get("tool") == tool and c.get("error"))
+
+    @property
+    def ok_searches(self) -> int:
+        """Searches that returned (reserved minus the ones whose API call failed)."""
+        return self.n_search - self._failed("linkup_search")
+
+    @property
+    def ok_fetches(self) -> int:
+        return self.n_fetch - self._failed("linkup_fetch")
+
     def _reserve(self, kind: str, depth: str | None = None, raw: bool = False) -> str | None:
         with self._lock:
             if kind == "search":
