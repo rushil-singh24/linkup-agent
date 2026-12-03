@@ -36,9 +36,15 @@ class Arm:
     name: str
     agent: str  # linkup | exa | closedbook
     effort: str
-    tag: str = ""  # cache namespace; a new tag forces fresh samples (repeat runs)
+    tag: str | None = None  # cache namespace; default: the arm's own name (fresh, independent samples)
     subset: list[str] | None = None
     kwargs: dict = field(default_factory=dict)
+
+    def __post_init__(self):
+        # Own namespace per arm: replaying turns cached by another run and then going live would miss
+        # Anthropic's server-side prompt cache and inflate cost (seen in the pilot: $0.12 vs ~$0.08).
+        if self.tag is None:
+            self.tag = self.name
 
 
 ARMS = {a.name: a for a in [
@@ -47,9 +53,9 @@ ARMS = {a.name: a for a in [
     Arm("linkup-high", "linkup", "high", subset=HIGH_SUBSET),
     Arm("linkup-medium-nocoverage", "linkup", "medium", kwargs={"coverage": False}),
     Arm("linkup-medium-noreader", "linkup", "medium", kwargs={"reader": False, "coverage": False}),
-    Arm("exa-low", "exa", "low"),
-    Arm("exa-medium", "exa", "medium"),
-    Arm("exa-high", "exa", "high", subset=HIGH_SUBSET),
+    Arm("exa-low", "exa", "low", tag=""),  # Exa runs are server-side: no prompt-cache effect
+    Arm("exa-medium", "exa", "medium", tag=""),
+    Arm("exa-high", "exa", "high", tag="", subset=HIGH_SUBSET),
     Arm("exa-low-rep2", "exa", "low", tag="rep2"),
     Arm("exa-medium-rep2", "exa", "medium", tag="rep2"),
     Arm("closedbook", "closedbook", "medium"),

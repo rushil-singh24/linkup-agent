@@ -56,3 +56,8 @@ def test_tag_restored_after_arm(tmp_path, monkeypatch):
     monkeypatch.setitem(bench.ARMS, "t3", bench.Arm("t3", "exa", "low", tag="rep2"))
     bench.run_arm("t3", log=lambda *a: None)
     assert cache._settings["tag"] == ""
+
+
+def test_linkup_arms_have_own_namespace_exa_rep1_default():
+    assert bench.ARMS["linkup-medium"].tag == "linkup-medium"
+    assert bench.ARMS["exa-medium"].tag == "" and bench.ARMS["exa-medium-rep2"].tag == "rep2"

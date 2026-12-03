@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -83,7 +84,7 @@ def gemini_json(system: str, prompt: str, schema: dict, model: str | None = None
             with _gemini_sem:
                 try:
                     r = httpx.post(GEMINI_URL.format(model=model), headers={"x-goog-api-key": key},
-                                   json=body, timeout=300)
+                                   json=body, timeout=float(os.environ.get("JUDGE_TIMEOUT_S", "90")))
                 except httpx.HTTPError as e:
                     last = f"transport: {e}"
                     r = None
@@ -102,6 +103,7 @@ def gemini_json(system: str, prompt: str, schema: dict, model: str | None = None
                 last = f"{r.status_code}: {r.text[:300]}"
                 if r.status_code not in (429, 500, 502, 503, 504):
                     break
+            print(f"[judge] gemini retry {attempt + 1}/{max_attempts}: {(last or '')[:160]}", file=sys.stderr)
             time.sleep(min(60, 2 ** attempt) + random.random())
         raise JudgeError(f"gemini {model} failed: {last}")
 
