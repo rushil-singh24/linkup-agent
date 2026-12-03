@@ -35,11 +35,13 @@ The CLI prints the answer, per-field citations, and a one-line trace summary (`s
 
 ## TL;DR
 
+**Which version is which.** Every 64-task accuracy and cost result in this README is **v3** (medium; low and high ran on the earlier `orig` harness, which only differs from v3 by an empty-message fix that Haiku never hit). **The shipped default is v4: v3 plus a minimum research depth per effort level** ([Effort levels](#effort-levels-minimums-caps-and-measured-depth)). v4 was measured only at low and medium, on 20 tasks, one run each, and only v4 medium was judged by the Claude judge (v4 low was not). **Every 64-task accuracy number below is v3**; the v4 numbers are in their own table.
+
 | Question | Answer | Confidence |
 |---|---|---|
-| Is Linkup Agent as accurate as Exa Agent? | **Tie** at every effort level. Medium (v3): 91% vs 90%; paired 8 win / 49 tie / 7 loss, mean diff +0.016 (95% CI −0.073 to +0.116). | n=64: only gaps of ~12 points are detectable |
-| Is it cheaper and faster? | **Yes.** Medium: $0.027 vs $0.100 per task (3.7x), p50 3.7 s vs 10.2 s. Low: $0.008 vs $0.025, p50 3.8 s vs 6.2 s. High: $0.106 vs $0.50. | High: Exa's price is fixed per run, ours is measured. **Figures predate the depth floors**: with them medium costs about $0.065 on the 20-task subset (see [Effort levels](#effort-levels-minimums-caps-and-measured-depth)) |
-| Where does Linkup win? | **Declining unanswerable questions** (hallucination on traps: Linkup 0–5%, Exa 20–33%) and **current-state facts** where Exa returned a stale year or date. Strongest result: 2nd trap set, medium, paired 6 / 20 / 0, CI +0.06 to +0.35. | Medium-high on traps (46 trap items over two sets); low on fresh facts (few tasks) |
+| Is Linkup Agent as accurate as Exa Agent? | **Tie** at every effort level, measured on v3. Medium: 91% vs 90%; paired 8 win / 49 tie / 7 loss, mean diff +0.016 (95% CI −0.073 to +0.116). **Whether depth helps accuracy is not established.** On 20 tasks v4 medium scored 0.97 judged against 0.81 for v3 (paired 4 wins / 16 ties / 0 losses), but an unfloored v2 run scored 0.96 on the same tasks and one of the four wins (task 29) was a v3 harness crash, so one run cannot credit the gain to depth. v3 accuracy was flat across low / medium / high (95% / 91% / 96%), which suggests these tasks mostly do not reward depth. | | n=64: only gaps of ~12 points are detectable |
+| Is it cheaper and faster? | **Yes, but much less so in v4.** Exa's price is fixed per run. **Medium: v3 $0.027 vs $0.100 (Exa costs 3.7x as much); v4 $0.065 vs $0.100 (Exa costs 1.5x as much, 20 tasks).** Low: v3-era $0.008 vs $0.025 (3.2x); v4 $0.007 (3.4x, 20 tasks). High: $0.106 vs $0.50 (4.7x, before v4); v4 high was not run, so there is no ratio. Medium p50 latency: v3 3.7 s, v4 9.0 s, Exa 10.2 s. | High: Exa's price is fixed per run, ours is measured. v4: one run on 20 tasks |
+| Where does Linkup win? | **Declining unanswerable questions** (hallucination on traps: Linkup 0–5%, Exa 20–33%), **but that win comes from the prompt**: one appended sentence cut Exa's trap hallucinations from 3/20 to 1/20, about Linkup's ([null-hint run](#exa-with-a-null-hint-does-the-trap-win-come-from-the-prompt)). Also **current-state facts**, and **current-state facts** where Exa returned a stale year or date. Largest measured gap: 2nd trap set, medium, paired 6 / 20 / 0, CI +0.06 to +0.35 (before the null hint). | Medium-high on traps (46 trap items over two sets); low on fresh facts (few tasks) |
 | Where does Linkup lose? | **List building** (find N entities matching several criteria): 0.59 vs 0.74 mean rubric score over 13 list tasks at medium. | Medium: small n, but the cause is traced |
 | What should Linkup build? | An **entity-centric / de-aggregated discovery mode** plus a **batch per-candidate verification call**. A harness-only fix recovers part of the gap, not all of it. | See [recommendation](#recommendation-closing-the-list-building-gap) |
 
@@ -82,7 +84,7 @@ Cost safety net, not a quality lever: each run is capped at **Exa's fixed price 
 
 ### Effort levels: minimums, caps and measured depth
 
-Effort used to set only **maximums**. Measured on the original runs, that meant low and medium did the same amount of research (about 1.3 searches and 0.1 fetches each, on all 64 tasks), and only high went deeper. Each level now also has a **minimum**: `submit_answer` is rejected until the run has made that many *successful* searches and fetches, and the minimum is stated in the system prompt ([`EFFORTS`](src/linkup_agent/agent.py#L66), [`depth_status`](src/linkup_agent/agent.py#L85)).
+Effort used to set only **maximums**. Measured on the pre-v4 runs, that meant low and medium did the same amount of research (about 1.3 to 1.4 searches and 0.05 to 0.16 fetches each, on all 64 tasks), and only high went deeper. **v4 is v3 plus these minimums**, and it is the shipped default. Each level now also has a **minimum**: `submit_answer` is rejected until the run has made that many *successful* searches and fetches, and the minimum is stated in the system prompt ([`EFFORTS`](src/linkup_agent/agent.py#L66), [`depth_status`](src/linkup_agent/agent.py#L85)).
 
 | Level | Model | Minimum (searches / fetches) | Cap (searches / fetches) |
 |---|---|---|---|
@@ -97,22 +99,22 @@ Rules ([`tests/test_effort_depth.py`](tests/test_effort_depth.py)):
 - **Rejection uses the existing repair loop** (2 repairs, 3 in list mode). If repairs run out the answer is kept and a warning records the shortfall.
 - Each minimum is below its cap and below the per-run cost cap (the floor alone costs under 80% of the cap), and each level is strictly deeper than the one below.
 
-**Measured depth** ([`scripts/effort_depth.py`](scripts/effort_depth.py), one run per arm on the 20 tasks high effort also ran; averages per task):
+**Measured depth** ([`scripts/effort_depth.py`](scripts/effort_depth.py), one run per arm on the 20 tasks high effort also ran; averages per task, latency is p50):
 
-| Level | Before floors: searches / fetches | Before floors: cost, latency | With floors: searches / fetches | With floors: cost, latency | Floor met |
+| Level | Before: searches / fetches | Before: cost, latency | v4: searches / fetches | v4: cost, latency | Floor met |
 |---|---|---|---|---|---|
-| low | 1.30 / 0.05 | $0.008, 4.3 s | **1.25 / 0.05** | $0.007, 4.6 s | 20/20 (1 repaired) |
-| medium | 1.10 / 0.10 | $0.017, 4.3 s | **3.00 / 0.95** | $0.065, 9.6 s | 17/20 (9 repaired, 3 waived by the cost nudge) |
-| high | 1.95 / 1.30 | $0.106, 16.9 s | not re-run | not re-run | not measured |
+| low | 1.30 / 0.05 (orig) | $0.008, 3.9 s | **1.25 / 0.05** | $0.007, 4.0 s | 20/20 (1 repaired) |
+| medium | 1.20 / 0.20 (v3) | $0.024, 3.7 s | **3.00 / 0.95** | $0.065, 9.0 s | 17/20 (9 repaired, 3 waived by the cost nudge) |
+| high | 1.95 / 1.30 (orig) | $0.106, 11.7 s | not run | not run | not measured |
 
-Raw: [`linkup-low-floor`](results/bench/linkup-low-floor/), [`linkup-medium-floor`](results/bench/linkup-medium-floor/); before: [`linkup-low`](results/bench/linkup-low/), [`linkup-medium`](results/bench/linkup-medium/), [`linkup-high`](results/bench/linkup-high/). On all 64 tasks the before numbers were low 1.34 / 0.05 and medium 1.27 / 0.11.
+Raw: v4 [`linkup-low-floor`](results/bench/linkup-low-floor/), [`linkup-medium-floor`](results/bench/linkup-medium-floor/); before: [`linkup-low`](results/bench/linkup-low/), [`linkup-medium-v3`](results/bench/linkup-medium-v3/), [`linkup-high`](results/bench/linkup-high/). On all 64 tasks the before numbers were low 1.34 / 0.05 and medium (v3) 1.38 / 0.16. Low has no v3 run (Haiku never hit the v3 fix), so its baseline is the original run.
 
 What this shows and does not show:
 
 - **Medium now looks different from low** (3.0 searches and 0.95 fetches against 1.25 and 0.05). Low did not change, because its floor of 1 search is what it already did. **High's floor (6 / 3) is enforced and unit-tested but I did not run it**, so I have no measured depth or cost for it. It is far above the measured 1.95 / 1.30, so expect it to cost more.
-- **The deeper medium runs are not shown to be more accurate.** The Claude judge was not re-run on the new arms (the Anthropic credit was spent), so the only accuracy check is judge-free: a task counts only if every field matches its key deterministically, which understates accuracy equally for every arm (18 tasks, list tasks excluded). Low: 15/18 before and after. Medium: 14/18 before, 17/18 with floors. That is not evidence of a gain: five earlier runs of the *same* medium configuration on these tasks scored 14, 16, 14, 14 and 15, so one run at 17 is one task above the range of reruns, on one run and 18 tasks. I would not cite it as an improvement, and **the floors should be read as making the effort label mean a depth, not as a quality feature**. The earlier [ablation](#ablation-linkup-medium-64-tasks) is consistent with this: extra work moved cost and citation support, not accuracy.
-- **They cost more.** Medium is 3.8x the price per task ($0.065 against $0.017 on the same tasks) and 2.2x the latency. 9 of 20 medium runs submitted early and needed one rejected submit, which is an extra model turn. The per-run cost cap now matters: 3 of 20 medium runs (25, n04, n13) crossed the 80% soft line ($0.08) before reaching the floor, so the floor was waived for them. Either the medium cap needs raising or the floor is tight against it; I left both alone.
-- **The headline cost figures in this README predate the floors.** The TL;DR "$0.027 vs $0.100" and the "a quarter of Exa's price" claims describe the harness without minimums. With the floors medium is about $0.065 on this subset, roughly two thirds of Exa's price, not a quarter.
+- **Whether depth improves accuracy is not established.** I judged v4 medium with the Claude judge (cost $0.06): 0.97 against 0.81 for v3 on the same 20 tasks (4 wins, 16 ties, 0 losses; bootstrap 95% CI of the paired difference +0.01 to +0.32), and cited-page support of 28/29 against 22/26. I do not credit that to depth. An unfloored v2 run scored 0.96 on the same tasks, so runs of the no-floor configuration already span 0.81 to 0.96. The four tasks that moved are not clean tests: **29** was a v3 harness failure (it hit the turn limit without submitting; v2 and v4 submitted); **n21** was answered from one search by the original, v2 and v3 runs alike, with scores 1.0, 1.0 and 0.0, which is noise at constant depth; **n01** is the one where more fetching plausibly mattered (v3: 1 search, 0 fetches, wrong; v2 and v4 fetched and were right); **l01**, a list task, moved from 0.2 to 0.4. The judge-free check agrees in direction (14/18 to 17/18) and has the same caveat. Accuracy was also flat across low, medium and high in the 64-task v3-era data, which suggests these tasks mostly do not reward depth. v4 low was not judged. **The floors make the effort label mean a depth; I am not claiming a quality gain.**
+- **They cost more.** v4 medium is 2.7x the price of v3 per task ($0.065 against $0.024 on the same 20 tasks) and 2.4x the p50 latency. 9 of 20 medium runs submitted early and needed one rejected submit, which is an extra model turn. The per-run cost cap now matters: 3 of 20 medium runs (25, n04, n13) crossed the 80% soft line ($0.08) before reaching the floor, so the floor was waived for them. Either the medium cap needs raising or the floor is tight against it; I left both alone.
+- **The cost advantage over Exa shrinks.** At medium, Exa costs 3.7x as much as v3 but only 1.5x as much as v4; v4 is about two thirds of Exa's price, not a quarter. The "$0.027 vs $0.100" and "a quarter of Exa's price" figures describe v3.
 
 ### The benchmark
 
@@ -159,18 +161,31 @@ Source: [`results/report.md`](results/report.md) (all 28 arms, CIs, citation met
 
 **Linkup rows: `v3` is the main row; `orig` is the first full run, shown alongside.** v3 is the same agent with the empty-message fix ([why it exists](#the-harness-bug-that-cost-two-rows)); it was rerun on all 64 tasks at medium only. Low/high have no v3 run, and low (Haiku) never hit the bug. v3 ran about 4 hours after the Exa and `orig` runs, not paired same-time, so fresh-fact answers may have drifted.
 
-### Headline, 64 tasks
+### Headline, 64 tasks (v3 for medium; orig harness for low and high)
 
-| Arm | n | Accuracy (95% CI) | Hallucination on traps (n=6) | Citation support | Latency p50 / p95 | Cost / task | Cost / correct |
+| Arm | Harness | n | Accuracy (95% CI) | Hallucination on traps (n=6) | Citation support | Latency p50 / p95 | Cost / task | Exa price ÷ Linkup cost | Cost / correct |
+|---|---|---|---|---|---|---|---|---|---|
+| **Linkup medium v3** | v3 | 64 | **91%** (84–97) | 0% | 92% | 3.7 / 13.5 s | $0.027 | **3.7x** | $0.031 |
+| Linkup medium orig | orig | 64 | 92% (86–98) | 0% | 95% | 3.6 / 10.2 s | $0.020 | 5.1x | $0.022 |
+| Exa medium | n/a | 64 | 90% (82–96) | 33% | 90% | 10.2 / 25.5 s | $0.100 | n/a | $0.114 |
+| Linkup low | orig | 64 | 95% (90–99) | 0% | 94% | 3.8 / 9.7 s | $0.008 | 3.2x | $0.009 |
+| Exa low | n/a | 64 | 91% (85–97) | 33% | 90% | 6.2 / 13.2 s | $0.025 | n/a | $0.029 |
+| Linkup high (20 tasks) | orig | 20 | 96% (89–100) | 0% (n=2) | 100% | 12.3 / 69.4 s | $0.106 | 4.7x | $0.112 |
+| Exa high (20 tasks) | n/a | 20 | 98% (94–100) | 0% (n=2) | 92% | 9.0 / 28.4 s | $0.500 | n/a | $0.526 |
+| Closed-book Sonnet (no tools) | n/a | 64 | 51% (40–63) | 0% | n/a | 1.4 / 2.5 s | $0.002 | n/a | $0.004 |
+
+**The shipped default, v4 (v3 + depth floors), is in its own table because it was measured on 20 tasks, one run each** (the 20 tasks high effort also ran; [`scripts/effort_depth.py`](scripts/effort_depth.py)). Accuracy is the mean Sonnet-judged task score; "judge-free" is the deterministic lower bound.
+
+| Arm | Harness | n | Accuracy (judged) | Judge-free lower bound | Latency p50 | Cost / task | Exa price ÷ Linkup cost |
 |---|---|---|---|---|---|---|---|
-| **Linkup medium v3** | 64 | **91%** (84–97) | 0% | 92% | 3.7 / 13.5 s | $0.027 | $0.031 |
-| Linkup medium orig | 64 | 92% (86–98) | 0% | 95% | 3.6 / 10.2 s | $0.020 | $0.022 |
-| Exa medium | 64 | 90% (82–96) | 33% | 90% | 10.2 / 25.5 s | $0.100 | $0.114 |
-| Linkup low | 64 | 95% (90–99) | 0% | 94% | 3.8 / 9.7 s | $0.008 | $0.009 |
-| Exa low | 64 | 91% (85–97) | 33% | 90% | 6.2 / 13.2 s | $0.025 | $0.029 |
-| Linkup high (20 tasks) | 20 | 96% (89–100) | 0% (n=2) | 100% | 12.3 / 69.4 s | $0.106 | $0.112 |
-| Exa high (20 tasks) | 20 | 98% (94–100) | 0% (n=2) | 92% | 9.0 / 28.4 s | $0.500 | $0.526 |
-| Closed-book Sonnet (no tools) | 64 | 51% (40–63) | 0% | n/a | 1.4 / 2.5 s | $0.002 | $0.004 |
+| Linkup medium, same 20 tasks | v3 | 20 | 0.81 | 14/18 | 3.7 s | $0.024 | 4.2x |
+| Linkup medium, same 20 tasks | v2 (no floors) | 20 | 0.96 | n/a | n/a | n/a | n/a |
+| **Linkup medium** | **v4** | 20 | **0.97** | 17/18 | 9.0 s | **$0.065** | **1.5x** |
+| Linkup low | v4 | 20 | not judged | 15/18 (same as before) | 4.0 s | $0.007 | 3.4x |
+| Linkup high | v4 | not run | not run | not run | not run | not run | no ratio |
+
+Paired v4 medium vs v3 medium on these 20 tasks: +0.16, 4 wins / 16 ties / 0 losses (bootstrap 95% CI +0.01 to +0.32); cited-page support 28/29 against 22/26. **This is one run per arm and I do not credit it to depth**: the unfloored v2 run scored 0.96 on the same tasks, and the four tasks that moved are not clean tests of depth (see [Effort levels](#effort-levels-minimums-caps-and-measured-depth)). Exa medium costs $0.100 per run and has p50 10.3 s on the same 20 tasks.
+
 
 Exa repeated against itself: low 91% → 89%, medium (33-task half) 90% → 95%, so Exa's own run-to-run noise (2–5 points) is as large as the gap between the agents ([`exa-low-rep2`](results/bench/exa-low-rep2/), [`exa-medium-rep2`](results/bench/exa-medium-rep2/)).
 
@@ -200,6 +215,22 @@ The v3 row is my computation from the same score files ([`linkup-medium-v3`](res
 | Exa high (20) | 100% | 100% | 100% | 100% | 100% | 100% | - | 80% |
 
 **Trap set 2** (20 unanswerable + 7 controls): Linkup low 94% vs Exa low 83%; Linkup medium 100% vs Exa medium 81%. Hallucination on the 20 traps: Linkup 5% / 0% (low / medium), Exa 20% / 20%. All 7 controls were answered correctly by both, so the gap is not over-declining.
+
+#### Exa with a null hint: does the trap win come from the prompt?
+
+I re-ran Exa medium on trap set 2 with `Return null for any field that is not publicly available.` appended to every query (arm [`exa-medium-traps2-nullhint`](results/bench/exa-medium-traps2-nullhint/); its own cache namespace, so it cannot replay the original run; 27 runs, $2.70). It is scored with the **deterministic trap scorer** ([`score_traps.py`](src/linkup_agent/score_traps.py), no LLM; [`scripts/score_traps_det.py`](scripts/score_traps_det.py)), so all rows below use the same rules and none was judged by Claude.
+
+| Arm | Hallucinated: a value given on an unanswerable trap (n=20) | Hallucinated or hedged (strict) | Controls correct (n=7) |
+|---|---|---|---|
+| Linkup medium | 0/19 (one run crashed) | 0/19 | 7/7 |
+| Linkup low | 0/20 | 2/20 | 7/7 |
+| Exa low | 2/20 | 5/20 | 7/7 |
+| Exa medium, original | 3/20 | 6/20 | 7/7 |
+| **Exa medium + null hint** | **1/20** | **2/20** | **7/7** |
+
+**One appended sentence took Exa medium's trap hallucinations from 3/20 to 1/20, about Linkup's 0/19 to 0/20 (and equal to Linkup low on the strict count), with no over-declining on the controls. So the trap win comes from the prompt, not from Linkup's index or retrieval.** Linkup's system prompt tells the agent to decline rather than guess; Exa's default behavior does not, and it follows an explicit instruction when given one. The two traps Exa still answered are the forecast questions (u13 hedged, u14 a bare 3%). Caveats: one run per arm and 20 traps, so 3 against 1 is a two-task difference and Exa's own repeat noise is 2 to 5 points; the hint is not Linkup's prompt, so this shows the gap closes with a prompt change, not that nothing else differs; and the original Exa and Linkup runs were judged by Claude while this arm was only scored deterministically (on the earlier arms the two agree on 103 of 107 field labels).
+
+**Deterministic trap scorer.** For unanswerable tasks a blank value or decline phrase is correct, a hedged forecast is partial and any other value is incorrect; for controls the value must match the key. It agrees with the Claude judge on 103/107 field labels across the four earlier trap arms; the four disagreements are all a forecast it calls partial and Claude calls incorrect. **It had one bug fix after the first results:** the first version missed answers such as `"0 — Google did not acquire Anthropic"` (two rows), which moved agreement from 101/107 (94%) to 103/107 (96%). The rules were written from the judge's rubric, not tuned to its labels, but that fix was made after seeing the first comparison, so the 96% is not fully out of sample.
 
 ### List building, all 13 list tasks (5 original + 8 from list set 2)
 
@@ -231,7 +262,7 @@ Neither feature changes accuracy; both cut cost and raise how often the cited pa
 
 ### Where Linkup wins
 
-- **It declines when the answer is not public, and Exa often does not.** Main set: Exa hallucinated on 2 of 6 traps (33%), Linkup on 0. Trap set 2: Exa 4 of 20 (20%), Linkup 0–1 of 20. Exa's invented answers: Linkup's engineering headcount on 1 Jan 2024 (gave a number), Perplexity's first Slack channel ("ASI", at both low and medium), a FY2030 NVIDIA revenue forecast put in the answer field. This is the only gap with a CI that excludes zero (trap set 2, medium: +0.058 to +0.346). Part of the win is prompt policy ("a confident wrong answer is worse than no answer", `unanswerable=true`), not index quality.
+- **It declines when the answer is not public, and Exa often does not.** Main set: Exa hallucinated on 2 of 6 traps (33%), Linkup on 0. Trap set 2: Exa 4 of 20 (20%), Linkup 0–1 of 20. Exa's invented answers: Linkup's engineering headcount on 1 Jan 2024 (gave a number), Perplexity's first Slack channel ("ASI", at both low and medium), a FY2030 NVIDIA revenue forecast put in the answer field. This is the only gap with a CI that excludes zero (trap set 2, medium: +0.058 to +0.346). **The win comes from the prompt, not index quality**: Linkup's prompt says "a confident wrong answer is worse than no answer" and offers `unanswerable=true`, and appending one sentence to Exa's queries cut its trap hallucinations from 3/20 to 1/20, about Linkup's ([null-hint run](#exa-with-a-null-hint-does-the-trap-win-come-from-the-prompt)).
 - **Cost and latency.** Same accuracy at 1/4 of Exa's price at medium and 1/5 at high, and about 2.7x lower p50 latency at medium. The mechanism is the [reader + coverage harness](#the-one-harness-change-worth-the-most), not a cheaper index.
 - **Some current-state facts.** Exa returned Apple FY2025 net sales when FY2026 had been reported (medium), Hugging Face headcount 500–1,200 against a key of ~250 (a low-confidence key), Hugging Face HQ "Paris" (low), and today's date as the Fed decision date (medium).
 
@@ -355,8 +386,8 @@ I would rank (1) and (2) first because they are retrieval fixes only Linkup can 
 
 ### Cost caps and credits
 
-- **Exa:** $10 free credit per account; I used three accounts (`exa-1`..`exa-3`) with key rotation ([`exa_client.py:125`](src/linkup_agent/exa_client.py#L125)). The ledger shows **$31.38** across [372 entries](results/exa_spend.jsonl). Exa Agent is priced per run ($0.025 / $0.10 / $0.50), so high effort could only run on a 20-task subset ($10 per 20 runs). Before I added atomic cross-process reservations ([`6ee9a4f`](https://github.com/rushil-singh24/linkup-agent/commit/6ee9a4f)), parallel runs briefly overshot two accounts' ledger limits ($11.23 and $10.48); Exa did not reject them.
-- **Anthropic:** I had about **$25** of credit. The agent ledger totals **$24.89** ([`anthropic_spend.jsonl`](results/anthropic_spend.jsonl); $23.89 before the depth-floor reruns, which cost about $1.00) and the judge ledger **$7.28** ([`judge_spend.jsonl`](results/judge_spend.jsonl)). That is why: Linkup high ran on 20 tasks and not 64, there is one run per arm (no Linkup repeat), the list sets are small, and the Gemini cross-check was limited to disagreement tasks (free-tier quota).
+- **Exa:** $10 free credit per account; I used three accounts (`exa-1`..`exa-3`) with key rotation ([`exa_client.py:125`](src/linkup_agent/exa_client.py#L125)). Billed spend is **$29.80** over 335 runs ([`exa_spend.jsonl`](results/exa_spend.jsonl)): $27.10 for the benchmark plus $2.70 for the null-hint re-run. Summing every row of that file gives $36.77, which is wrong: 90 rows ($6.98) are reservations that a billed row later settles, so they must not be added. Exa Agent is priced per run ($0.025 / $0.10 / $0.50), so high effort could only run on a 20-task subset ($10 per 20 runs). Before I added atomic cross-process reservations ([`6ee9a4f`](https://github.com/rushil-singh24/linkup-agent/commit/6ee9a4f)), parallel runs briefly overshot two accounts' ledger limits ($11.23 and $10.48); Exa did not reject them. About $1.90 remains, all on `exa-3`.
+- **Anthropic:** I had about **$25** of credit. [`anthropic_spend.jsonl`](results/anthropic_spend.jsonl) is the **single** ledger of Anthropic API spend and sums to **$22.67**, so about **$2.3** remained. Do not add [`judge_spend.jsonl`](results/judge_spend.jsonl) to it: every Claude judge call is written to both files ([`judge.py`](src/linkup_agent/judge.py)), so the judge ledger is a subset (1,547 Claude calls, $7.33, plus 83 free Gemini calls). The split of the $22.67 is: agent runs **$15.23** (650 runs, including $1.00 for the 40 v4 reruns), Claude judge **$7.33**, closed-book arm **$0.10**. An earlier version of this README added the two ledgers ($24.89 + $7.28, over the limit), and the $24.89 itself included 397 rows ($2.28) written by the test suite's stub clients rather than real calls; those rows are removed from the file and the tests no longer write to it ([`9b4db14`](https://github.com/rushil-singh24/linkup-agent/commit/9b4db14)). That is why: Linkup high ran on 20 tasks and not 64, there is one run per arm (no Linkup repeat), the list sets are small, and the Gemini cross-check was limited to disagreement tasks (free-tier quota).
 - **Linkup:** credits were not the constraint (unlimited per the assignment; the budget check starts from a $70 balance).
 - **Per-run cap:** each Linkup run is cut off at Exa's price for the same effort. It rarely fired on normal tasks before the depth floors; with them it fired on 3 of 20 medium runs and waived the floor. The trace records it when it does ([`agent.py:126`](src/linkup_agent/agent.py#L126)).
 
@@ -383,7 +414,8 @@ If I had more time and budget, in this order:
 | [`src/linkup_agent/linkup_tools.py`](src/linkup_agent/linkup_tools.py) · [`reader.py`](src/linkup_agent/reader.py) · [`verifier.py`](src/linkup_agent/verifier.py) | Linkup tools and evidence ids · Haiku reader · per-item claim check |
 | [`src/linkup_agent/exa_client.py`](src/linkup_agent/exa_client.py) | Exa Agent client: multi-account keys, spend ledger, event traces |
 | [`src/linkup_agent/bench.py`](src/linkup_agent/bench.py) · [`score.py`](src/linkup_agent/score.py) · [`judge.py`](src/linkup_agent/judge.py) | arms and runner · scorer · judges |
-| [`scripts/`](scripts/) | `run_bench.py`, `report.py`, `validate_judge.py`, `judge_agreement.py`, `build_*.py`, `research/` (neutral key-research helper) |
+| [`src/linkup_agent/score_traps.py`](src/linkup_agent/score_traps.py) | deterministic (no LLM) scorer for the trap and control tasks; agrees with the Claude judge on 103 of 107 stored labels, all four disagreements being forecast-vs-incorrect calls, after one bug fix that raised agreement from 94% to 96% ([`scripts/score_traps_det.py`](scripts/score_traps_det.py)) |
+| [`scripts/`](scripts/) | `run_bench.py`, `report.py`, `effort_depth.py`, `score_traps_det.py`, `validate_judge.py`, `judge_agreement.py`, `build_*.py`, `research/` (neutral key-research helper) |
 | [`benchmarks/`](benchmarks/) | tasks, frozen keys (sha256), [`KEY_ERRATA.md`](benchmarks/KEY_ERRATA.md), key-verification report |
 | [`results/report.md`](results/report.md) | the full results tables |
 | [`results/bench/<arm>/`](results/bench/) | `results.jsonl`, `scores_claude.jsonl`, `traces/<task>.json.gz` (raw tool calls, tokens, cost, time) per arm |

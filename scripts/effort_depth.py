@@ -18,10 +18,11 @@ from linkup_agent.bench import BENCH_DIR, HIGH_SUBSET, load_bench_tasks
 from linkup_agent.score import det_field, field_value, is_blank
 
 ARMS = [  # (level, label, arm directory)
+    # v4 = v3 + depth floors. Low has no v3 run (Haiku never hit the v3 fix), so its baseline is the original run.
     ("low", "before floors", "linkup-low"),
-    ("low", "with floors", "linkup-low-floor"),
-    ("medium", "before floors", "linkup-medium"),
-    ("medium", "with floors", "linkup-medium-floor"),
+    ("low", "v4 (floors)", "linkup-low-floor"),
+    ("medium", "v3 (before floors)", "linkup-medium-v3"),
+    ("medium", "v4 (floors)", "linkup-medium-floor"),
     ("high", "before floors", "linkup-high"),
 ]
 
@@ -66,7 +67,7 @@ def main() -> None:
     tasks = {t["id"]: t for t in load_bench_tasks()}
     ids = [i for i in HIGH_SUBSET]
     print(f"Tasks: the {len(ids)} in bench.HIGH_SUBSET (every arm below ran all of them)\n")
-    print("| Level | Arm | n | Avg searches | Avg fetches | Avg cost | Avg latency | Det. correct (lower bound) |")
+    print("| Level | Arm | n | Avg searches | Avg fetches | Avg cost | p50 latency | Det. correct (lower bound) |")
     print("|---|---|---|---|---|---|---|---|")
     for level, label, arm in ARMS:
         R = load(arm)
@@ -75,7 +76,7 @@ def main() -> None:
         det = [d for d in det if d is not None]
         print(f"| {level} | {label} (`{arm}`) | {len(rows)} | {st.mean(r['n_searches'] for r in rows):.2f} | "
               f"{st.mean(r['n_fetches'] for r in rows):.2f} | ${st.mean(r['cost_usd'] for r in rows):.3f} | "
-              f"{st.mean(r['latency_s'] for r in rows):.1f}s | {sum(det)}/{len(det)} |")
+              f"{st.median(r['latency_s'] for r in rows):.1f}s | {sum(det)}/{len(det)} |")
     print()
     for _, _, arm in ARMS:
         f = depth_flags(arm)
@@ -83,7 +84,7 @@ def main() -> None:
             print(f"{arm}: floor met in {f['met']}/{f['runs']} runs, {f['repaired']} needed a repair, waived: {f['waived'] or 'none'}")
     print()
     print("Before floors, all 64 tasks (the cached baseline runs):")
-    for level, arm in (("low", "linkup-low"), ("medium", "linkup-medium")):
+    for level, arm in (("low", "linkup-low"), ("medium", "linkup-medium-v3")):
         rows = list(load(arm).values())
         print(f"  {level}: n={len(rows)} searches {st.mean(r['n_searches'] for r in rows):.2f} "
               f"fetches {st.mean(r['n_fetches'] for r in rows):.2f}")
