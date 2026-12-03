@@ -29,7 +29,7 @@ uv run python scripts/run_bench.py pair  --arm linkup-low --arm exa-low --ids 1,
 uv run python scripts/run_bench.py score --arm linkup-low                              # Claude judge
 ```
 
-The CLI prints the answer, per-field citations, and a one-line trace summary (`searches`, `fetches`, `tokens`, `cost`, `latency`). `--out` writes the full trace. Interface: [`run_agent`](src/linkup_agent/agent.py#L574) takes `query`, `effort` (`low|medium|high`), `output_schema`, `input_data`. Exa runs spend real money (see [Cost caps](#cost-caps-and-credits)).
+The CLI prints the answer, per-field citations, and a one-line trace summary (`searches`, `fetches`, `tokens`, `cost`, `latency`). `--out` writes the full trace. Interface: [`run_agent`](src/linkup_agent/agent.py#L622) takes `query`, `effort` (`low|medium|high`), `output_schema`, `input_data`. Exa runs spend real money (see [Cost caps](#cost-caps-and-credits)).
 
 ---
 
@@ -38,7 +38,7 @@ The CLI prints the answer, per-field citations, and a one-line trace summary (`s
 | Question | Answer | Confidence |
 |---|---|---|
 | Is Linkup Agent as accurate as Exa Agent? | **Tie** at every effort level. Medium (v3): 91% vs 90%; paired 8 win / 49 tie / 7 loss, mean diff +0.016 (95% CI −0.073 to +0.116). | n=64: only gaps of ~12 points are detectable |
-| Is it cheaper and faster? | **Yes.** Medium: $0.027 vs $0.100 per task (3.7x), p50 3.7 s vs 10.2 s. Low: $0.008 vs $0.025, p50 3.8 s vs 6.2 s. High: $0.106 vs $0.50. | High: Exa's price is fixed per run, ours is measured |
+| Is it cheaper and faster? | **Yes.** Medium: $0.027 vs $0.100 per task (3.7x), p50 3.7 s vs 10.2 s. Low: $0.008 vs $0.025, p50 3.8 s vs 6.2 s. High: $0.106 vs $0.50. | High: Exa's price is fixed per run, ours is measured. **Figures predate the depth floors**: with them medium costs about $0.065 on the 20-task subset (see [Effort levels](#effort-levels-minimums-caps-and-measured-depth)) |
 | Where does Linkup win? | **Declining unanswerable questions** (hallucination on traps: Linkup 0–5%, Exa 20–33%) and **current-state facts** where Exa returned a stale year or date. Strongest result: 2nd trap set, medium, paired 6 / 20 / 0, CI +0.06 to +0.35. | Medium-high on traps (46 trap items over two sets); low on fresh facts (few tasks) |
 | Where does Linkup lose? | **List building** (find N entities matching several criteria): 0.59 vs 0.74 mean rubric score over 13 list tasks at medium. | Medium: small n, but the cause is traced |
 | What should Linkup build? | An **entity-centric / de-aggregated discovery mode** plus a **batch per-candidate verification call**. A harness-only fix recovers part of the gap, not all of it. | See [recommendation](#recommendation-closing-the-list-building-gap) |
@@ -55,29 +55,64 @@ Everything below links to the code and raw files behind it. The caveats (small s
 query + effort + outputSchema? + input.data?
         │
         ▼
- run_agent ───────────────────────────────────────────────────────────────  agent.py:574
-   │  effort picks model, turn/search/fetch caps, depth, reader, coverage     agent.py:64 (EFFORTS)
-   │       low  = Haiku 5.5   4 turns, 3 searches, 1 fetch, depth=fast
-   │       med  = Sonnet 5.5  7 turns, 6 searches, 4 fetches, + reader + coverage steering
-   │       high = Opus 5.5   20 turns, 20 searches, 12 fetches, depth=deep, + "corroborate every field"
+ run_agent ───────────────────────────────────────────────────────────────  agent.py:622
+   │  effort picks model, depth floor + caps, search depth, reader, coverage  agent.py:66 (EFFORTS)
+   │       low  = Haiku 5.5   min 1 search / 0 fetches;  max 4 turns, 3 searches, 1 fetch, depth=fast
+   │       med  = Sonnet 5.5  min 3 searches / 1 fetch;  max 7 turns, 6 searches, 4 fetches, + reader + coverage steering
+   │       high = Opus 5.5    min 6 searches / 3 fetches; max 20 turns, 20 searches, 12 fetches, depth=deep, + "corroborate every field"
    ▼
- loop (_run_single, agent.py:358): Claude plans → tool calls, in parallel
+ loop (_run_single, agent.py:397): Claude plans → tool calls, in parallel
    ├─ linkup_search  → results, each given an id [S#]       linkup_tools.py (LinkupTools, aggregator flag)
    ├─ linkup_fetch   → Haiku reader extracts verbatim,      reader.py:47
    │                   field-tagged passages [E#]; the main model never reads raw pages
    ├─ coverage note  → after each round: "fields X, Y still have no evidence"
    └─ list mode (optional flag): discover → verify_candidates (one budgeted Linkup search +
-                       Haiku claim check per candidate)      agent.py:121, verifier.py:75
+                       Haiku claim check per candidate)      agent.py:160, verifier.py:75
    ▼
  submit_answer(data, citations by evidence id, unanswerable?)
-   │  validate_submission (agent.py:264): schema-valid, every non-null field cited,
-   │  every cited id exists; list items need item-level, non-aggregator citations (agent.py:166)
+   │  validate_submission (agent.py:303): schema-valid, every non-null field cited,
+   │  every cited id exists; list items need item-level, non-aggregator citations (agent.py:205);
+   │  the effort's depth floor was met (agent.py:85, see "Effort levels")
    │  failure goes back to the model as a tool error (bounded repairs)
    ▼
  result = answer + data + citations(url, quote) + trace(tool calls, tokens, $, seconds)
 ```
 
-Cost safety net, not a quality lever: each run is capped at **Exa's fixed price for the same effort** ([`COST_CAP`](src/linkup_agent/agent.py#L87): $0.025 / $0.10 / $0.50), with a soft warning at 80% and wall-clock timeouts. Cost = Anthropic tokens + Linkup list prices ([`pricing.py`](src/linkup_agent/pricing.py)).
+Cost safety net, not a quality lever: each run is capped at **Exa's fixed price for the same effort** ([`COST_CAP`](src/linkup_agent/agent.py#L126): $0.025 / $0.10 / $0.50), with a soft warning at 80% and wall-clock timeouts. Cost = Anthropic tokens + Linkup list prices ([`pricing.py`](src/linkup_agent/pricing.py)).
+
+### Effort levels: minimums, caps and measured depth
+
+Effort used to set only **maximums**. Measured on the original runs, that meant low and medium did the same amount of research (about 1.3 searches and 0.1 fetches each, on all 64 tasks), and only high went deeper. Each level now also has a **minimum**: `submit_answer` is rejected until the run has made that many *successful* searches and fetches, and the minimum is stated in the system prompt ([`EFFORTS`](src/linkup_agent/agent.py#L66), [`depth_status`](src/linkup_agent/agent.py#L85)).
+
+| Level | Model | Minimum (searches / fetches) | Cap (searches / fetches) |
+|---|---|---|---|
+| low | Haiku 5.5 | 1 / 0 | 3 / 1 |
+| medium | Sonnet 5.5 | 3 / 1 | 6 / 4 |
+| high | Opus 5.5 | 6 / 3 | 20 / 12 |
+
+Rules ([`tests/test_effort_depth.py`](tests/test_effort_depth.py)):
+
+- **A failed call counts as not done.** If a search or fetch errors, the minimum is reduced by that one call only; the rest of the floor still applies.
+- **The floor is waived, and the trace says why** (`trace.depth.waived`), when the cost or time safety nudge or stop fires (`safety_cost` / `safety_time`), at the turn limit (`turn_limit`), or when the budget for that kind of call is used up so the floor can no longer be reached (`budget_exhausted`).
+- **Rejection uses the existing repair loop** (2 repairs, 3 in list mode). If repairs run out the answer is kept and a warning records the shortfall.
+- Each minimum is below its cap and below the per-run cost cap (the floor alone costs under 80% of the cap), and each level is strictly deeper than the one below.
+
+**Measured depth** ([`scripts/effort_depth.py`](scripts/effort_depth.py), one run per arm on the 20 tasks high effort also ran; averages per task):
+
+| Level | Before floors: searches / fetches | Before floors: cost, latency | With floors: searches / fetches | With floors: cost, latency | Floor met |
+|---|---|---|---|---|---|
+| low | 1.30 / 0.05 | $0.008, 4.3 s | **1.25 / 0.05** | $0.007, 4.6 s | 20/20 (1 repaired) |
+| medium | 1.10 / 0.10 | $0.017, 4.3 s | **3.00 / 0.95** | $0.065, 9.6 s | 17/20 (9 repaired, 3 waived by the cost nudge) |
+| high | 1.95 / 1.30 | $0.106, 16.9 s | not re-run | not re-run | not measured |
+
+Raw: [`linkup-low-floor`](results/bench/linkup-low-floor/), [`linkup-medium-floor`](results/bench/linkup-medium-floor/); before: [`linkup-low`](results/bench/linkup-low/), [`linkup-medium`](results/bench/linkup-medium/), [`linkup-high`](results/bench/linkup-high/). On all 64 tasks the before numbers were low 1.34 / 0.05 and medium 1.27 / 0.11.
+
+What this shows and does not show:
+
+- **Medium now looks different from low** (3.0 searches and 0.95 fetches against 1.25 and 0.05). Low did not change, because its floor of 1 search is what it already did. **High's floor (6 / 3) is enforced and unit-tested but I did not run it**, so I have no measured depth or cost for it. It is far above the measured 1.95 / 1.30, so expect it to cost more.
+- **The deeper medium runs are not shown to be more accurate.** The Claude judge was not re-run on the new arms (the Anthropic credit was spent), so the only accuracy check is judge-free: a task counts only if every field matches its key deterministically, which understates accuracy equally for every arm (18 tasks, list tasks excluded). Low: 15/18 before and after. Medium: 14/18 before, 17/18 with floors. That is not evidence of a gain: five earlier runs of the *same* medium configuration on these tasks scored 14, 16, 14, 14 and 15, so one run at 17 is one task above the range of reruns, on one run and 18 tasks. I would not cite it as an improvement, and **the floors should be read as making the effort label mean a depth, not as a quality feature**. The earlier [ablation](#ablation-linkup-medium-64-tasks) is consistent with this: extra work moved cost and citation support, not accuracy.
+- **They cost more.** Medium is 3.8x the price per task ($0.065 against $0.017 on the same tasks) and 2.2x the latency. 9 of 20 medium runs submitted early and needed one rejected submit, which is an extra model turn. The per-run cost cap now matters: 3 of 20 medium runs (25, n04, n13) crossed the 80% soft line ($0.08) before reaching the floor, so the floor was waived for them. Either the medium cap needs raising or the floor is tight against it; I left both alone.
+- **The headline cost figures in this README predate the floors.** The TL;DR "$0.027 vs $0.100" and the "a quarter of Exa's price" claims describe the harness without minimums. With the floors medium is about $0.065 on this subset, roughly two thirds of Exa's price, not a quarter.
 
 ### The benchmark
 
@@ -321,9 +356,9 @@ I would rank (1) and (2) first because they are retrieval fixes only Linkup can 
 ### Cost caps and credits
 
 - **Exa:** $10 free credit per account; I used three accounts (`exa-1`..`exa-3`) with key rotation ([`exa_client.py:125`](src/linkup_agent/exa_client.py#L125)). The ledger shows **$31.38** across [372 entries](results/exa_spend.jsonl). Exa Agent is priced per run ($0.025 / $0.10 / $0.50), so high effort could only run on a 20-task subset ($10 per 20 runs). Before I added atomic cross-process reservations ([`6ee9a4f`](https://github.com/rushil-singh24/linkup-agent/commit/6ee9a4f)), parallel runs briefly overshot two accounts' ledger limits ($11.23 and $10.48); Exa did not reject them.
-- **Anthropic:** I had about **$25** of credit. The agent ledger totals **$23.89** ([`anthropic_spend.jsonl`](results/anthropic_spend.jsonl)) and the judge ledger **$7.28** ([`judge_spend.jsonl`](results/judge_spend.jsonl)). That is why: Linkup high ran on 20 tasks and not 64, there is one run per arm (no Linkup repeat), the list sets are small, and the Gemini cross-check was limited to disagreement tasks (free-tier quota).
+- **Anthropic:** I had about **$25** of credit. The agent ledger totals **$24.89** ([`anthropic_spend.jsonl`](results/anthropic_spend.jsonl); $23.89 before the depth-floor reruns, which cost about $1.00) and the judge ledger **$7.28** ([`judge_spend.jsonl`](results/judge_spend.jsonl)). That is why: Linkup high ran on 20 tasks and not 64, there is one run per arm (no Linkup repeat), the list sets are small, and the Gemini cross-check was limited to disagreement tasks (free-tier quota).
 - **Linkup:** credits were not the constraint (unlimited per the assignment; the budget check starts from a $70 balance).
-- **Per-run cap:** each Linkup run is cut off at Exa's price for the same effort. It rarely fires on normal tasks; the trace records it when it does ([`agent.py:87`](src/linkup_agent/agent.py#L87)).
+- **Per-run cap:** each Linkup run is cut off at Exa's price for the same effort. It rarely fired on normal tasks before the depth floors; with them it fired on 3 of 20 medium runs and waived the floor. The trace records it when it does ([`agent.py:126`](src/linkup_agent/agent.py#L126)).
 
 ---
 
