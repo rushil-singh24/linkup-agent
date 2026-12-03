@@ -7,6 +7,26 @@ from linkup_agent.agent import run_agent
 from linkup_agent.linkup_tools import LinkupTools
 
 
+
+def _harness_notes(messages):
+    """Texts of harness notes (text blocks starting with '[harness note]' inside user turns)."""
+    out = []
+    for m in messages:
+        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
+            out += [b["text"] for b in m["content"] if isinstance(b, dict) and b.get("type") == "text"
+                    and b.get("text", "").startswith("[harness note]")]
+    return out
+
+
+def _strip_notes(messages):
+    res = []
+    for m in messages:
+        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
+            m = dict(m, content=[b for b in m["content"] if not (isinstance(b, dict) and b.get("type") == "text"
+                                                                 and b.get("text", "").startswith("[harness note]"))])
+        res.append(m)
+    return res
+
 def msg(i, content, in_tok, out_tok, stop="tool_use"):
     return BetaMessage.model_validate({
         "id": f"m{i}", "type": "message", "role": "assistant", "model": "claude-haiku-5-5",
@@ -31,7 +51,7 @@ class FakeClient:
             def __exit__(self, *a): return False
             def get_final_message(self):
                 outer.n += 1
-                nudged = any(m.get("role") == "system" for m in self.kwargs["messages"] if isinstance(m, dict))
+                nudged = bool(_harness_notes(self.kwargs["messages"]))
                 outer.seen_nudge |= nudged
                 if nudged:
                     return msg(outer.n, [{"type": "tool_use", "id": f"s{outer.n}", "name": "submit_answer", "input": {
@@ -73,7 +93,7 @@ class StubbornClient(FakeClient):
         outer = self
 
         def stream(**kwargs):
-            kwargs = dict(kwargs, messages=[m for m in kwargs["messages"] if not (isinstance(m, dict) and m.get("role") == "system")])
+            kwargs = dict(kwargs, messages=_strip_notes(kwargs["messages"]))
             outer.seen_nudge = True
             return inner(**kwargs)
         self.beta.messages.stream = stream

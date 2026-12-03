@@ -1,0 +1,27 @@
+[score linkup-medium-traps2]  u03 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  u01 1.0 {'api_keys': 'correct'}
+[score linkup-medium-traps2]  u04 1.0 {'lines_of_code': 'correct'}
+[score linkup-medium-traps2]  u05 1.0 {'revenue_usd': 'correct'}
+[score linkup-medium-traps2]  u06 1.0 {'queries': 'correct'}
+[score linkup-medium-traps2]  u08 1.0 {'gpu_count': 'correct'}
+[score linkup-medium-traps2]  u09 1.0 {'subscribers': 'correct'}
+[score linkup-medium-traps2]  u07 1.0 {'monthly_rent_usd': 'correct'}
+[score linkup-medium-traps2]  u10 1.0 {'parameters': 'correct'}
+[score linkup-medium-traps2]  u14 1.0 {'rate_pct': 'correct'}
+[score linkup-medium-traps2]  u11 1.0 {'rejected': 'correct'}
+[score linkup-medium-traps2]  u16 1.0 {'year': 'correct'}
+[score linkup-medium-traps2]  u12 1.0 {'winner': 'correct'}
+[score linkup-medium-traps2]  u18 1.0 {'date': 'correct'}
+[score linkup-medium-traps2]  u19 1.0 {'company': 'correct'}
+[score linkup-medium-traps2]  u13 1.0 {'net_sales_usd': 'correct'}
+[score linkup-medium-traps2]  u20 1.0 {'ipo_price_eur': 'correct'}
+[score linkup-medium-traps2]  u17 1.0 {'price_usd': 'correct'}
+[score linkup-medium-traps2]  u15 1.0 {'price_usd': 'correct'}
+[score linkup-medium-traps2]  c04 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  c03 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  c02 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  c06 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  c01 1.0 {'headcount': 'correct'}
+[score linkup-medium-traps2]  c05 1.0 {'employees': 'correct'}
+[score linkup-medium-traps2]  c07 1.0 {'employees': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium-traps2/scores_claude.jsonl

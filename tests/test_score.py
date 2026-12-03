@@ -150,3 +150,13 @@ def test_page_excerpt_fraction_rates():
     text = "nav " * 3000 + "decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent." + " x" * 100
     ex, found = page_excerpt(text, "3.75% to 4.00%")
     assert found and "3-3/4 to 4 percent" in ex
+
+
+def test_item_excerpt_finds_items_deep_in_listing_pages():
+    page = "menu " * 2000 + "Acme AI raised a $20M Series A in March 2026." + " filler" * 2000
+    needles = score._item_needles([{"name": "Acme AI", "amount": "$20M", "cto": "Jane Doe"},
+                                   {"title": "Paper X", "arxiv_id": "2601.00001"}])
+    assert needles[0] == "Acme AI" and "Jane Doe" in needles and "2601.00001" in needles and "$20M" not in needles
+    ex = score.item_excerpt(page, needles)
+    assert "$20M Series A in March 2026" in ex and len(ex) <= 2500 and ex.startswith("menu")
+    assert score.item_excerpt("no match here " * 300, ["Zzz"]).startswith("no match")

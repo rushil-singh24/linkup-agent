@@ -19,6 +19,7 @@ A failed check goes back to Claude as a tool error (bounded repair attempts).
 from __future__ import annotations
 
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -247,8 +248,14 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
     from its JSON dump, so the next request (and its cache key) is identical either way."""
     def call():
         for attempt in range(3):
+            events = []
             with client.beta.messages.stream(**kwargs) as s:
+                if os.environ.get("LINKUP_AGENT_DEBUG_EMPTY") == "1":  # capture raw events for diagnosis
+                    events = [ev.model_dump(mode="json") if hasattr(ev, "model_dump") else str(ev) for ev in s]
                 msg = s.get_final_message().model_dump(mode="json")
+            if not msg.get("content") and events:
+                dbg = cache.REPO_ROOT / "results" / "debug_empty_message.json"
+                dbg.write_text(json.dumps({"request_tail": kwargs["messages"][-2:], "events": events, "kwargs": kwargs}, default=cache._default))
             # Seen twice in ~1,500 calls: stop_reason "tool_use" with an empty content list. Treat as a
             # transient API fault: retry, and never cache it (cost of the empty attempt is not counted).
             if msg.get("content"):
@@ -304,7 +311,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
 
     spent_before_last, nudged_at = 0.0, None
     coverage_log: list[dict] = []
-    pending_note: str | None = None  # coverage note from the previous round, merged into one system message
+    pending_note: str | None = None  # coverage note from the previous round, merged into one harness note
 
     for turn in range(cfg.max_turns + MAX_REPAIRS + 1):
         if turn >= cfg.max_turns and repairs == 0:
@@ -328,8 +335,14 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
                      "your evidence supports."]
         elif turn == cfg.max_turns - 1:
             notes = ["This is your last turn: call submit_answer now with the best answer your evidence supports."]
-        if notes and messages[-1]["role"] == "user":  # one system message per turn, always after a user message
-            messages.append({"role": "system", "content": "\n".join(notes)})
+        if notes and messages[-1]["role"] == "user":
+            # Harness notes ride inside the user turn as a text block after the tool results. A trailing
+            # mid-conversation {"role": "system"} message made the API return the model's submit_answer
+            # call as an EMPTY message (reproduced 4/4 on 2026-12-03, see results/debug_empty_message.json).
+            last = messages[-1]
+            content = last["content"] if isinstance(last["content"], list) else [{"type": "text", "text": last["content"]}]
+            messages[-1] = {"role": "user", "content": list(content) + [
+                {"type": "text", "text": "[harness note] " + "\n".join(notes)}]}
         kwargs: dict[str, Any] = dict(model=cfg.model, max_tokens=cfg.max_tokens, system=system, tools=tool_defs,
                                       messages=messages, thinking={"type": "adaptive"},
                                       output_config={"effort": cfg.effort}, cache_control={"type": "ephemeral"})

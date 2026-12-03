@@ -12,6 +12,26 @@ from tests.test_safety import ScriptedClient
 PAGE = "# Team\n**Olivier Pomel** is the [CEO](https://x.com/ceo) of Datadog.\nOffices: New York City."
 
 
+
+def _harness_notes(messages):
+    """Texts of harness notes (text blocks starting with '[harness note]' inside user turns)."""
+    out = []
+    for m in messages:
+        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
+            out += [b["text"] for b in m["content"] if isinstance(b, dict) and b.get("type") == "text"
+                    and b.get("text", "").startswith("[harness note]")]
+    return out
+
+
+def _strip_notes(messages):
+    res = []
+    for m in messages:
+        if isinstance(m, dict) and m.get("role") == "user" and isinstance(m.get("content"), list):
+            m = dict(m, content=[b for b in m["content"] if not (isinstance(b, dict) and b.get("type") == "text"
+                                                                 and b.get("text", "").startswith("[harness note]"))])
+        res.append(m)
+    return res
+
 class ReaderReply:
     def __init__(self, passages, usage=(2000, 100)):
         self.v = {"model": "claude-haiku-5-5", "stop_reason": "end_turn",
@@ -78,9 +98,10 @@ def test_coverage_note_names_missing_fields_and_reader_cost_counted():
     c = ReaderClient(script, [{"quote": "Olivier Pomel is the CEO of Datadog.", "fields": ["ceo"]}])
     r = run_agent("Who is the CEO and where is HQ?", "medium", SCHEMA, client=c, tools_factory=tools_factory)
     second = c.requests[1]
-    notes = [m["content"] for m in second if isinstance(m, dict) and m.get("role") == "system"]
+    notes = _harness_notes(second)
     assert len(notes) == 1 and "NO evidence yet: hq" in notes[0] and "ceo: E1" in notes[0]
-    assert second[-2]["role"] == "user"  # system note follows the tool results
+    assert not any(isinstance(m, dict) and m.get("role") == "system" for m in second)  # never a trailing system msg
+    assert second[-1]["role"] == "user" and second[-1]["content"][0]["type"] == "tool_result"  # note after results
     t = r["trace"]
     assert t["features"] == {"reader": True, "coverage": True}
     assert t["cost_usd"]["reader"] > 0 and t["coverage"][0]["missing"] == ["hq"]

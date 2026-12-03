@@ -181,6 +181,39 @@ def _list_items(data: Any) -> list:
     return []
 
 
+def _item_needles(items: list) -> list[str]:
+    """Short identifying strings of each list item (names, ids), used to locate it on cited pages."""
+    out = []
+    for it in items:
+        vals = it.values() if isinstance(it, dict) else [it]
+        # every short identifying value: company, person, paper title/id (each claim must be locatable)
+        out += [v for v in vals if isinstance(v, str) and 2 < len(v) <= 60 and not v.startswith("http")
+                and not re.search(r"[$€£%]", v)
+                and not re.fullmatch(r"[\d.,\s~+-]+\s*(million|billion|bn|[mbk])", v.lower())]
+    return list(dict.fromkeys(out))
+
+
+def item_excerpt(text: str, needles: list[str], per_page: int = 2500) -> str:
+    """Passages around any list item's name on the page (listing pages put the relevant entry far
+    from the top); falls back to the page start. Same procedure for every agent."""
+    low = text.lower()
+    spans = []
+    for n in needles:
+        for m in list(re.finditer(re.escape(n.lower()), low))[:2]:
+            spans.append((max(0, m.start() - 300), min(len(text), m.end() + 500)))
+    if not spans:
+        return text[:1500]
+    spans.sort()
+    merged = [spans[0]]
+    for a, b in spans[1:]:
+        if a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    head = text[:300]  # page title/heading: listing pages carry the date context ("... in Europe, 2026") there
+    return (head + "\n...\n" + "\n...\n".join(text[a:b] for a, b in merged))[:per_page]
+
+
 def _expected_n(task: str) -> int:
     m = re.search(r"\b(\d+)\b", task)
     return int(m.group(1)) if m else 5
@@ -313,13 +346,14 @@ def score_task(task: dict, rec: dict, provider: str = "claude", support: bool = 
         items = _list_items(rec.get("data"))
         n = _expected_n(task["task"])
         evid = []
-        for u in list(dict.fromkeys(c["url"] for c in rec.get("citations") or [] if c.get("url")))[:8]:
+        needles = _item_needles(items)
+        for u in list(dict.fromkeys(c["url"] for c in rec.get("citations") or [] if c.get("url")))[:12]:
             t = neutral_fetch(u)
             if t:
-                evid.append({"url": u, "excerpt": t[:1500]})
+                evid.append({"url": u, "excerpt": item_excerpt(t, needles)})
         prompt = (f"Task: {task['task']}\nCriteria: {json.dumps(key['criteria'])}\n\n"
                   f"<candidate_items>\n{json.dumps(items, ensure_ascii=False)[:6000]}\n</candidate_items>\n\n"
-                  f"<cited_page_excerpts>\n{json.dumps(evid, ensure_ascii=False)[:14000]}\n</cited_page_excerpts>")
+                  f"<cited_page_excerpts>\n{json.dumps(evid, ensure_ascii=False)[:24000]}\n</cited_page_excerpts>")
         try:
             parsed, meta = judge_json(provider, RUBRIC_SYSTEM, prompt, RUBRIC_SCHEMA)
             valid = sum(1 for it in parsed["items"][:n] if it.get("valid"))

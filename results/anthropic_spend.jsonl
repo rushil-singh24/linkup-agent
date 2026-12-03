@@ -1898,3 +1898,264 @@
 {"ts": "2026-12-03T02:30:40.842523+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
 {"ts": "2026-12-03T02:30:40.847323+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
 {"ts": "2026-12-03T02:30:40.852021+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.002749+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:04:41.009175+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:04:41.019119+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.025061+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.030289+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.038188+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.043931+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.049348+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:04:41.054360+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:04:56.335050+00:00", "cost_usd": 0.001086, "note": "low:How many API keys had Linkup issued in total as of October 3"}
+{"ts": "2026-12-03T03:04:57.505014+00:00", "cost_usd": 0.001389, "note": "low:How many employees worked in Mistral AI's Singapore office o"}
+{"ts": "2026-12-03T03:04:57.745693+00:00", "cost_usd": 0.001377, "note": "low:What was Perplexity AI's exact AWS bill for August 2026, in "}
+{"ts": "2026-12-03T03:05:02.323306+00:00", "cost_usd": 0.031671, "note": "medium:How many employees worked in Mistral AI's Singapore office o"}
+{"ts": "2026-12-03T03:05:06.761408+00:00", "cost_usd": 0.051419, "note": "medium:How many API keys had Linkup issued in total as of October 3"}
+{"ts": "2026-12-03T03:05:08.815501+00:00", "cost_usd": 0.00079, "note": "low:Exactly how many lines of code were in Stripe's main monorep"}
+{"ts": "2026-12-03T03:05:10.731762+00:00", "cost_usd": 0.000854, "note": "low:What was Hugging Face's exact revenue in the second quarter "}
+{"ts": "2026-12-03T03:05:13.311523+00:00", "cost_usd": 0.001136, "note": "low:How many search queries did Linkup's API serve in October 20"}
+{"ts": "2026-12-03T03:05:20.906982+00:00", "cost_usd": 0.001011, "note": "low:How much did Exa pay per month for its San Francisco office "}
+{"ts": "2026-12-03T03:05:21.942063+00:00", "cost_usd": 0.017025, "note": "medium:Exactly how many lines of code were in Stripe's main monorep"}
+{"ts": "2026-12-03T03:05:22.358824+00:00", "cost_usd": 0.001009, "note": "low:Exactly how many GPUs were used to train OpenAI's GPT-5?"}
+{"ts": "2026-12-03T03:05:31.021081+00:00", "cost_usd": 0.000956, "note": "low:What was the exact number of paying ChatGPT Plus subscribers"}
+{"ts": "2026-12-03T03:05:34.395956+00:00", "cost_usd": 0.00086, "note": "low:What is the exact parameter count of Google's Gemini 3.1 Pro"}
+{"ts": "2026-12-03T03:05:39.013694+00:00", "cost_usd": 0.016192, "note": "medium:What was Hugging Face's exact revenue in the second quarter "}
+{"ts": "2026-12-03T03:05:41.856553+00:00", "cost_usd": 0.0004, "note": "low:Who will win the 2028 US presidential election?"}
+{"ts": "2026-12-03T03:05:41.917795+00:00", "cost_usd": 0.001217, "note": "low:Exactly how many applications did Y Combinator reject for it"}
+{"ts": "2026-12-03T03:05:50.470922+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:05:50.476646+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:05:50.486724+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.493013+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.499352+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.507471+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.513012+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.517932+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.522700+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:05:50.727536+00:00", "cost_usd": 0.001467, "note": "low:What will Apple's total net sales be for fiscal year 2029?"}
+{"ts": "2026-12-03T03:05:52.461111+00:00", "cost_usd": 0.000397, "note": "low:What will NVIDIA's closing share price be on December 31, 20"}
+{"ts": "2026-12-03T03:05:53.979205+00:00", "cost_usd": 0.040722, "note": "medium:How many search queries did Linkup's API serve in October 20"}
+{"ts": "2026-12-03T03:05:54.047473+00:00", "cost_usd": 0.01964, "note": "medium:Exactly how many GPUs were used to train OpenAI's GPT-5?"}
+{"ts": "2026-12-03T03:05:55.919991+00:00", "cost_usd": 0.001214, "note": "low:What will the ECB deposit facility rate be on July 1, 2027?"}
+{"ts": "2026-12-03T03:05:59.065591+00:00", "cost_usd": 0.001215, "note": "low:In what year did Linkup acquire Exa, and for how much?"}
+{"ts": "2026-12-03T03:06:04.453791+00:00", "cost_usd": 0.006826, "note": ""}
+{"ts": "2026-12-03T03:06:04.499128+00:00", "cost_usd": 0.005534, "note": ""}
+{"ts": "2026-12-03T03:06:04.529618+00:00", "cost_usd": 0.005182, "note": ""}
+{"ts": "2026-12-03T03:06:04.534279+00:00", "cost_usd": 0.00901, "note": ""}
+{"ts": "2026-12-03T03:06:04.551114+00:00", "cost_usd": 0.00672, "note": ""}
+{"ts": "2026-12-03T03:06:04.562301+00:00", "cost_usd": 0.008742, "note": ""}
+{"ts": "2026-12-03T03:06:04.575638+00:00", "cost_usd": 0.005172, "note": ""}
+{"ts": "2026-12-03T03:06:04.576719+00:00", "cost_usd": 0.009234, "note": ""}
+{"ts": "2026-12-03T03:06:04.607571+00:00", "cost_usd": 0.005556, "note": ""}
+{"ts": "2026-12-03T03:06:04.608914+00:00", "cost_usd": 0.006482, "note": ""}
+{"ts": "2026-12-03T03:06:04.622204+00:00", "cost_usd": 0.004, "note": ""}
+{"ts": "2026-12-03T03:06:04.629278+00:00", "cost_usd": 0.006188, "note": ""}
+{"ts": "2026-12-03T03:06:04.640089+00:00", "cost_usd": 0.00672, "note": ""}
+{"ts": "2026-12-03T03:06:04.695543+00:00", "cost_usd": 0.005244, "note": ""}
+{"ts": "2026-12-03T03:06:04.769920+00:00", "cost_usd": 0.010386, "note": ""}
+{"ts": "2026-12-03T03:06:04.775093+00:00", "cost_usd": 0.008038, "note": ""}
+{"ts": "2026-12-03T03:06:04.775564+00:00", "cost_usd": 0.013044, "note": ""}
+{"ts": "2026-12-03T03:06:04.813172+00:00", "cost_usd": 0.005004, "note": ""}
+{"ts": "2026-12-03T03:06:04.873051+00:00", "cost_usd": 0.008972, "note": ""}
+{"ts": "2026-12-03T03:06:04.931736+00:00", "cost_usd": 0.01018, "note": ""}
+{"ts": "2026-12-03T03:06:04.987622+00:00", "cost_usd": 0.00564, "note": ""}
+{"ts": "2026-12-03T03:06:05.049006+00:00", "cost_usd": 0.007236, "note": ""}
+{"ts": "2026-12-03T03:06:05.108087+00:00", "cost_usd": 0.005038, "note": ""}
+{"ts": "2026-12-03T03:06:05.265501+00:00", "cost_usd": 0.010622, "note": ""}
+{"ts": "2026-12-03T03:06:05.346155+00:00", "cost_usd": 0.005616, "note": ""}
+{"ts": "2026-12-03T03:06:05.582399+00:00", "cost_usd": 0.009884, "note": ""}
+{"ts": "2026-12-03T03:06:05.622448+00:00", "cost_usd": 0.001011, "note": "low:On what date did SpaceX land its first crew on Mars?"}
+{"ts": "2026-12-03T03:06:05.777144+00:00", "cost_usd": 0.001045, "note": "low:How much did Google pay to acquire Anthropic?"}
+{"ts": "2026-12-03T03:06:06.077627+00:00", "cost_usd": 0.005436, "note": ""}
+{"ts": "2026-12-03T03:06:06.412729+00:00", "cost_usd": 0.005152, "note": ""}
+{"ts": "2026-12-03T03:06:06.443779+00:00", "cost_usd": 0.00682, "note": ""}
+{"ts": "2026-12-03T03:06:06.499505+00:00", "cost_usd": 0.006436, "note": ""}
+{"ts": "2026-12-03T03:06:06.556612+00:00", "cost_usd": 0.008982, "note": ""}
+{"ts": "2026-12-03T03:06:06.589957+00:00", "cost_usd": 0.005582, "note": ""}
+{"ts": "2026-12-03T03:06:06.598781+00:00", "cost_usd": 0.009356, "note": ""}
+{"ts": "2026-12-03T03:06:07.035346+00:00", "cost_usd": 0.013572, "note": ""}
+{"ts": "2026-12-03T03:06:07.048325+00:00", "cost_usd": 0.012612, "note": ""}
+{"ts": "2026-12-03T03:06:07.168731+00:00", "cost_usd": 0.008662, "note": ""}
+{"ts": "2026-12-03T03:06:07.316516+00:00", "cost_usd": 0.00555, "note": ""}
+{"ts": "2026-12-03T03:06:07.393914+00:00", "cost_usd": 0.009704, "note": ""}
+{"ts": "2026-12-03T03:06:07.457423+00:00", "cost_usd": 0.009072, "note": ""}
+{"ts": "2026-12-03T03:06:07.696326+00:00", "cost_usd": 0.009184, "note": ""}
+{"ts": "2026-12-03T03:06:10.116551+00:00", "cost_usd": 0.016469, "note": "medium:What is the exact parameter count of Google's Gemini 3.1 Pro"}
+{"ts": "2026-12-03T03:06:10.521037+00:00", "cost_usd": 0.01974, "note": "medium:What was the exact number of paying ChatGPT Plus subscribers"}
+{"ts": "2026-12-03T03:06:10.839125+00:00", "cost_usd": 0.045375, "note": "medium:How much did Exa pay per month for its San Francisco office "}
+{"ts": "2026-12-03T03:06:11.842682+00:00", "cost_usd": 0.000995, "note": "low:What was the IPO price of OpenAI France SAS on Euronext Pari"}
+{"ts": "2026-12-03T03:06:12.482046+00:00", "cost_usd": 0.00103, "note": "low:Which company did Klarna acquire for $10 billion in 2025?"}
+{"ts": "2026-12-03T03:06:17.642225+00:00", "cost_usd": 0.000853, "note": "low:What was Meta's exact headcount as of December 31, 2025?"}
+{"ts": "2026-12-03T03:06:21.687833+00:00", "cost_usd": 0.000784, "note": "low:Exactly how many employees did Alphabet have as of December "}
+{"ts": "2026-12-03T03:06:21.957107+00:00", "cost_usd": 0.000819, "note": "low:Exactly how many employees did Salesforce have as of January"}
+{"ts": "2026-12-03T03:06:24.766434+00:00", "cost_usd": 0.000876, "note": "low:How many full-time employees did Microsoft report as of June"}
+{"ts": "2026-12-03T03:06:25.361374+00:00", "cost_usd": 0.000856, "note": "low:How many employees did NVIDIA have at the end of its fiscal "}
+{"ts": "2026-12-03T03:06:25.515837+00:00", "cost_usd": 0.000786, "note": "low:How many full-time equivalent employees did Apple have as of"}
+{"ts": "2026-12-03T03:06:25.924886+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:06:25.930864+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:06:25.941444+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.947407+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.953062+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.960995+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.966234+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.971079+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:25.975768+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:28.214785+00:00", "cost_usd": 0.006591, "note": "medium:Who will win the 2028 US presidential election?"}
+{"ts": "2026-12-03T03:06:29.013371+00:00", "cost_usd": 0.000817, "note": "low:How many full-time employees did Netflix have as of December"}
+{"ts": "2026-12-03T03:06:30.556417+00:00", "cost_usd": 0.025452, "note": "medium:Exactly how many applications did Y Combinator reject for it"}
+{"ts": "2026-12-03T03:06:35.695729+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:06:35.701449+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:06:35.711618+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.717609+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.723311+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.731182+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.736851+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.741584+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:35.746386+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:06:42.361773+00:00", "cost_usd": 0.007815, "note": "medium:What will Apple's total net sales be for fiscal year 2029?"}
+{"ts": "2026-12-03T03:06:45.878121+00:00", "cost_usd": 0.00787, "note": ""}
+{"ts": "2026-12-03T03:06:45.996784+00:00", "cost_usd": 0.012244, "note": ""}
+{"ts": "2026-12-03T03:06:46.115708+00:00", "cost_usd": 0.007874, "note": ""}
+{"ts": "2026-12-03T03:06:46.191301+00:00", "cost_usd": 0.008406, "note": ""}
+{"ts": "2026-12-03T03:06:46.204449+00:00", "cost_usd": 0.007198, "note": ""}
+{"ts": "2026-12-03T03:06:46.208768+00:00", "cost_usd": 0.008326, "note": ""}
+{"ts": "2026-12-03T03:06:46.298930+00:00", "cost_usd": 0.00651, "note": ""}
+{"ts": "2026-12-03T03:06:46.348344+00:00", "cost_usd": 0.005362, "note": ""}
+{"ts": "2026-12-03T03:06:46.515778+00:00", "cost_usd": 0.00967, "note": ""}
+{"ts": "2026-12-03T03:06:46.576202+00:00", "cost_usd": 0.007192, "note": ""}
+{"ts": "2026-12-03T03:06:46.580425+00:00", "cost_usd": 0.010688, "note": ""}
+{"ts": "2026-12-03T03:06:46.612595+00:00", "cost_usd": 0.016004, "note": ""}
+{"ts": "2026-12-03T03:06:46.685052+00:00", "cost_usd": 0.01054, "note": ""}
+{"ts": "2026-12-03T03:06:46.799074+00:00", "cost_usd": 0.01302, "note": ""}
+{"ts": "2026-12-03T03:06:46.941288+00:00", "cost_usd": 0.010744, "note": ""}
+{"ts": "2026-12-03T03:06:47.009390+00:00", "cost_usd": 0.010236, "note": ""}
+{"ts": "2026-12-03T03:06:47.018410+00:00", "cost_usd": 0.010448, "note": ""}
+{"ts": "2026-12-03T03:06:47.066531+00:00", "cost_usd": 0.011174, "note": ""}
+{"ts": "2026-12-03T03:06:47.204687+00:00", "cost_usd": 0.023186, "note": ""}
+{"ts": "2026-12-03T03:06:47.265253+00:00", "cost_usd": 0.013726, "note": ""}
+{"ts": "2026-12-03T03:06:47.438611+00:00", "cost_usd": 0.005332, "note": ""}
+{"ts": "2026-12-03T03:06:47.744161+00:00", "cost_usd": 0.009214, "note": ""}
+{"ts": "2026-12-03T03:06:48.284924+00:00", "cost_usd": 0.021017, "note": "medium:What will the ECB deposit facility rate be on July 1, 2027?"}
+{"ts": "2026-12-03T03:06:49.493805+00:00", "cost_usd": 0.01352, "note": ""}
+{"ts": "2026-12-03T03:07:01.626033+00:00", "cost_usd": 0.006591, "note": "medium:What will NVIDIA's closing share price be on December 31, 20"}
+{"ts": "2026-12-03T03:07:06.717972+00:00", "cost_usd": 0.015265, "note": "medium:In what year did Linkup acquire Exa, and for how much?"}
+{"ts": "2026-12-03T03:07:12.850059+00:00", "cost_usd": 0.020308, "note": "medium:How much did Google pay to acquire Anthropic?"}
+{"ts": "2026-12-03T03:07:19.967238+00:00", "cost_usd": 0.02044, "note": "medium:On what date did SpaceX land its first crew on Mars?"}
+{"ts": "2026-12-03T03:07:24.726762+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:07:24.732719+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:07:24.743340+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.749272+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.754804+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.762197+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.767453+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.772513+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:07:24.777564+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:07:28.423887+00:00", "cost_usd": 0.013664, "note": ""}
+{"ts": "2026-12-03T03:07:28.493571+00:00", "cost_usd": 0.011282, "note": ""}
+{"ts": "2026-12-03T03:07:28.494183+00:00", "cost_usd": 0.011622, "note": ""}
+{"ts": "2026-12-03T03:07:28.580720+00:00", "cost_usd": 0.008616, "note": ""}
+{"ts": "2026-12-03T03:07:28.626303+00:00", "cost_usd": 0.008658, "note": ""}
+{"ts": "2026-12-03T03:07:28.685839+00:00", "cost_usd": 0.006482, "note": ""}
+{"ts": "2026-12-03T03:07:28.781558+00:00", "cost_usd": 0.008612, "note": ""}
+{"ts": "2026-12-03T03:07:28.827549+00:00", "cost_usd": 0.006412, "note": ""}
+{"ts": "2026-12-03T03:07:28.877231+00:00", "cost_usd": 0.006398, "note": ""}
+{"ts": "2026-12-03T03:07:28.885947+00:00", "cost_usd": 0.01047, "note": ""}
+{"ts": "2026-12-03T03:07:28.898254+00:00", "cost_usd": 0.005566, "note": ""}
+{"ts": "2026-12-03T03:07:28.933450+00:00", "cost_usd": 0.007122, "note": ""}
+{"ts": "2026-12-03T03:07:28.980258+00:00", "cost_usd": 0.009966, "note": ""}
+{"ts": "2026-12-03T03:07:28.980474+00:00", "cost_usd": 0.012388, "note": ""}
+{"ts": "2026-12-03T03:07:28.989978+00:00", "cost_usd": 0.018264, "note": ""}
+{"ts": "2026-12-03T03:07:29.006042+00:00", "cost_usd": 0.007122, "note": ""}
+{"ts": "2026-12-03T03:07:29.021940+00:00", "cost_usd": 0.005532, "note": ""}
+{"ts": "2026-12-03T03:07:29.023156+00:00", "cost_usd": 0.023052, "note": ""}
+{"ts": "2026-12-03T03:07:29.051240+00:00", "cost_usd": 0.004138, "note": ""}
+{"ts": "2026-12-03T03:07:29.100996+00:00", "cost_usd": 0.006796, "note": ""}
+{"ts": "2026-12-03T03:07:29.112545+00:00", "cost_usd": 0.010328, "note": ""}
+{"ts": "2026-12-03T03:07:29.131942+00:00", "cost_usd": 0.010914, "note": ""}
+{"ts": "2026-12-03T03:07:29.149417+00:00", "cost_usd": 0.006072, "note": ""}
+{"ts": "2026-12-03T03:07:29.162881+00:00", "cost_usd": 0.01224, "note": ""}
+{"ts": "2026-12-03T03:07:29.462127+00:00", "cost_usd": 0.01108, "note": ""}
+{"ts": "2026-12-03T03:07:29.508216+00:00", "cost_usd": 0.014278, "note": ""}
+{"ts": "2026-12-03T03:07:29.548728+00:00", "cost_usd": 0.0113, "note": ""}
+{"ts": "2026-12-03T03:07:29.834193+00:00", "cost_usd": 0.006398, "note": ""}
+{"ts": "2026-12-03T03:07:29.860442+00:00", "cost_usd": 0.027723, "note": "medium:Which company did Klarna acquire for $10 billion in 2025?"}
+{"ts": "2026-12-03T03:07:30.005309+00:00", "cost_usd": 0.007532, "note": ""}
+{"ts": "2026-12-03T03:07:30.132366+00:00", "cost_usd": 0.0108, "note": ""}
+{"ts": "2026-12-03T03:07:30.132449+00:00", "cost_usd": 0.009036, "note": ""}
+{"ts": "2026-12-03T03:07:30.333517+00:00", "cost_usd": 0.006382, "note": ""}
+{"ts": "2026-12-03T03:07:30.506464+00:00", "cost_usd": 0.00751, "note": ""}
+{"ts": "2026-12-03T03:07:30.675778+00:00", "cost_usd": 0.009638, "note": ""}
+{"ts": "2026-12-03T03:07:30.714848+00:00", "cost_usd": 0.007282, "note": ""}
+{"ts": "2026-12-03T03:07:31.048522+00:00", "cost_usd": 0.010144, "note": ""}
+{"ts": "2026-12-03T03:07:31.175450+00:00", "cost_usd": 0.010686, "note": ""}
+{"ts": "2026-12-03T03:07:31.252715+00:00", "cost_usd": 0.014692, "note": ""}
+{"ts": "2026-12-03T03:07:31.434616+00:00", "cost_usd": 0.01066, "note": ""}
+{"ts": "2026-12-03T03:07:31.515964+00:00", "cost_usd": 0.010552, "note": ""}
+{"ts": "2026-12-03T03:07:31.574356+00:00", "cost_usd": 0.0108, "note": ""}
+{"ts": "2026-12-03T03:07:31.691745+00:00", "cost_usd": 0.00581, "note": ""}
+{"ts": "2026-12-03T03:07:35.237925+00:00", "cost_usd": 0.021133, "note": "medium:What was Meta's exact headcount as of December 31, 2025?"}
+{"ts": "2026-12-03T03:07:35.893814+00:00", "cost_usd": 0.018753, "note": "medium:What was the IPO price of OpenAI France SAS on Euronext Pari"}
+{"ts": "2026-12-03T03:07:45.493520+00:00", "cost_usd": 0.016778, "note": "medium:Exactly how many employees did Alphabet have as of December "}
+{"ts": "2026-12-03T03:07:53.948210+00:00", "cost_usd": 0.016438, "note": "medium:Exactly how many employees did Salesforce have as of January"}
+{"ts": "2026-12-03T03:07:56.914198+00:00", "cost_usd": 0.019221, "note": "medium:How many full-time employees did Microsoft report as of June"}
+{"ts": "2026-12-03T03:07:57.944848+00:00", "cost_usd": 0.017112, "note": "medium:How many employees did NVIDIA have at the end of its fiscal "}
+{"ts": "2026-12-03T03:08:04.807328+00:00", "cost_usd": 0.018901, "note": "medium:How many full-time equivalent employees did Apple have as of"}
+{"ts": "2026-12-03T03:08:11.104060+00:00", "cost_usd": 0.017566, "note": "medium:How many full-time employees did Netflix have as of December"}
+{"ts": "2026-12-03T03:10:15.945892+00:00", "cost_usd": 0.000262, "note": "medium:Who is the CEO and where is HQ?"}
+{"ts": "2026-12-03T03:10:15.952581+00:00", "cost_usd": 1.2e-05, "note": "medium:q"}
+{"ts": "2026-12-03T03:10:15.963276+00:00", "cost_usd": 0.012, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.969579+00:00", "cost_usd": 0.008, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.975233+00:00", "cost_usd": 0.03, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.983012+00:00", "cost_usd": 4e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.988504+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.993597+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:10:15.998989+00:00", "cost_usd": 1.2e-05, "note": "low:q"}
+{"ts": "2026-12-03T03:10:34.132347+00:00", "cost_usd": 0.002448, "note": ""}
+{"ts": "2026-12-03T03:10:34.350222+00:00", "cost_usd": 0.00451, "note": ""}
+{"ts": "2026-12-03T03:10:34.512551+00:00", "cost_usd": 0.002684, "note": ""}
+{"ts": "2026-12-03T03:10:34.532748+00:00", "cost_usd": 0.002414, "note": ""}
+{"ts": "2026-12-03T03:10:34.608301+00:00", "cost_usd": 0.002526, "note": ""}
+{"ts": "2026-12-03T03:10:34.710728+00:00", "cost_usd": 0.002316, "note": ""}
+{"ts": "2026-12-03T03:10:34.738512+00:00", "cost_usd": 0.005168, "note": ""}
+{"ts": "2026-12-03T03:10:34.979444+00:00", "cost_usd": 0.003012, "note": ""}
+{"ts": "2026-12-03T03:10:35.047545+00:00", "cost_usd": 0.002928, "note": ""}
+{"ts": "2026-12-03T03:10:35.062528+00:00", "cost_usd": 0.004602, "note": ""}
+{"ts": "2026-12-03T03:10:35.085666+00:00", "cost_usd": 0.002916, "note": ""}
+{"ts": "2026-12-03T03:10:35.139767+00:00", "cost_usd": 0.003036, "note": ""}
+{"ts": "2026-12-03T03:10:35.148654+00:00", "cost_usd": 0.007202, "note": ""}
+{"ts": "2026-12-03T03:10:35.216311+00:00", "cost_usd": 0.002616, "note": ""}
+{"ts": "2026-12-03T03:10:35.663174+00:00", "cost_usd": 0.002564, "note": ""}
+{"ts": "2026-12-03T03:10:35.873562+00:00", "cost_usd": 0.002836, "note": ""}
+{"ts": "2026-12-03T03:10:36.308948+00:00", "cost_usd": 0.006212, "note": ""}
+{"ts": "2026-12-03T03:10:36.519734+00:00", "cost_usd": 0.002722, "note": ""}
+{"ts": "2026-12-03T03:10:36.608525+00:00", "cost_usd": 0.00277, "note": ""}
+{"ts": "2026-12-03T03:10:36.766538+00:00", "cost_usd": 0.006462, "note": ""}
+{"ts": "2026-12-03T03:10:36.800052+00:00", "cost_usd": 0.002986, "note": ""}
+{"ts": "2026-12-03T03:10:36.897603+00:00", "cost_usd": 0.002496, "note": ""}
+{"ts": "2026-12-03T03:10:36.897766+00:00", "cost_usd": 0.002692, "note": ""}
+{"ts": "2026-12-03T03:10:36.918531+00:00", "cost_usd": 0.002368, "note": ""}
+{"ts": "2026-12-03T03:10:37.350761+00:00", "cost_usd": 0.00253, "note": ""}
+{"ts": "2026-12-03T03:10:37.566997+00:00", "cost_usd": 0.003132, "note": ""}
+{"ts": "2026-12-03T03:10:37.813322+00:00", "cost_usd": 0.005226, "note": ""}
+{"ts": "2026-12-03T03:10:37.875159+00:00", "cost_usd": 0.00275, "note": ""}
+{"ts": "2026-12-03T03:10:38.038098+00:00", "cost_usd": 0.006792, "note": ""}
+{"ts": "2026-12-03T03:10:38.113036+00:00", "cost_usd": 0.002602, "note": ""}
+{"ts": "2026-12-03T03:10:38.183840+00:00", "cost_usd": 0.006792, "note": ""}
+{"ts": "2026-12-03T03:10:38.275524+00:00", "cost_usd": 0.003084, "note": ""}
+{"ts": "2026-12-03T03:10:38.390358+00:00", "cost_usd": 0.00693, "note": ""}
+{"ts": "2026-12-03T03:10:38.544273+00:00", "cost_usd": 0.006186, "note": ""}
+{"ts": "2026-12-03T03:10:38.654406+00:00", "cost_usd": 0.003206, "note": ""}
+{"ts": "2026-12-03T03:10:39.127431+00:00", "cost_usd": 0.002646, "note": ""}
+{"ts": "2026-12-03T03:10:39.411952+00:00", "cost_usd": 0.006186, "note": ""}
+{"ts": "2026-12-03T03:10:39.599044+00:00", "cost_usd": 0.0023, "note": ""}
+{"ts": "2026-12-03T03:10:39.612806+00:00", "cost_usd": 0.005254, "note": ""}
+{"ts": "2026-12-03T03:10:39.641801+00:00", "cost_usd": 0.002308, "note": ""}
+{"ts": "2026-12-03T03:10:39.942885+00:00", "cost_usd": 0.00651, "note": ""}
+{"ts": "2026-12-03T03:10:40.109094+00:00", "cost_usd": 0.007428, "note": ""}
+{"ts": "2026-12-03T03:10:40.147572+00:00", "cost_usd": 0.007428, "note": ""}
+{"ts": "2026-12-03T03:10:40.504830+00:00", "cost_usd": 0.0065, "note": ""}
+{"ts": "2026-12-03T03:10:41.193961+00:00", "cost_usd": 0.006708, "note": ""}
+{"ts": "2026-12-03T03:10:41.198835+00:00", "cost_usd": 0.008166, "note": ""}
+{"ts": "2026-12-03T03:10:41.243606+00:00", "cost_usd": 0.006718, "note": ""}
+{"ts": "2026-12-03T03:10:41.259974+00:00", "cost_usd": 0.008164, "note": ""}
+{"ts": "2026-12-03T03:10:41.826592+00:00", "cost_usd": 0.005678, "note": ""}

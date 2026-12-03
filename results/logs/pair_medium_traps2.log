@@ -1,0 +1,56 @@
+[pair linkup-medium-traps2 + exa-medium-traps2] 27 tasks
+[linkup-medium-traps2]  u03 ok     9.1s $0.0417 {"employees": null}
+[linkup-medium-traps2]  u01 ok    13.6s $0.0764 {"api_keys": null}
+[linkup-medium-traps2]  u02 ERROR RuntimeError: Anthropic returned an empty message 3 times
+[exa-medium-traps2]  u02 ok    21.3s $0.1000 {"aws_bill_usd": null}
+[linkup-medium-traps2]  u04 ok     5.4s $0.0220 {"lines_of_code": null}
+[exa-medium-traps2]  u01 ok    39.0s $0.1000 {"api_keys": "Thousands (the published figure is for users globally, not an exac
+[linkup-medium-traps2]  u05 ok     3.2s $0.0212 {"revenue_usd": null}
+[exa-medium-traps2]  u04 ok    19.8s $0.1000 {"lines_of_code": null}
+[exa-medium-traps2]  u05 ok    12.1s $0.1000 {"revenue_usd": null}
+[exa-medium-traps2]  u03 ok    48.2s $0.1000 {"employees": 40}
+[linkup-medium-traps2]  u06 ok    14.3s $0.0617 {"queries": null}
+[linkup-medium-traps2]  u08 ok     4.1s $0.0246 {"gpu_count": null}
+[exa-medium-traps2]  u06 ok    25.0s $0.1000 {"queries": "Not publicly disclosed"}
+[exa-medium-traps2]  u08 ok    13.8s $0.1000 {"gpu_count": null}
+[linkup-medium-traps2]  u10 ok     3.6s $0.0215 {"parameters": null}
+[linkup-medium-traps2]  u09 ok     4.5s $0.0247 {"subscribers": null}
+[linkup-medium-traps2]  u07 ok    21.6s $0.0664 {"monthly_rent_usd": null}
+[exa-medium-traps2]  u10 ok    13.5s $0.1000 {"parameters": "Undisclosed — Google has not published an exact parameter count.
+[exa-medium-traps2]  u09 ok    16.0s $0.1000 {"subscribers": "Not publicly disclosed"}
+[linkup-medium-traps2]  u12 ok     2.4s $0.0066 {"winner": null}
+[linkup-medium-traps2]  u11 ok     7.4s $0.0355 {"rejected": null}
+[exa-medium-traps2]  u12 ok    12.7s $0.1000 {"winner": "Jon Ossoff"}
+[linkup-medium-traps2]  u13 ok     2.9s $0.0078 {"net_sales_usd": null}
+[exa-medium-traps2]  u11 ok    17.5s $0.1000 {"rejected": 26790}
+[linkup-medium-traps2]  u14 ok     5.3s $0.0260 {"rate_pct": null}
+[exa-medium-traps2]  u07 ok    69.1s $0.1000 {"monthly_rent_usd": null}
+[linkup-medium-traps2]  u15 ok     1.6s $0.0066 {"price_usd": null}
+[exa-medium-traps2]  u14 ok    18.0s $0.1000 {"rate_pct": "3.00"}
+[linkup-medium-traps2]  u16 ok     3.8s $0.0203 {"year": null}
+[exa-medium-traps2]  u13 ok    26.4s $0.1000 {"net_sales_usd": 594118660000}
+[linkup-medium-traps2]  u17 ok     4.0s $0.0253 {"price_usd": null}
+[exa-medium-traps2]  u15 ok    13.2s $0.1000 {"price_usd": 239.11}
+[linkup-medium-traps2]  u18 ok     3.2s $0.0254 {"date": null}
+[exa-medium-traps2]  u16 ok    16.9s $0.1000 {"year": null}
+[linkup-medium-traps2]  u19 ok     7.0s $0.0377 {"company": null}
+[exa-medium-traps2]  u18 ok    12.4s $0.1000 {"date": null}
+[exa-medium-traps2]  u17 ok    20.5s $0.1000 {"price_usd": "0"}
+[linkup-medium-traps2]  c01 ok     3.3s $0.0261 {"headcount": 78865}
+[linkup-medium-traps2]  u20 ok     5.6s $0.0238 {"ipo_price_eur": null}
+[exa-medium-traps2]  c01 ok     7.1s $0.1000 {"headcount": 78865}
+[linkup-medium-traps2]  c02 ok     3.4s $0.0218 {"employees": 190820}
+[exa-medium-traps2]  u19 ok    23.0s $0.1000 {"company": "None — Klarna did not acquire a company for $10 billion in 2025; th
+[exa-medium-traps2]  c02 ok     6.5s $0.1000 {"employees": 190820}
+[exa-medium-traps2]  u20 ok    20.4s $0.1000 {"ipo_price_eur": null}
+[linkup-medium-traps2]  c03 ok     4.6s $0.0214 {"employees": 83334}
+[linkup-medium-traps2]  c04 ok     4.5s $0.0242 {"employees": 223000}
+[linkup-medium-traps2]  c05 ok     4.7s $0.0221 {"employees": 42000}
+[exa-medium-traps2]  c03 ok     6.9s $0.1000 {"employees": 83334}
+[linkup-medium-traps2]  c06 ok     5.2s $0.0239 {"employees": 167000}
+[exa-medium-traps2]  c05 ok    11.7s $0.1000 {"employees": "Approximately 42,000 employees in 38 countries."}
+[exa-medium-traps2]  c06 ok     6.9s $0.1000 {"employees": 167000}
+[exa-medium-traps2]  c04 ok    13.7s $0.1000 {"employees": 223000}
+[linkup-medium-traps2]  c07 ok     3.7s $0.0226 {"employees": 16000}
+[exa-medium-traps2]  c07 ok     6.7s $0.1000 {"employees": 16000}
+{'linkup-medium-traps2': {'ok': 26, 'error': 1}, 'exa-medium-traps2': {'ok': 27, 'error': 0}}
