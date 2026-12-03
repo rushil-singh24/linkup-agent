@@ -19,6 +19,7 @@ A failed check goes back to Claude as a tool error (bounded repair attempts).
 from __future__ import annotations
 
 import json
+import re
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -33,7 +34,7 @@ from dotenv import load_dotenv
 from anthropic.types.beta import BetaMessage
 
 from . import cache
-from .linkup_tools import LinkupTools
+from .linkup_tools import is_aggregator, LinkupTools
 from .reader import make_reader
 from .pricing import PRICES, usage_cost as _usage_cost
 from .spend import record_anthropic
@@ -110,6 +111,67 @@ READER_NOTE = """- linkup_fetch does not return the raw page: a reader extracts 
 
 VERIFY = """- Thoroughness is required at this effort level: before submitting, corroborate each field with a second independent source or with the primary source itself, and check that you have the most recent value. Note conflicts between sources and resolve them by recency and authority.
 """
+
+
+# ---- list mode -------------------------------------------------------------------------------
+# Diagnosis (docs/listbuild_diagnosis.md): on list tasks the agent stopped after one discovery search and
+# built items from aggregator/listing snippets. List mode = discover, then verify each item on its own
+# source, enforced at submit time. Budgets are per item; the Exa-price cost cap still applies.
+LIST_BUDGET = {"low": dict(max_turns=5, max_searches=4, max_fetches=1),
+               "medium": dict(max_turns=10, max_searches=12, max_fetches=6),
+               "high": dict(max_turns=24, max_searches=30, max_fetches=16)}
+LIST_REPAIRS = 3
+
+LIST_NOTE = """
+This is a LIST task: `{field}` must hold up to {n} items, and every item must satisfy every requirement in the task.
+Work in two phases:
+1. Discover: 1-2 broad searches to collect about {n2} candidates. Listing pages, directories, "top N" articles and
+   funding trackers are fine for finding candidates.
+2. Verify: for EACH candidate, run its own targeted search in parallel in one turn (candidate name + the facts the
+   task asks for), and prefer the candidate's own announcement, official page, filing or a dedicated news article.
+   Fetch the page when the snippet does not state every required fact (date, amount, role, ID ...).
+Then keep only verified candidates; return fewer items rather than unverified ones.
+Citations: cite each item at item level, e.g. field "{field}.0.amount" or "{field}.0", with evidence about THAT item.
+Each item needs at least one citation that is not an aggregator/listing page (directories, paginated feeds,
+"top N" lists, funding trackers): those may support discovery, not be an item's only source.
+"""
+
+
+def list_field(output_schema: dict | None) -> tuple[str, int] | None:
+    """(field, maxItems) when the schema asks for a list of objects, else None."""
+    for name, prop in ((output_schema or {}).get("properties") or {}).items():
+        if isinstance(prop, dict) and prop.get("type") == "array" and (prop.get("items") or {}).get("type") == "object":
+            return name, int(prop.get("maxItems") or 5)
+    return None
+
+
+def _item_index(field: str, lf: str) -> int | None:
+    m = re.match(rf"^{re.escape(lf)}(?:\.|\[)(\d+)", field or "")
+    return int(m.group(1)) if m else None
+
+
+def validate_list_items(sub: dict, lf: str, tools: LinkupTools) -> list[str]:
+    """Each item needs item-level citations, and at least one from a non-aggregator source."""
+    data = sub.get("data") or {}
+    items = data.get(lf) if isinstance(data, dict) else None
+    if sub.get("unanswerable") or not isinstance(items, list):
+        return []
+    per_item: dict[int, list[str]] = {}
+    for c in sub.get("citations") or []:
+        i = _item_index(c.get("field", ""), lf)
+        if i is None:
+            continue
+        ev = tools.get(c["id"]) if c.get("id") else None
+        per_item.setdefault(i, []).append(ev.url if ev else c.get("url", ""))
+    errors = []
+    no_cite = [i for i in range(len(items)) if i not in per_item]
+    agg_only = [i for i in range(len(items)) if i in per_item and all(is_aggregator(u) for u in per_item[i])]
+    if no_cite:
+        errors.append(f"List items {no_cite} have no item-level citation (cite e.g. '{lf}.{no_cite[0]}.<field>').")
+    if agg_only:
+        errors.append(f"List items {agg_only} are cited only to aggregator/listing pages. Verify each with its own "
+                      f"search or fetch (official page, announcement, dedicated article), or drop the item.")
+    return errors
 
 
 def _tools(cfg: EffortConfig, output_schema: dict | None) -> list[dict]:
@@ -267,10 +329,13 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
 
 def _run_single(query: str, effort: str, output_schema: dict | None, client: anthropic.Anthropic,
                 tools_factory=None, cost_cap: float | None = None, reader: bool | None = None,
-                coverage: bool | None = None) -> dict:
+                coverage: bool | None = None, list_mode: bool = False) -> dict:
     cfg = EFFORTS[effort]
+    lst = list_field(output_schema) if list_mode else None
+    if lst:
+        cfg = EffortConfig(**{**cfg.__dict__, **LIST_BUDGET[effort]})
     use_reader = cfg.reader if reader is None else reader
-    use_coverage = (cfg.coverage if coverage is None else coverage) and use_reader  # tags come from the reader
+    use_coverage = (cfg.coverage if coverage is None else coverage) and use_reader and not lst  # per-field is wrong for lists
     fields = schema_fields(output_schema)
     cap = COST_CAP[effort] if cost_cap is None else cost_cap
     soft_t, hard_t = SOFT_TIMEOUT_S[effort], SOFT_TIMEOUT_S[effort] * HARD_TIMEOUT_FACTOR
@@ -293,6 +358,9 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
     system = SYSTEM.format(today=date.today().isoformat(), verify=VERIFY if cfg.verify else "",
                            effort=effort, budget=budget,
                            reader_note=READER_NOTE.format(raw=raw_note) if use_reader else "")
+    if lst:
+        system += LIST_NOTE.format(field=lst[0], n=lst[1], n2=2 * lst[1])
+    max_repairs = LIST_REPAIRS if lst else MAX_REPAIRS
     user = f"Research task:\n{query}"
     if output_schema:
         user += f"\n\nReturn `data` matching this JSON Schema:\n{json.dumps(output_schema, indent=2)}"
@@ -313,7 +381,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
     coverage_log: list[dict] = []
     pending_note: str | None = None  # coverage note from the previous round, merged into one harness note
 
-    for turn in range(cfg.max_turns + MAX_REPAIRS + 1):
+    for turn in range(cfg.max_turns + max_repairs + 1):
         if turn >= cfg.max_turns and repairs == 0:
             break  # out of turns and no submission is being repaired
         elapsed = sum(turn_latency)
@@ -409,8 +477,10 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
         if submits:
             sub = submits[-1].input
             errs, warns = validate_submission(sub, output_schema, lt)
+            if lst:
+                errs += validate_list_items(sub, lst[0], lt)
             events.append({"turn": turn, "tool": "submit_answer", "errors": errs, "warnings": warns})
-            if not errs or repairs >= MAX_REPAIRS:
+            if not errs or repairs >= max_repairs or safety["hard_fired"]:
                 final, stop = sub, "submitted" if not errs else "submitted_with_errors"
                 warnings += warns + [f"unresolved: {e}" for e in errs]
                 break
@@ -418,6 +488,11 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             tool_results.append({"type": "tool_result", "tool_use_id": submits[-1].id, "is_error": True,
                                  "content": "Answer rejected:\n- " + "\n- ".join(errs) + "\nFix these and call submit_answer again."})
         messages.append({"role": "user", "content": tool_results})
+        if lst and not submits:
+            primary = {e.url for e in lt.evidence.values() if not is_aggregator(e.url)}
+            pending_note = (f"List progress: {lt.n_search} searches and {lt.n_fetch} fetches used; evidence from "
+                            f"{len(primary)} non-aggregator pages so far for up to {lst[1]} items. Verify each "
+                            f"candidate on its own source before submitting.")
         if use_coverage:
             cov = lt.field_coverage(fields)
             missing = [f for f, ids in cov.items() if not ids]
@@ -453,7 +528,7 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
             "real_spend_usd": {"llm": round(llm_real_cost, 6), "reader": reader_real, "linkup": lt.real_cost_usd},
             "warnings": warnings,
             "safety": dict(safety, overshoot_usd=round(max(0.0, total - cap), 6)),
-            "features": {"reader": use_reader, "coverage": use_coverage},
+            "features": {"reader": use_reader, "coverage": use_coverage, "list_mode": bool(lst)},
             "reader_calls": lt.reader_calls, "coverage": coverage_log,
             "evidence": {e.id: {"kind": e.kind, "url": e.url, "fields": e.fields} for e in lt.evidence.values()},
         },
@@ -463,17 +538,17 @@ def _run_single(query: str, effort: str, output_schema: dict | None, client: ant
 def run_agent(query: str, effort: str = "medium", output_schema: dict | None = None,
               input_data: list[dict] | None = None, max_parallel_rows: int = 4,
               client: anthropic.Anthropic | None = None, tools_factory=None, cost_cap: float | None = None,
-              reader: bool | None = None, coverage: bool | None = None) -> dict:
+              reader: bool | None = None, coverage: bool | None = None, list_mode: bool = False) -> dict:
     if effort not in EFFORTS:
         raise ValueError(f"effort must be one of {list(EFFORTS)}")
     client = client or anthropic.Anthropic()
     if not input_data:
-        return _run_single(query, effort, output_schema, client, tools_factory, cost_cap, reader, coverage)
+        return _run_single(query, effort, output_schema, client, tools_factory, cost_cap, reader, coverage, list_mode)
 
     # input.data: research each row independently (in parallel), then merge.
     def one(row):
         q = f"{query}\n\nRow to research/enrich (use these values to identify the entity):\n{json.dumps(row)}"
-        return _run_single(q, effort, output_schema, client, tools_factory, cost_cap, reader, coverage)  # cap per row
+        return _run_single(q, effort, output_schema, client, tools_factory, cost_cap, reader, coverage, list_mode)  # cap per row
 
     t0 = time.monotonic()
     with ThreadPoolExecutor(max_workers=max_parallel_rows) as ex:

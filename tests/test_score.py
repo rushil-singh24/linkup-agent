@@ -160,3 +160,11 @@ def test_item_excerpt_finds_items_deep_in_listing_pages():
     ex = score.item_excerpt(page, needles)
     assert "$20M Series A in March 2026" in ex and len(ex) <= 2500 and ex.startswith("menu")
     assert score.item_excerpt("no match here " * 300, ["Zzz"]).startswith("no match")
+
+
+def test_crashed_run_on_trap_is_missing_not_declined(monkeypatch):
+    monkeypatch.setattr(score, "judge_json", StubJudge("incorrect"))
+    t = _task("abstain", {"x": {"value": None}})
+    s = score_task(t, {"data": None, "answer": "", "unanswerable": False}, support=False)
+    assert s["fields"]["x"]["label"] == "missing" and not s["task_correct"] and not s["hallucinated"]
+    assert score_task(t, {"data": {"x": None}, "answer": "Not public."}, support=False)["task_correct"]

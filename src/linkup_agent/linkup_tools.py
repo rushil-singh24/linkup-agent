@@ -30,6 +30,18 @@ SEARCH_COST = {"fast": 0.005, "standard": 0.005, "deep": 0.05}
 FETCH_COST = {False: 0.001, True: 0.005}
 
 
+# Listing/aggregator pages: fine for discovering candidates, weak as the only source for a list item
+# (they mix rows, paginate, and drift). Used by list mode; matches the diagnosis in docs/listbuild_diagnosis.md.
+AGGREGATOR_RE = re.compile(
+    r"[?&]page=|/page/\d|/directory|/stage/|/all\?|/tag/|/tags/|/category/|/categories/|/topics?/|/lists?/|"
+    r"/top-\d|/best-|ranking|/funding/|crunchbase\.com|tracxn\.com|dealroom\.co|cbinsights\.com|pitchbook\.com|"
+    r"startup-guide|sesamers\.com|midu\.si|f6s\.com|seedtable\.com|growjo\.com|/companies\?|/search\?", re.I)
+
+
+def is_aggregator(url: str) -> bool:
+    return bool(AGGREGATOR_RE.search(url or ""))
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip().lower()
 

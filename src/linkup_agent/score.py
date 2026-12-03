@@ -378,7 +378,10 @@ def score_task(task: dict, rec: dict, provider: str = "claude", support: bool = 
     for lk, f, kf, row, value in units:
         label, how = None, None
         if row is None and not force_judge:
-            if kt == "abstain" and (is_blank(value) or (rec.get("unanswerable") and is_blank(value))):
+            produced = bool((rec.get("answer") or "").strip()) or isinstance(rec.get("data"), dict) or bool(rec.get("unanswerable"))
+            if kt == "abstain" and not produced:  # crashed/empty run: no answer at all is not a decline
+                label, how = "missing", "deterministic:no_output"
+            elif kt == "abstain" and is_blank(value):
                 label, how = "correct", "deterministic:declined"
             elif kt != "abstain":
                 d = det_field(value, kf)

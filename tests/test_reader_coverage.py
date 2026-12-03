@@ -103,7 +103,7 @@ def test_coverage_note_names_missing_fields_and_reader_cost_counted():
     assert not any(isinstance(m, dict) and m.get("role") == "system" for m in second)  # never a trailing system msg
     assert second[-1]["role"] == "user" and second[-1]["content"][0]["type"] == "tool_result"  # note after results
     t = r["trace"]
-    assert t["features"] == {"reader": True, "coverage": True}
+    assert t["features"] == {"reader": True, "coverage": True, "list_mode": False}
     assert t["cost_usd"]["reader"] > 0 and t["coverage"][0]["missing"] == ["hq"]
     assert t["evidence"]["E1"]["fields"] == ["ceo"]
 
@@ -112,5 +112,5 @@ def test_flags_turn_reader_and_coverage_off():
     script = [[{"type": "tool_use", "id": "f1", "name": "linkup_fetch", "input": {"url": "https://a.com"}}]]
     c = ReaderClient(script, [])
     r = run_agent("q", "medium", SCHEMA, client=c, tools_factory=tools_factory, reader=False)
-    assert r["trace"]["features"] == {"reader": False, "coverage": False}
+    assert r["trace"]["features"] == {"reader": False, "coverage": False, "list_mode": False}
     assert c.reader_requests == [] and "P1" in r["trace"]["evidence"]

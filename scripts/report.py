@@ -122,7 +122,11 @@ for eff in ("low", "medium", "high"):
 for x, y in [("exa-low", "exa-low-rep2"), ("exa-medium", "exa-medium-rep2"),
              ("linkup-medium", "linkup-medium-nocoverage"), ("linkup-medium", "linkup-medium-noreader"),
              ("linkup-medium", "closedbook"),
-             ("linkup-low-traps2", "exa-low-traps2"), ("linkup-medium-traps2", "exa-medium-traps2")]:
+             ("linkup-low-traps2", "exa-low-traps2"), ("linkup-medium-traps2", "exa-medium-traps2"),
+             ("linkup-medium-v2", "exa-medium"), ("linkup-medium-v2", "linkup-medium"),
+             ("linkup-medium-listmode", "exa-medium"), ("linkup-medium-listmode", "linkup-medium"),
+             ("linkup-medium-listmode-lists2", "exa-medium-lists2"),
+             ("linkup-medium-listmode-lists2", "linkup-medium-v2-lists2")]:
     if x in M and y in M:
         pairs[f"{x} vs {y}"] = paired(x, y)
 lines += ["", "| pair | n | win / tie / loss | mean diff (95% CI) |", "|---|---|---|---|"]

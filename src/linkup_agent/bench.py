@@ -70,6 +70,15 @@ ARMS = {a.name: a for a in [
     Arm("exa-low-traps2", "exa", "low", tag="", tasks_file="tasks_traps2.jsonl"),
     Arm("linkup-medium-traps2", "linkup", "medium", tasks_file="tasks_traps2.jsonl"),
     Arm("exa-medium-traps2", "exa", "medium", tag="", tasks_file="tasks_traps2.jsonl"),
+    # v2 harness: harness notes inside the user turn (fixes the empty-message bug). Fresh namespace.
+    Arm("linkup-medium-v2", "linkup", "medium"),
+    # list mode (discover -> verify per item, enforced at submit) on the original list tasks
+    Arm("linkup-medium-listmode", "linkup", "medium", subset=["l01", "l02", "l03", "l04", "l05"],
+        kwargs={"list_mode": True}),
+    # second list set, written after the diagnosis: v2 without list mode, v2 with list mode, and Exa
+    Arm("linkup-medium-v2-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl"),
+    Arm("linkup-medium-listmode-lists2", "linkup", "medium", tasks_file="tasks_lists2.jsonl", kwargs={"list_mode": True}),
+    Arm("exa-medium-lists2", "exa", "medium", tag="", tasks_file="tasks_lists2.jsonl"),
 ]}
 
 
