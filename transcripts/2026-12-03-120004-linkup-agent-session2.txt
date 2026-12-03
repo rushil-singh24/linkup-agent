@@ -1,0 +1,160 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.334
+           Sonnet 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/linkup-agent
+
+
+❯ look at results/report.md, docs/listbuild_diagnosis.md,                       
+  results/judge_validation/, and git log to get caught up on our results. write 
+  the readme with the findings and conclusions from the repo and git history,   
+  follow these steps: 1. Repo — a GitHub repo shared with us, containing the    
+  harness, the eval runner, raw results with traces, and a README that gets     
+  someone from clone to first result in 5 minutes.                              
+          2. Results table and your interpretation of the results — why we win, 
+  why we lose, and what Linkup should build. (Should be in the README.)         
+      . more specifically, include a map in the repo of how the agent works,    
+  the benchmarking, the main results table with each category, and              
+  interpretation as to where linkup wins, where it ties, and where it loses as  
+  discovered (label every disagreement as retrieval, reading, reasoning or      
+  harness, where Linkup's index beats or trails Exa's, and                      
+          the one most significant harness change). include a writeup on my     
+  recommendation for linkup to close the list-building gap based on all the     
+  list tasks and include the limitations of small samples, claude judging its   
+  own agents, and cost cap for each api, as well as being limited on anthropic  
+  credits for the llm testing. include next steps about how we would proceed    
+  with more time, including larger samples, human validation, changing the      
+  llms, and comparing results at the same cost not only the same effort.        
+  structure the readme to be parsable and scannable with embedded links to the  
+  code references/details. use v3 as the main linkup row with the original      
+  alongside and link to a transcripts/ folder.                                  
+
+⏺ I'll start by reading the repo's results and history.
+
+  Read 2 files, ran 6 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ I'm reading the scores to rebuild the Linkup-vs-Exa disagreement list, so
+  every disagreement gets a cause label in the README. After that I'll check
+  what the v2 and v3 harness changes were.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Quickstart checks out: report.py reproduces results/report.md byte-for-byte
+  and 90 tests pass. One more check: whether Linkup's n01 miss (Rust 1.100.1)
+  was retrieval or reading.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Writing the README now. I've collected the numbers, the cause labels and the
+  code line anchors. I also moved the session transcript into transcripts/ (no
+  secrets found in it).
+
+⏺ Write(README.md)
+  ⎿  Wrote 362 lines to README.md
+      1 # Linkup Agent vs Exa Agent: a research agent on Linkup `/search`
+         + `/fetch`, and a benchmark against Exa
+      2 
+      3 An open-source research agent whose **only web tools are Linkup `
+        /search` and `/fetch`**, an eval runner that scores it against **
+        Exa Agent** at matched effort, and the raw results with full trac
+        es.
+      4 
+      5 **Contents:** [5-minute start](#5-minute-start) · [TL;DR](#tldr)
+        · [Map](#map-how-it-works) · [Results table](#results-table) · [I
+     … +358 lines (~33 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Three Exa accounts, and the ledger matches the figures I used. A few lines in
+  the README rest on weaker evidence than I stated, so I'm tightening them.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ My pytest run appended test entries to the real spend ledger. I'm reverting
+  that so the committed ledger stays clean.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I wrote README.md at the repo root and moved the session transcript into
+  transcripts/. Nothing is committed yet.
+
+  I checked the quickstart: scripts/report.py reproduces results/report.md
+  byte-for-byte, and the 90 tests pass offline. Running the tests appended 12
+  lines to results/anthropic_spend.jsonl. I reverted that, so the ledger is
+  unchanged.
+
+  The README is built from results/report.md, docs/listbuild_diagnosis.md,
+  results/judge_validation/, and the scores and traces. It contains:
+  - 5-minute start, then a TL;DR table.
+  - Agent and benchmark maps, as ASCII diagrams with line-anchored code links.
+  - Results table with Linkup medium v3 as the main row and the original run
+    alongside it, by category, with paired win/tie/loss. It also has the
+    combined 13-task list table and the ablation.
+  - Every disagreement labeled retrieval, reading, reasoning or harness, plus a
+    section on where Linkup's index beats or trails Exa's.
+  - The one harness change worth the most: the Haiku reader plus coverage
+    steering.
+  - List-building recommendation, limitations and next steps, including the cost
+    caps for each API and the Anthropic credit limit.
+
+  Judgment calls to check before you submit:
+  - Accuracy is a tie. The README says so. The only gap whose CI excludes zero
+    is hallucination on the second trap set at medium (+0.058 to +0.346). It
+    also says my "target-win" tasks (EU registries and primary-filing finance)
+    produced no Linkup advantage.
+  - The v3 rows are my computation. report.py doesn't output the v3 vs Exa
+    medium pair, so I computed it from the score files: 8 / 49 / 7. v3 also ran
+    about 4 hours after Exa, so it wasn't a same-time pair, and the README says
+    that.
+  - Some labels are inferred. I traced Rust (n01), Annecy (28), ElevenLabs (n21)
+    and the two harness crashes. For l04 the cause is inferred, and I marked it
+    that way. I wrote the cause list myself; the repo only had an earlier chat
+    summary of it.
+  - Two numbers aren't backed by a committed file. The key-errata sensitivity
+    figures (94.8% vs 93.4%, 93.8% vs 92.2%) came from the earlier session, and
+    the README says so.
+  - Two things I changed beyond the README. The earlier ledger-based note about
+    about $67 of Linkup balance is replaced with "unlimited per the assignment".
+    I also named a different "one harness change" than list mode: the reader
+    plus coverage. It's the only change with a controlled ablation, and list
+    mode is unproven at n=13.
+
+  The transcript is 1.9 MB, and I found none of your .env values in it. Run
+  scripts/check_secrets.sh before pushing anyway.
+
+✻ Cogitated for 4m 40s · done 11:39 AM
+
+※ recap: I wrote the README for your Linkup vs Exa take-home, with the results table, labeled disagreements, list-building recommendation and limitations. I also moved the session transcript into transcripts/. Next is for you to review the README, run scripts/check_secrets.sh, then commit and push. (turn off recaps in /config)
+
+❯ make sure all the .jsonl session files from                                   
+  ~/.claude/projects/-Users-rushil-singh-linkup-agent/ are in transcripts/ as   
+  well as the transcript called 2026-12-03-112758-linkup-takehome-session.txt.  
+  make sure no secrets or unnecessary content is being committed. commit all    
+  that to github and the readme you wrote                                       
+
+  Pushed to main, listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+⏺ I committed the README and both transcripts to main and pushed them (d5a2191).
+
+  - Transcripts: ~/.claude/projects/-Users-rushil-singh-linkup-agent/ held only
+    one session file, so that's the one I copied. It's
+    transcripts/05707885-….jsonl, next to
+    2026-12-03-112758-linkup-takehome-session.txt.
+  - Secrets: scripts/check_secrets.sh reported clean. I also searched both
+    transcripts for every value in .env and for common key patterns (sk-ant-,
+    AIza, ghp_, generic api_key=/token=). There were no hits.
+  - Not committed: the commit contains only the README and the two transcript
+    files. .env, .venv, .gstack, __pycache__ and .pytest_cache are all ignored,
+    and I reverted the stray ledger change from my test run.
+  - Stale snapshot: the .jsonl was copied while this session was still running,
+    so it ends at that point. It won't include this last exchange or anything
+    after it.
+  - Personal details: the transcripts contain your email and local paths, since
+    they're unedited as the assignment asks. If you'd rather not publish those,
+    tell me and I'll rewrite the commit.
+  - Cache already tracked: results/cache/ (about 5,200 tracked files, 28 MB) was
+    committed in earlier commits. I left it alone, since removing it would mean
+    rewriting history and it passed the secrets check. I can untrack it going
+    forward if you want.
+
+✻ Baked for 19s · done 11:50 AM
+
+※ recap: Goal: deliver the Linkup take-home, a research agent benchmarked against Exa with a README of findings. The README and both session transcripts are now pushed to main (d5a2191), so the next action is for you to review it and tell me whether to untrack results/cache. (turn off recaps in /config)
