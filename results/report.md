@@ -26,25 +26,26 @@
 | linkup-medium-listmode-v3-lists2 | 8 | 72% (52%-90%) | 50% | - | - (n=0) | 100% | - (n=0) | 14.9 / 19.7 | $0.0762 | $0.1525 |
 | linkup-medium-listverify | 5 | 81% (67%-96%) | 60% | - | - (n=0) | 100% | - (n=0) | 11.8 / 17.9 | $0.0627 | $0.1045 |
 | linkup-medium-listverify-lists2 | 8 | 61% (41%-80%) | 38% | - | - (n=0) | 100% | - (n=0) | 14.8 / 19.7 | $0.0718 | $0.1914 |
+| linkup-medium-floor | 20 | 97% (91%-100%) | 95% | 100% | 0% (n=2) | 100% | 97% (n=29) | 9.1 / 14.3 | $0.0648 | $0.0682 |
 
 | pair | n | win / tie / loss | mean diff (95% CI) |
 |---|---|---|---|
-| linkup-low vs exa-low | 64 | 4 / 58 / 2 | 0.036 (-0.023 to 0.102) |
-| linkup-medium vs exa-medium | 64 | 8 / 50 / 6 | 0.029 (-0.065 to 0.122) |
+| linkup-low vs exa-low | 64 | 4 / 58 / 2 | 0.036 (-0.022 to 0.102) |
+| linkup-medium vs exa-medium | 64 | 8 / 50 / 6 | 0.029 (-0.065 to 0.123) |
 | linkup-high vs exa-high | 20 | 0 / 18 / 2 | -0.020 (-0.050 to 0.000) |
 | exa-low vs exa-low-rep2 | 64 | 2 / 60 / 2 | 0.025 (-0.009 to 0.075) |
-| exa-medium vs exa-medium-rep2 | 33 | 2 / 30 / 1 | 0.007 (-0.079 to 0.083) |
+| exa-medium vs exa-medium-rep2 | 33 | 2 / 30 / 1 | 0.007 (-0.079 to 0.087) |
 | linkup-medium vs linkup-medium-nocoverage | 64 | 1 / 60 / 3 | -0.021 (-0.078 to 0.031) |
 | linkup-medium vs linkup-medium-noreader | 64 | 0 / 61 / 3 | -0.037 (-0.084 to 0.000) |
-| linkup-medium vs closedbook | 64 | 35 / 28 / 1 | 0.412 (0.298 to 0.530) |
-| linkup-low-traps2 vs exa-low-traps2 | 27 | 3 / 24 / 0 | 0.111 (0.000 to 0.259) |
+| linkup-medium vs closedbook | 64 | 35 / 28 / 1 | 0.412 (0.296 to 0.526) |
+| linkup-low-traps2 vs exa-low-traps2 | 27 | 3 / 24 / 0 | 0.111 (0.000 to 0.222) |
 | linkup-medium-traps2 vs exa-medium-traps2 | 26 | 6 / 20 / 0 | 0.192 (0.058 to 0.346) |
-| linkup-medium-v2 vs exa-medium | 62 | 7 / 51 / 4 | 0.054 (-0.017 to 0.125) |
-| linkup-medium-v2 vs linkup-medium | 62 | 3 / 57 / 2 | 0.024 (-0.032 to 0.089) |
-| linkup-medium-listmode vs exa-medium | 5 | 1 / 2 / 2 | -0.213 (-0.520 to 0.080) |
+| linkup-medium-v2 vs exa-medium | 62 | 7 / 51 / 4 | 0.054 (-0.018 to 0.132) |
+| linkup-medium-v2 vs linkup-medium | 62 | 3 / 57 / 2 | 0.024 (-0.040 to 0.089) |
+| linkup-medium-listmode vs exa-medium | 5 | 1 / 2 / 2 | -0.213 (-0.507 to 0.080) |
 | linkup-medium-listmode vs linkup-medium | 5 | 2 / 2 / 1 | 0.013 (-0.160 to 0.160) |
-| linkup-medium-listmode-lists2 vs exa-medium-lists2 | 8 | 2 / 3 / 3 | 0.012 (-0.175 to 0.212) |
-| linkup-medium-listmode-lists2 vs linkup-medium-v2-lists2 | 8 | 1 / 2 / 5 | -0.106 (-0.250 to 0.069) |
+| linkup-medium-listmode-lists2 vs exa-medium-lists2 | 8 | 2 / 3 / 3 | 0.012 (-0.175 to 0.225) |
+| linkup-medium-listmode-lists2 vs linkup-medium-v2-lists2 | 8 | 1 / 2 / 5 | -0.106 (-0.238 to 0.069) |
 
 | arm | company | control_answerable | enrichment | finance | fresh | listbuild | longtail | people | unanswerable |
 |---|---|---|---|---|---|---|---|---|---|
@@ -74,3 +75,4 @@
 | linkup-medium-listmode-v3-lists2 | - | - | - | - | - | 72% | - | - | - |
 | linkup-medium-listverify | - | - | - | - | - | 81% | - | - | - |
 | linkup-medium-listverify-lists2 | - | - | - | - | - | 61% | - | - | - |
+| linkup-medium-floor | 100% | - | - | 100% | 100% | 70% | 100% | 100% | 100% |
