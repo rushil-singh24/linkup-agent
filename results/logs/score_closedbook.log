@@ -1,0 +1,65 @@
+[score closedbook]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score closedbook]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score closedbook]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score closedbook]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score closedbook]    6 0.5 {'employees': 'partial'}
+[score closedbook]    5 0.0 {'total_funding': 'incorrect', 'latest_round': 'incorrect'}
+[score closedbook]    2 0.0 {'amount_usd': 'incorrect', 'date': 'incorrect'}
+[score closedbook]    8 1.0 {'product': 'correct', 'hq_city': 'correct'}
+[score closedbook]    9 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score closedbook]   10 0.0 {'quarter': 'incorrect', 'revenue_usd': 'incorrect'}
+[score closedbook]   12 0.0 {'range': 'incorrect', 'decided_on': 'incorrect'}
+[score closedbook]   11 0.5 {'driver': 'incorrect', 'season': 'correct'}
+[score closedbook]   17 1.0 {'name': 'correct'}
+[score closedbook]   13 0.0 {'model': 'incorrect', 'release_date': 'incorrect'}
+[score closedbook]   19 1.0 {'name': 'correct', 'since': 'correct'}
+[score closedbook]   16 0.0 {'name': 'incorrect'}
+[score closedbook]   14 0.0 {'target': 'incorrect', 'price': 'incorrect', 'announced': 'incorrect'}
+[score closedbook]   22 0.5 {'year': 'correct', 'deliveries': 'incorrect'}
+[score closedbook]   15 0.5 {'name': 'correct', 'previous_employer': 'incorrect'}
+[score closedbook]   18 1.0 {'name': 'correct', 'education': 'correct'}
+[score closedbook]   20 0.0 {'fiscal_year': 'incorrect', 'net_sales_usd': 'incorrect'}
+[score closedbook]   21 0.0 {'fiscal_year': 'incorrect', 'operating_margin_pct': 'incorrect'}
+[score closedbook]   25 0.0 {'address': 'missing', 'siren': 'missing'}
+[score closedbook]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[score closedbook]   29 1.0 {'codename': 'correct'}
+[score closedbook]   23 0.0 {'quarter': 'incorrect', 'capex_usd': 'incorrect'}
+[score closedbook]   30 1.0 {'headcount': 'correct'}
+[score closedbook]   24 0.0 {'amount_usd': 'incorrect', 'declared': 'incorrect'}
+[score closedbook]   26 0.0 {'address': 'incorrect'}
+[score closedbook]   28 0.5 {'population': 'incorrect', 'year': 'correct'}
+[score closedbook]  n01 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score closedbook]  n06 1.0 {'name': 'correct', 'since': 'correct'}
+[score closedbook]  n03 0.0 {'rate_pct': 'incorrect', 'effective_date': 'incorrect'}
+[score closedbook]  n09 1.0 {'year': 'correct', 'founders': 'correct'}
+[score closedbook]  n02 0.0 {'version_line': 'incorrect', 'codename': 'incorrect'}
+[score closedbook]  n07 0.5 {'siren': 'correct', 'address': 'incorrect'}
+[score closedbook]  n08 0.5 {'register_number': 'missing', 'court': 'correct'}
+[score closedbook]  n10 1.0 {'partita_iva': 'correct'}
+[score closedbook]  n05 0.0 {'winner': 'missing', 'club': 'missing'}
+[score closedbook]  n04 0.0 {'month': 'incorrect', 'rate_pct': 'incorrect'}
+[score closedbook]  n11 0.5 {'kvk_number': 'missing', 'city': 'correct'}
+[score closedbook]  n13 0.5 {'fiscal_year_end': 'correct', 'revenue_usd': 'missing'}
+[score closedbook]  n15 1.0 {'net_sales_eur': 'correct'}
+[score closedbook]  n16 0.0 {'capex_range_usd': 'missing'}
+[score closedbook]  n14 0.0 {'net_sales_usd': 'missing'}
+[score closedbook]  n19 1.0 {'name': 'correct', 'since': 'correct'}
+[score closedbook]  n12 0.75 {'population': 'partial', 'year': 'correct'}
+[score closedbook]  n22 1.0 {'hq_city': 'correct', 'founders': 'correct'}
+[score closedbook]  n20 1.0 {'name': 'correct', 'previous_role': 'correct'}
+[score closedbook]  n24 1.0 {'revenue_eur': 'correct'}
+[score closedbook]  n23 1.0 {'name': 'correct'}
+[score closedbook]  n25 1.0 {'gpu_count': 'correct'}
+[score closedbook]  n26 1.0 {'revenue_usd': 'correct'}
+[score closedbook]  n27 1.0 {'channel_name': 'correct'}
+[score closedbook]  n18 0.0 {'name': 'incorrect'}
+[score closedbook]  n17 0.0 {'amount_usd': 'incorrect', 'declared': 'incorrect'}
+[score closedbook]  l01 0.0 0
+[score closedbook]  l02 1.0 5
+[score closedbook]  l04 0.0 0
+[score closedbook]  n21 0.0 {'amount_usd': 'incorrect', 'date': 'incorrect', 'lead_investor': 'incorrect'}
+[score closedbook]  l03 0.6667 2
+[score closedbook]  l05 1.0 5
+[score closedbook]  n29 1.0 {'rows.0.founded_year': 'correct', 'rows.0.hq_country': 'correct', 'rows.1.founded_year': 'correct', 'rows.1.hq_country': 'correct', 'rows.2.founded_year': 'correct', 'rows.2.hq_country': 'correct', 'rows.3.founded_year': 'correct', 'rows.3.hq_country': 'correct', 'rows.4.founded_year': 'correct', 'rows.4.hq_country': 'correct'}
+[score closedbook]  n28 0.85 {'rows.0.ceo': 'incorrect', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'partial', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/closedbook/scores_claude.jsonl

@@ -1,0 +1,74 @@
+[score exa-low-rep2]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-low-rep2]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score exa-low-rep2]    5 1.0 {'total_funding': 'correct', 'latest_round': 'correct'}
+[score exa-low-rep2]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-low-rep2]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-low-rep2]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-low-rep2]    2 1.0 {'amount_usd': 'correct', 'date': 'correct'}
+[score exa-low-rep2]   11 1.0 {'driver': 'correct', 'season': 'correct'}
+[score exa-low-rep2]   10 1.0 {'quarter': 'correct', 'revenue_usd': 'correct'}
+[score exa-low-rep2]   13 1.0 {'model': 'correct', 'release_date': 'correct'}
+[score exa-low-rep2]    6 0.0 {'employees': 'incorrect'}
+[score exa-low-rep2]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[score exa-low-rep2]   16 1.0 {'name': 'correct'}
+[score exa-low-rep2]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[score exa-low-rep2]   14 0.0 {'target': 'incorrect', 'price': 'incorrect', 'announced': 'incorrect'}
+Traceback (most recent call last):
+  File "/Users/rushil.singh/linkup-agent/scripts/run_bench.py", line 44, in <module>
+    print(score_arm(name, a.provider, ids, a.concurrency, support=not a.no_support))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/bench.py", line 304, in score_arm
+    list(ex.map(one, rows))
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/bench.py", line 293, in one
+    s = score_task(tasks[r["task_id"]], r["record"], provider=provider, support=support)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/score.py", line 380, in score_task
+    res = [judge_support(provider, task["task"], f, value, u) for u in _cites_for(rec, f)[:max_support_urls]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/score.py", line 290, in judge_support
+    parsed, meta = judge_json(provider, SUPPORT_SYSTEM, prompt, SUPPORT_SCHEMA)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/judge.py", line 228, in judge_json
+    return claude_json(system, prompt, schema)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/judge.py", line 220, in claude_json
+    value, meta = cache.cached_call("judge_claude", kwargs, call)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/cache.py", line 95, in cached_call
+    hit = get(kind, payload)
+          ^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/cache.py", line 76, in get
+    return json.load(f)
+           ^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+                 ^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/gzip.py", line 338, in read
+    return self._buffer.read(size)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/_compression.py", line 118, in readall
+    while data := self.read(sys.maxsize):
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/gzip.py", line 544, in read
+    if not self._read_gzip_header():
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/gzip.py", line 513, in _read_gzip_header
+    last_mtime = _read_gzip_header(self._fp)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/gzip.py", line 473, in _read_gzip_header
+    raise BadGzipFile('Not a gzipped file (%r)' % magic)
+gzip.BadGzipFile: Not a gzipped file (b'\x84#')

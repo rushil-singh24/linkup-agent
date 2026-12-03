@@ -1,0 +1,45 @@
+[score linkup-medium]   17 1.0 {'name': 'correct'}
+[score linkup-medium]    8 1.0 {'product': 'correct', 'hq_city': 'correct'}
+[score linkup-medium]   22 1.0 {'year': 'correct', 'deliveries': 'correct'}
+[score linkup-medium]   16 1.0 {'name': 'correct'}
+[score linkup-medium]   23 0.0 {'quarter': 'missing', 'capex_usd': 'missing'}
+[score linkup-medium]   24 1.0 {'amount_usd': 'correct', 'declared': 'correct'}
+[score linkup-medium]   25 1.0 {'address': 'correct', 'siren': 'correct'}
+[score linkup-medium]   26 1.0 {'address': 'correct'}
+[score linkup-medium]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[score linkup-medium]   28 1.0 {'population': 'correct', 'year': 'correct'}
+[score linkup-medium]  n01 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score linkup-medium]   30 1.0 {'headcount': 'correct'}
+[score linkup-medium]  n02 1.0 {'version_line': 'correct', 'codename': 'correct'}
+[score linkup-medium]  n03 1.0 {'rate_pct': 'correct', 'effective_date': 'correct'}
+[score linkup-medium]   18 1.0 {'name': 'correct', 'education': 'correct'}
+[score linkup-medium]   19 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium]  n06 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium]  n08 1.0 {'register_number': 'correct', 'court': 'correct'}
+[score linkup-medium]  n09 1.0 {'year': 'correct', 'founders': 'correct'}
+[score linkup-medium]  n10 1.0 {'partita_iva': 'correct'}
+[score linkup-medium]  n11 1.0 {'kvk_number': 'correct', 'city': 'correct'}
+[score linkup-medium]   21 1.0 {'fiscal_year': 'correct', 'operating_margin_pct': 'correct'}
+[score linkup-medium]  n15 1.0 {'net_sales_eur': 'correct'}
+[score linkup-medium]  n14 1.0 {'net_sales_usd': 'correct'}
+[score linkup-medium]  n04 1.0 {'month': 'correct', 'rate_pct': 'correct'}
+[score linkup-medium]  n16 1.0 {'capex_range_usd': 'correct'}
+[score linkup-medium]  n18 1.0 {'name': 'correct'}
+[score linkup-medium]  n19 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium]  n17 0.5 {'amount_usd': 'correct', 'declared': 'incorrect'}
+[score linkup-medium]  n21 1.0 {'amount_usd': 'correct', 'date': 'correct', 'lead_investor': 'correct'}
+[score linkup-medium]  n22 1.0 {'hq_city': 'correct', 'founders': 'correct'}
+[score linkup-medium]  n23 1.0 {'name': 'correct'}
+[score linkup-medium]  n24 1.0 {'revenue_eur': 'correct'}
+[score linkup-medium]  n25 1.0 {'gpu_count': 'correct'}
+[score linkup-medium]  n26 1.0 {'revenue_usd': 'correct'}
+[score linkup-medium]  n12 1.0 {'population': 'correct', 'year': 'correct'}
+[score linkup-medium]  n27 1.0 {'channel_name': 'correct'}
+[score linkup-medium]  n20 1.0 {'name': 'correct', 'previous_role': 'correct'}
+[score linkup-medium]  l02 1.0 5
+[score linkup-medium]  l01 0.2 1
+[score linkup-medium]  l04 0.8 4
+[score linkup-medium]  l03 0.6667 2
+[score linkup-medium]  n29 1.0 {'rows.0.founded_year': 'correct', 'rows.0.hq_country': 'correct', 'rows.1.founded_year': 'correct', 'rows.1.hq_country': 'correct', 'rows.2.founded_year': 'correct', 'rows.2.hq_country': 'correct', 'rows.3.founded_year': 'correct', 'rows.3.hq_country': 'correct', 'rows.4.founded_year': 'correct', 'rows.4.hq_country': 'correct'}
+[score linkup-medium]  n05 1.0 {'winner': 'correct', 'club': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium/scores_claude.jsonl

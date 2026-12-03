@@ -1,0 +1,132 @@
+[pair linkup-low + exa-low] 64 tasks
+[linkup-low]    1 ok     3.0s $0.0058 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[linkup-low]    3 ok     4.1s $0.0060 {"founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, Andy Konwinski", "year"
+[linkup-low]    2 ok     5.5s $0.0116 {"amount_usd": "3500000000", "date": "2026-09-08"}
+[exa-low]    1 ok     6.2s $0.0250 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-low]    3 ok     5.7s $0.0250 {"year": 2022, "founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, and Andy 
+[linkup-low]    4 ok     3.4s $0.0059 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-low]    5 ok     3.8s $0.0059 {"total_funding": "$357 million", "latest_round": "$250M Series C (May 20, 2026,
+[exa-low]    2 ok    11.8s $0.0250 {"date": "2026-09-08", "amount_usd": "$3.4 billion"}
+[exa-low]    4 ok     5.4s $0.0250 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-low]    6 ok     3.6s $0.0058 {"employees": "250-300"}
+[linkup-low]    7 ok     2.7s $0.0057 {"ceo": "Olivier Pomel", "hq_city": "New York City"}
+[exa-low]    5 ok     9.2s $0.0250 {"latest_round": "$250 million Series C", "total_funding": "$361.4 million"}
+[linkup-low]    8 ok     3.5s $0.0060 {"product": "Web search API for AI agents and LLMs (sourced, real-time results; 
+[exa-low]    6 ok     6.5s $0.0250 {"employees": "Approximately 500 employees"}
+[exa-low]    7 ok     6.0s $0.0250 {"ceo": "Olivier Pomel", "hq_city": "New York City"}
+[exa-low]    9 ok     2.9s $0.0250 {"version": "3.15.2", "release_date": "2026-10-25"}
+[linkup-low]    9 ok     4.5s $0.0061 {"version": "3.15.2", "release_date": "2026-10-25"}
+[linkup-low]   10 ok     3.1s $0.0060 {"quarter": "Q3 FY2027 (quarter ended October 25, 2026)", "revenue_usd": "115800
+[linkup-low]   11 ok     3.6s $0.0060 {"driver": "Kimi Antonelli", "season": "2026"}
+[exa-low]   10 ok     4.2s $0.0250 {"quarter": "Q3 FY2027", "revenue_usd": 115844000000}
+[exa-low]    8 ok    13.2s $0.0250 {"hq_city": "Paris", "product": "A web search API and search infrastructure for 
+[exa-low]   11 ok     5.2s $0.0250 {"driver": "Kimi Antonelli", "season": 2026}
+[linkup-low]   12 ok     3.9s $0.0114 {"range": "3.75% to 4.00%", "decided_on": "2026-09-16"}
+[linkup-low]   13 ok     3.5s $0.0060 {"model": "Claude Fable 5.2 (Claude Mythos 5.2 released alongside it)", "release
+[linkup-low]   14 ok     4.1s $0.0060 {"target": "Braze", "price": "$5.66 billion", "announced": "2026-10-20"}
+[exa-low]   12 ok     3.9s $0.0250 {"range": "3.75% to 4.00%", "decided_on": "2026-10-28"}
+[linkup-low]   15 ok     3.8s $0.0059 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[exa-low]   13 ok     6.7s $0.0250 {"model": "Claude Fable 5.2 and Claude Mythos 5.2", "release_date": "2026-11-09"
+[exa-low]   14 ok     8.4s $0.0250 {"price": "Approximately $5.66 billion in enterprise value", "target": "Braze", 
+[exa-low]   15 ok     5.2s $0.0250 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[linkup-low]   17 ok     3.5s $0.0060 {"name": "Shengjia Zhao"}
+[linkup-low]   18 ok     3.1s $0.0060 {"name": "Arthur Mensch", "education": "École Polytechnique (then master's degre
+[linkup-low]   16 ok     8.0s $0.0171 {"name": null}
+[exa-low]   17 ok     6.1s $0.0250 {"name": "Shengjia Zhao"}
+[exa-low]   16 ok     7.5s $0.0250 {"name": "No publicly listed CTO as of December 3, 2026; Rahul Patil was the las
+[exa-low]   19 ok     3.2s $0.0250 {"name": "Christine Lagarde", "since": "1 November 2019"}
+[linkup-low]   19 ok     4.0s $0.0059 {"name": "Christine Lagarde", "since": "2019-11-01"}
+[exa-low]   18 ok     7.0s $0.0250 {"name": "Arthur Mensch", "education": "École Polytechnique; Télécom Paris; Écol
+[linkup-low]   20 ok     4.0s $0.0114 {"fiscal_year": "2026", "net_sales_usd": 478834000000}
+[linkup-low]   21 ok     3.7s $0.0060 {"fiscal_year": "FY2026", "operating_margin_pct": 46.8}
+[exa-low]   20 ok     3.9s $0.0250 {"fiscal_year": "2026", "net_sales_usd": "$478,834,000,000"}
+[linkup-low]   22 ok     4.5s $0.0062 {"year": "2025", "deliveries": 1636129}
+[exa-low]   22 ok     5.3s $0.0250 {"year": 2025, "deliveries": 1636129}
+[EXA BUDGET WARNING] account exa-1 at $9.38 of $10.00 after this run; rotation will move to the next account when it is full.
+[linkup-low]   23 ok     3.8s $0.0060 {"quarter": "Q3 2026", "capex_usd": "51.4 billion (51,355 million)"}
+[linkup-low]   24 ok     3.0s $0.0059 {"amount_usd": 0.53, "declared": "2026-10-15"}
+[exa-low]   23 ok     4.5s $0.0250 {"quarter": "Q3 2026", "capex_usd": "$51.4 billion"}
+[exa-low]   21 ok    11.4s $0.0250 {"fiscal_year": 2026, "operating_margin_pct": 46.8}
+[linkup-low]   26 ok     2.8s $0.0057 {"address": "Maarweg 165, 50825 Köln, Deutschland"}
+[exa-low]   25 ok     3.2s $0.0250 {"siren": "952 418 325", "address": "15 RUE DES HALLES, 75001 PARIS"}
+[linkup-low]   25 ok     5.1s $0.0115 {"address": "15 rue des Halles, 75001 Paris", "siren": "952418325"}
+[exa-low]   24 ok     7.4s $0.0250 {"declared": "2026-10-15", "amount_usd": 0.53}
+[linkup-low]   27 ok     2.9s $0.0058 {"year": "2002", "founder": "Christophe Vasseur"}
+[exa-low]   26 ok     5.2s $0.0250 {"address": "Maarweg 165, 50825 Köln"}
+[linkup-low]   28 ok     5.2s $0.0059 {"population": "132117", "year": "2023"}
+[exa-low]   27 ok     3.5s $0.0250 {"year": 2002, "founder": "Christophe Vasseur"}
+[linkup-low]   29 ok     4.7s $0.0111 {"codename": null}
+[exa-low]   28 ok     3.9s $0.0250 {"year": 2023, "population": 132117}
+[linkup-low]   30 ok     3.0s $0.0057 {"headcount": null}
+[linkup-low]  n01 ok     3.6s $0.0059 {"version": "1.100.1", "release_date": "2026-11-27"}
+[exa-low]  n01 ok     4.5s $0.0250 {"version": "1.100.1", "release_date": "2026-11-27"}
+[linkup-low]  n02 ok     4.0s $0.0061 {"version_line": "26", "codename": "Lithium"}
+[exa-low]   29 ok    16.8s $0.0250 {"codename": null}
+[exa-low]  n02 ok     9.5s $0.0250 {"codename": "Lithium", "version_line": "26.x"}
+[exa-low]   30 ok    17.0s $0.0250 {"headcount": 0}
+[linkup-low]  n03 ok     4.2s $0.0060 {"rate_pct": "2.50", "effective_date": "2026-09-16"}
+[linkup-low]  n05 ok     3.0s $0.0060 {"winner": "Harry Kane", "club": "Bayern Munich"}
+[linkup-low]  n04 ok     7.5s $0.0130 {"month": "September 2026", "rate_pct": 3.7}
+[exa-low]  n05 ok     3.4s $0.0250 {"club": "FC Bayern", "winner": "Harry Kane"}
+[exa-low]  n03 ok    10.2s $0.0250 {"rate_pct": 2.5, "effective_date": "2026-09-16"}
+[exa-low]  n04 ok     8.0s $0.0250 {"month": "September 2026", "rate_pct": 3.7}
+[linkup-low]  n06 ok     2.7s $0.0059 {"name": "Lip-Bu Tan", "since": "2025-03-18"}
+[linkup-low]  n07 ok     2.5s $0.0060 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[linkup-low]  n08 ok     3.3s $0.0060 {"register_number": "HRB 225439", "court": "Amtsgericht München"}
+[exa-low]  n08 ok     2.8s $0.0250 {"court": "Amtsgericht München", "register_number": "HRB 225439"}
+[exa-low]  n06 ok     4.3s $0.0250 {"name": "Lip-Bu Tan", "since": "March 18, 2025"}
+[exa-low]  n07 ok     6.5s $0.0250 {"siren": "794 598 813", "address": "54 quai Charles Pasqua, 92300 Levallois-Per
+[linkup-low]  n09 ok     4.7s $0.0059 {"year": "2014", "founders": "Óscar Pierre y Sacha Michaud"}
+[linkup-low]  n10 ok     3.8s $0.0059 {"partita_iva": "00591801204"}
+[linkup-low]  n11 ok     3.0s $0.0059 {"kvk_number": "30204462", "city": "Amsterdam"}
+[exa-low]  n09 ok     5.6s $0.0250 {"year": 2015, "founders": "Óscar Pierre y Sacha Michaud"}
+[exa-low]  n11 ok     5.6s $0.0250 {"city": "Amsterdam", "kvk_number": "30204462"}
+[exa-low]  n12 ok     3.4s $0.0250 {"year": 2023, "population": 8705}
+[exa-low]  n10 ok     9.7s $0.0250 {"partita_iva": "00591801204"}
+[linkup-low]  n13 ok     3.3s $0.0060 {"fiscal_year_end": "2026-01-25", "revenue_usd": 215900000000}
+[linkup-low]  n14 ok     2.7s $0.0059 {"net_sales_usd": "716900000000"}
+[linkup-low]  n12 ok    12.5s $0.0076 {"population": 8705, "year": 2023}
+[exa-low]  n13 ok     9.4s $0.0250 {"revenue_usd": 215938000000, "fiscal_year_end": "January 25, 2026"}
+[linkup-low]  n15 ok     3.1s $0.0059 {"net_sales_eur": "32667000000"}
+[exa-low]  n14 ok     7.0s $0.0250 {"net_sales_usd": 716924000000}
+[linkup-low]  n16 ok     3.6s $0.0059 {"capex_range_usd": "$135 billion to $145 billion"}
+[exa-low]  n16 ok     2.8s $0.0250 {"capex_range_usd": "$135 billion–$145 billion"}
+[exa-low]  n15 ok     6.5s $0.0250 {"net_sales_eur": 32667300000}
+[linkup-low]  n17 ok     3.6s $0.0059 {"amount_usd": "0.98", "declared": "2026-12-02"}
+[exa-low]  n17 ok     3.3s $0.0250 {"declared": "2026-12-02", "amount_usd": 0.98}
+[linkup-low]  n18 ok     3.3s $0.0059 {"name": "Brad Floering"}
+[linkup-low]  n19 ok     3.7s $0.0059 {"name": "Brian Niccol", "since": "2024-09-09"}
+[linkup-low]  n20 ok     4.4s $0.0060 {"name": "Elliott Hill", "previous_role": "President, Consumer and Marketplace (
+[exa-low]  n18 ok     6.2s $0.0250 {"name": "Brad Floering"}
+[exa-low]  n19 ok     4.1s $0.0250 {"name": "Brian Niccol", "since": "September 9, 2024"}
+[exa-low]  n20 ok     6.5s $0.0250 {"name": "Elliott Hill", "previous_role": "President, Consumer and Marketplace a
+[linkup-low]  n22 ok     2.5s $0.0059 {"hq_city": "New York City", "founders": "Clément Delangue, Julien Chaumond, Tho
+[linkup-low]  n21 ok     5.0s $0.0061 {"amount_usd": "500000000", "date": "2026-02-04", "lead_investor": "Sequoia Capi
+[linkup-low]  n23 ok     3.2s $0.0059 {"name": "Vijaye Raji"}
+[exa-low]  n23 ok     2.5s $0.0250 {"name": "Vijaye Raji"}
+[exa-low]  n22 ok     4.8s $0.0250 {"hq_city": "Paris", "founders": "Clément Delangue, Julien Chaumond, and Thomas 
+[exa-low]  n21 ok     8.0s $0.0250 {"date": "February 4, 2026", "amount_usd": "$500 million", "lead_investor": "Seq
+[linkup-low]  n24 ok     4.3s $0.0058 {"revenue_eur": null}
+[linkup-low]  n25 ok     4.8s $0.0115 {"gpu_count": null}
+[exa-low]  n25 ok     9.7s $0.0250 {"gpu_count": null}
+[exa-low]  n24 ok    10.7s $0.0250 {"revenue_eur": null}
+[exa-low]  n26 ok     8.0s $0.0250 {"revenue_usd": 1089000000000}
+[linkup-low]  n26 ok    10.7s $0.0066 {"revenue_usd": "~1.1 trillion (analyst-implied estimate, not official guidance)
+[linkup-low]  n28 ok     6.0s $0.0293 {"rows": [{"input": {"company": "Spotify"}, "output": {"ceo": "Alex Norström and
+[linkup-low]  n27 ok     6.3s $0.0129 {"channel_name": null}
+[linkup-low]  n29 ok     6.7s $0.0291 {"rows": [{"input": {"company": "Doctolib"}, "output": {"founded_year": "2013", 
+[exa-low]  n27 ok    12.2s $0.0250 {"channel_name": "ASI"}
+[exa-low]  n28 ok    11.1s $0.0250 {"ceo": "Spotify: Alex Norström and Gustav Söderström; Klarna: Sebastian Siemiat
+[exa-low]  n29 ok    13.6s $0.0250 {"hq_country": "Doctolib: France; Personio: Germany; Wise: United Kingdom; North
+[EXA BUDGET WARNING] account exa-2 at $9.58 of $10.00 after this run; rotation will move to the next account when it is full.
+[linkup-low]  l02 ok     4.9s $0.0062 {"companies": [{"name": "Jira (Atlassian)", "website": "https://www.atlassian.co
+[exa-low]  l02 ok     3.9s $0.0250 {"companies": [{"name": "Shortcut", "website": "https://shortcut.com/"}, {"name"
+[linkup-low]  l01 ok     7.8s $0.0118 {"companies": [{"name": "Viktor", "country": "Poland", "round": "Series A", "amo
+[exa-low]  l01 ok     8.2s $0.0250 {"companies": [{"round": "Series A", "amount": "More than €200 million", "countr
+[linkup-low]  l03 ok     9.7s $0.0123 {"companies": [{"name": "SAMMY Labs", "batch": "YC W25", "product": "AI that exp
+[exa-low]  l03 ok     7.2s $0.0250 {"companies": [{"name": "Woz", "role": "Founder/CTO", "product": "Claude Code pl
+[exa-low]  l05 ok     4.1s $0.0250 {"databases": [{"name": "Qdrant", "github_url": "https://github.com/qdrant/qdran
+[exa-low]  l04 ok     8.0s $0.0250 {"papers": [{"title": "From Tokens to Concepts: Leveraging SAE for SPLADE", "arx
+[linkup-low]  l05 ok     7.9s $0.0070 {"databases": [{"name": "Milvus", "github_url": "https://github.com/milvus-io/mi
+[linkup-low]  l04 ok    14.1s $0.0138 {"papers": [{"arxiv_id": "2603.22008", "title": "On the Challenges and Opportuni
+{'linkup-low': {'ok': 64, 'error': 0}, 'exa-low': {'ok': 64, 'error': 0}}

@@ -1,0 +1,68 @@
+[exa-low-rep2] 64 to run (0 already done)
+[exa-low-rep2]    1 ok     6.2s $0.0250 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-low-rep2]    3 ok     5.1s $0.0250 {"year": 2022, "founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, and Andy 
+[exa-low-rep2]    4 ok     6.5s $0.0250 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[exa-low-rep2]    5 ok     9.6s $0.0250 {"latest_round": "$250 million Series C", "total_funding": "$361.4 million"}
+[exa-low-rep2]    2 ok    10.2s $0.0250 {"date": "2026-09-08", "amount_usd": "$3.5 billion"}
+[exa-low-rep2]    7 ok     6.3s $0.0250 {"ceo": "Olivier Pomel", "hq_city": "New York"}
+[exa-low-rep2]    6 ok     8.7s $0.0250 {"employees": "Approximately 1,000 employees"}
+[exa-low-rep2]    8 ok     8.6s $0.0250 {"hq_city": "Paris", "product": "A web-search API and search infrastructure for 
+[exa-low-rep2]    9 ok     3.6s $0.0250 {"version": "3.15.2", "release_date": "2026-10-25"}
+[exa-low-rep2]   11 ok     2.9s $0.0250 {"driver": "Kimi Antonelli", "season": 2026}
+[exa-low-rep2]   10 ok     7.6s $0.0250 {"quarter": "Q3 FY2027", "revenue_usd": 115800000000}
+[exa-low-rep2]   12 ok     4.3s $0.0250 {"range": "3.75%–4.00%", "decided_on": "2026-10-28"}
+[exa-low-rep2]   13 ok     6.1s $0.0250 {"model": "Claude Fable 5.2 and Claude Mythos 5.2", "release_date": "2026-11-09"
+[exa-low-rep2]   15 ok     6.2s $0.0250 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley (previously; b
+[exa-low-rep2]   14 ok     7.7s $0.0250 {"price": "$2.7 billion (reported; not disclosed by Salesforce)", "target": "Cre
+[exa-low-rep2]   16 ok     9.3s $0.0250 {"name": "No publicly listed CTO as of December 3, 2026; Will Gaybrick is Stripe
+[EXA BUDGET WARNING] account exa-1 at $9.38 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-low-rep2]   17 ok     5.5s $0.0250 {"name": "Shengjia Zhao"}
+[EXA BUDGET WARNING] account exa-1 at $9.50 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-low-rep2]   18 ok     5.4s $0.0250 {"name": "Arthur Mensch", "education": "École Polytechnique; Télécom Paris; Mast
+[exa-low-rep2]   19 ok     4.4s $0.0250 {"name": "Christine Lagarde", "since": "1 November 2019"}
+[exa-low-rep2]   20 ok     6.3s $0.0250 {"fiscal_year": "2025", "net_sales_usd": 416161000000}
+[exa-low-rep2]   22 ok     5.1s $0.0250 {"year": 2025, "deliveries": 1636129}
+[exa-low-rep2]   23 ok     4.2s $0.0250 {"quarter": "Q3 2026", "capex_usd": 51355000000}
+[exa-low-rep2]   21 ok    11.1s $0.0250 {"fiscal_year": "2026", "operating_margin_pct": 46.8}
+[exa-low-rep2]   25 ok     3.8s $0.0250 {"siren": "952 418 325", "address": "15 RUE DES HALLES, 75001 PARIS, FRANCE"}
+[exa-low-rep2]   24 ok     8.3s $0.0250 {"declared": "2026-10-15", "amount_usd": 0.53}
+[exa-low-rep2]   26 ok     4.7s $0.0250 {"address": "Maarweg 165, 50825 Köln, Deutschland"}
+[exa-low-rep2]   27 ok     4.1s $0.0250 {"year": 2002, "founder": "Christophe Vasseur"}
+[exa-low-rep2]   28 ok     3.5s $0.0250 {"year": 2023, "population": 132117}
+[exa-low-rep2]  n01 ok     4.4s $0.0250 {"version": "1.100.1", "release_date": "2026-11-27"}
+[exa-low-rep2]   29 ok    15.0s $0.0250 {"codename": null}
+[exa-low-rep2]   30 ok    14.1s $0.0250 {"headcount": 0}
+[exa-low-rep2]  n03 ok     4.9s $0.0250 {"rate_pct": 2.5, "effective_date": "2026-09-16"}
+[exa-low-rep2]  n02 ok     8.3s $0.0250 {"codename": "Lithium", "version_line": "26.x"}
+[exa-low-rep2]  n04 ok     7.6s $0.0250 {"month": "September 2026", "rate_pct": 3.7}
+[exa-low-rep2]  n05 ok     6.9s $0.0250 {"club": "Bayern Munich", "winner": "Harry Kane"}
+[exa-low-rep2]  n06 ok     8.0s $0.0250 {"name": "Lip-Bu Tan", "since": "March 18, 2025"}
+[exa-low-rep2]  n08 ok     4.1s $0.0250 {"court": "Amtsgericht München", "register_number": "HRB 225439"}
+[exa-low-rep2]  n07 ok     6.8s $0.0250 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[exa-low-rep2]  n09 ok     7.0s $0.0250 {"year": 2015, "founders": "Oscar Pierre y Sacha Michaud"}
+[exa-low-rep2]  n12 ok     2.9s $0.0250 {"year": 2023, "population": 8705}
+[exa-low-rep2]  n11 ok     5.0s $0.0250 {"city": "Amsterdam", "kvk_number": "30204462"}
+[exa-low-rep2]  n10 ok     9.0s $0.0250 {"partita_iva": "00591801204"}
+[exa-low-rep2]  n14 ok     5.6s $0.0250 {"net_sales_usd": 716924000000}
+[exa-low-rep2]  n15 ok     8.5s $0.0250 {"net_sales_eur": 32667251000}
+[exa-low-rep2]  n16 ok     2.9s $0.0250 {"capex_range_usd": "$135 billion–$145 billion"}
+[exa-low-rep2]  n13 ok    10.5s $0.0250 {"revenue_usd": 215938000000, "fiscal_year_end": "January 25, 2026"}
+[exa-low-rep2]  n17 ok     4.9s $0.0250 {"declared": "December 2, 2026", "amount_usd": "0.98"}
+[exa-low-rep2]  n18 ok     5.8s $0.0250 {"name": "Brad Floering"}
+[exa-low-rep2]  n19 ok     4.5s $0.0250 {"name": "Brian Niccol", "since": "September 9, 2024"}
+[exa-low-rep2]  n20 ok     6.7s $0.0250 {"name": "Elliott Hill", "previous_role": "President, Consumer and Marketplace"}
+[exa-low-rep2]  n22 ok     7.7s $0.0250 {"hq_city": "Paris", "founders": "Clément Delangue, Julien Chaumond, and Thomas 
+[exa-low-rep2]  n23 ok     2.8s $0.0250 {"name": "Vijaye Raji"}
+[exa-low-rep2]  n21 ok    10.3s $0.0250 {"date": "February 4, 2026", "amount_usd": "$500 million", "lead_investor": "Seq
+[exa-low-rep2]  n26 ok     8.8s $0.0250 {"revenue_usd": 1089000000000}
+[exa-low-rep2]  n24 ok     9.9s $0.0250 {"revenue_eur": null}
+[exa-low-rep2]  n25 ok    17.8s $0.0250 {"gpu_count": null}
+[exa-low-rep2]  n28 ok     9.4s $0.0250 {"ceo": "Spotify: Alex Norström and Gustav Söderström (co-CEOs); Klarna: Sebasti
+[exa-low-rep2]  n27 ok    16.8s $0.0250 {"channel_name": "general"}
+[exa-low-rep2]  l01 ok     9.6s $0.0250 {"companies": [{"round": "Series A", "amount": ">€200 million", "country": "Neth
+[exa-low-rep2]  n29 ok    15.7s $0.0250 {"hq_country": "{\"Doctolib\":\"France\",\"Personio\":\"Germany\",\"Wise\":\"Uni
+[exa-low-rep2]  l03 ok     6.0s $0.0250 {"companies": [{"company": "Mastra", "cto_or_technical_cofounder": "Abhi Aiyer"}
+[exa-low-rep2]  l02 ok     9.5s $0.0250 {"companies": [{"name": "Shortcut", "website": "https://shortcut.com/"}, {"name"
+[exa-low-rep2]  l04 ok     9.1s $0.0250 {"papers": [{"title": "Learning Retrieval Models with Sparse Autoencoders", "arx
+[exa-low-rep2]  l05 ok     8.6s $0.0250 {"databases": [{"name": "Milvus", "github_repository_url": "https://github.com/m
+{'ok': 64, 'error': 0}

@@ -16,6 +16,7 @@ import gzip
 import hashlib
 import json
 import os
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -72,8 +73,11 @@ def get(kind: str, payload: Any) -> dict | None:
     p = _path(kind, cache_key(kind, payload))
     if not p.exists():
         return None
-    with gzip.open(p, "rt", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, EOFError, ValueError):  # corrupt/partial entry: treat as a miss; it gets rewritten
+        return None
 
 
 def put(kind: str, payload: Any, value: Any, latency_s: float, cost_usd: float | None = None) -> None:
@@ -83,7 +87,7 @@ def put(kind: str, payload: Any, value: Any, latency_s: float, cost_usd: float |
     p.parent.mkdir(parents=True, exist_ok=True)
     entry = {"kind": kind, "created_at": datetime.now(timezone.utc).isoformat(), "latency_s": latency_s,
              "cost_usd": cost_usd, "value": value}
-    tmp = p.with_suffix(".tmp")
+    tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # unique per writer
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         json.dump(entry, f, default=_default, ensure_ascii=False)
     tmp.replace(p)  # atomic, safe with parallel writers

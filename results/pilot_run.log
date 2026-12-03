@@ -1,0 +1,20 @@
+[linkup-medium] 8 to run (0 already done)
+[linkup-medium]   20 ok     3.7s $0.0236 {"fiscal_year": 2025, "net_sales_usd": 416161000000}
+[linkup-medium]   29 ok    18.9s $0.1218 {"codename": null}
+[linkup-medium]    1 ok     4.2s $0.0212 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[linkup-medium]   12 ok     4.2s $0.0250 {"range": "3.75% to 4.00%", "decided_on": "2026-10-28"}
+[linkup-medium]  n07 ok     4.3s $0.0252 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[linkup-medium]  n13 ok     3.8s $0.0261 {"fiscal_year_end": "2026-01-25", "revenue_usd": 215938000000}
+[linkup-medium]  n28 ok     8.6s $0.1141 {"rows": [{"input": {"company": "Spotify"}, "output": {"ceo": "Alex Norström and
+[linkup-medium]  l05 ok     8.6s $0.0419 {"databases": [{"name": "Milvus", "github_url": "https://github.com/milvus-io/mi
+{'ok': 8, 'error': 0}
+[exa-medium] 8 to run (0 already done)
+[exa-medium]    1 ok     7.7s $0.1000 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-medium]   20 ok     8.1s $0.1000 {"fiscal_year": "2025", "net_sales_usd": 416161000000}
+[exa-medium]   12 ok    10.5s $0.1000 {"range": "3.75%–4.00%", "decided_on": "2026-12-02"}
+[exa-medium]  n13 ok    11.6s $0.1000 {"revenue_usd": 215938000000, "fiscal_year_end": "January 25, 2026"}
+[exa-medium]   29 ok    29.3s $0.1000 {"codename": null}
+[exa-medium]  n07 ok    22.0s $0.1000 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[exa-medium]  l05 ok    11.7s $0.1000 {"databases": [{"name": "Milvus", "github_repository_url": "https://github.com/m
+[exa-medium]  n28 ok    23.8s $0.1000 {"ceo": "Spotify: Alex Norström and Gustav Söderström; Klarna: Sebastian Siemiat
+{'ok': 8, 'error': 0}

@@ -55,3 +55,18 @@ def test_linkup_replay_is_free_and_same_latency(tmp_path):
 
 def teardown_module(_):
     cache.set_cache(enabled=True, tag="", directory=cache.REPO_ROOT / "results" / "cache")
+
+
+def test_corrupt_entry_is_a_miss_and_parallel_puts_do_not_collide(tmp_path):
+    import threading
+    from linkup_agent import cache
+    cache.set_cache(enabled=True, directory=tmp_path)
+    p = cache._path("k", cache.cache_key("k", {"a": 1}))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(b"\x84#garbage")
+    assert cache.get("k", {"a": 1}) is None
+    ts = [threading.Thread(target=cache.put, args=("k", {"a": 1}, {"v": i}, 0.1)) for i in range(16)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert cache.get("k", {"a": 1})["value"]["v"] in range(16)
+    assert not list(p.parent.glob("*.tmp"))

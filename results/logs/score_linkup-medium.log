@@ -1,0 +1,63 @@
+[score linkup-medium]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[score linkup-medium]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[score linkup-medium]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score linkup-medium]   29 1.0 {'codename': 'correct'}
+[score linkup-medium]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+[score linkup-medium]  l05 1.0 5
+[score linkup-medium]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[score linkup-medium]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score linkup-medium]    6 1.0 {'employees': 'correct'}
+[score linkup-medium]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium]    2 1.0 {'amount_usd': 'correct', 'date': 'correct'}
+[score linkup-medium]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score linkup-medium]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium]    5 1.0 {'total_funding': 'correct', 'latest_round': 'correct'}
+[score linkup-medium]   13 1.0 {'model': 'correct', 'release_date': 'correct'}
+[score linkup-medium]   11 1.0 {'driver': 'correct', 'season': 'correct'}
+[score linkup-medium]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[score linkup-medium]   10 1.0 {'quarter': 'correct', 'revenue_usd': 'correct'}
+[score linkup-medium]   14 1.0 {'target': 'correct', 'price': 'correct', 'announced': 'correct'}
+Traceback (most recent call last):
+  File "/Users/rushil.singh/linkup-agent/scripts/run_bench.py", line 44, in <module>
+    print(score_arm(name, a.provider, ids, a.concurrency, support=not a.no_support))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/bench.py", line 304, in score_arm
+    list(ex.map(one, rows))
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/bench.py", line 293, in one
+    s = score_task(tasks[r["task_id"]], r["record"], provider=provider, support=support)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/score.py", line 380, in score_task
+    res = [judge_support(provider, task["task"], f, value, u) for u in _cites_for(rec, f)[:max_support_urls]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/score.py", line 290, in judge_support
+    parsed, meta = judge_json(provider, SUPPORT_SYSTEM, prompt, SUPPORT_SCHEMA)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/judge.py", line 228, in judge_json
+    return claude_json(system, prompt, schema)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/judge.py", line 220, in claude_json
+    value, meta = cache.cached_call("judge_claude", kwargs, call)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/cache.py", line 102, in cached_call
+    put(kind, payload, value, lat, cost_usd)
+  File "/Users/rushil.singh/linkup-agent/src/linkup_agent/cache.py", line 89, in put
+    tmp.replace(p)  # atomic, safe with parallel writers
+    ^^^^^^^^^^^^^^
+  File "/Users/rushil.singh/.pyenv/versions/3.12.13/lib/python3.12/pathlib.py", line 1376, in replace
+    os.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/rushil.singh/linkup-agent/results/cache/judge_claude/99/99e00d7711e94eb481b460a7312c52ad08a823372cbcb09d206cde1cb4129f5d.json.tmp' -> '/Users/rushil.singh/linkup-agent/results/cache/judge_claude/99/99e00d7711e94eb481b460a7312c52ad08a823372cbcb09d206cde1cb4129f5d.json.gz'

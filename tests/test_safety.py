@@ -157,3 +157,26 @@ def test_duplicate_submits_all_get_results():
                          {"type": "tool_use", "id": "s_b", "name": "submit_answer", "input": bad}]])
     run_agent("q", "low", client=c, tools_factory=tools_factory)
     _every_tool_use_answered(c.requests)
+
+
+def test_llm_call_retries_empty_content(monkeypatch):
+    from types import SimpleNamespace
+    from linkup_agent import agent
+    msgs = [{"id": "m", "type": "message", "role": "assistant", "model": "claude-sonnet-5-5", "content": [],
+             "stop_reason": "tool_use", "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1}},
+            {"id": "m", "type": "message", "role": "assistant", "model": "claude-sonnet-5-5",
+             "content": [{"type": "text", "text": "ok"}], "stop_reason": "end_turn", "stop_sequence": None,
+             "usage": {"input_tokens": 1, "output_tokens": 1}}]
+
+    class Stream:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get_final_message(self):
+            return SimpleNamespace(model_dump=lambda mode=None: msgs.pop(0))
+    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(stream=lambda **kw: Stream())))
+    m, meta = agent.llm_call(client, {"model": "claude-sonnet-5-5", "messages": [{"role": "user", "content": "x"}]})
+    assert m.content[0].text == "ok" and not msgs

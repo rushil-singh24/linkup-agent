@@ -1,0 +1,65 @@
+[score linkup-medium-noreader]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-noreader]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-noreader]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score linkup-medium-noreader]    6 1.0 {'employees': 'correct'}
+[score linkup-medium-noreader]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score linkup-medium-noreader]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-noreader]    2 1.0 {'amount_usd': 'correct', 'date': 'correct'}
+[score linkup-medium-noreader]   11 1.0 {'driver': 'correct', 'season': 'correct'}
+[score linkup-medium-noreader]    5 1.0 {'total_funding': 'correct', 'latest_round': 'correct'}
+[score linkup-medium-noreader]    8 1.0 {'product': 'correct', 'hq_city': 'correct'}
+[score linkup-medium-noreader]   10 1.0 {'quarter': 'correct', 'revenue_usd': 'correct'}
+[score linkup-medium-noreader]   13 1.0 {'model': 'correct', 'release_date': 'correct'}
+[score linkup-medium-noreader]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[score linkup-medium-noreader]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[score linkup-medium-noreader]   14 1.0 {'target': 'correct', 'price': 'correct', 'announced': 'correct'}
+[score linkup-medium-noreader]   16 1.0 {'name': 'correct'}
+[score linkup-medium-noreader]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score linkup-medium-noreader]   19 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium-noreader]   17 1.0 {'name': 'correct'}
+[score linkup-medium-noreader]   22 1.0 {'year': 'correct', 'deliveries': 'correct'}
+[score linkup-medium-noreader]   24 1.0 {'amount_usd': 'correct', 'declared': 'correct'}
+[score linkup-medium-noreader]   25 1.0 {'address': 'correct', 'siren': 'correct'}
+[score linkup-medium-noreader]   18 1.0 {'name': 'correct', 'education': 'correct'}
+[score linkup-medium-noreader]   23 1.0 {'quarter': 'correct', 'capex_usd': 'correct'}
+[score linkup-medium-noreader]   28 1.0 {'population': 'correct', 'year': 'correct'}
+[score linkup-medium-noreader]   30 1.0 {'headcount': 'correct'}
+[score linkup-medium-noreader]   21 1.0 {'fiscal_year': 'correct', 'operating_margin_pct': 'correct'}
+[score linkup-medium-noreader]   26 1.0 {'address': 'correct'}
+[score linkup-medium-noreader]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[score linkup-medium-noreader]  n02 1.0 {'version_line': 'correct', 'codename': 'correct'}
+[score linkup-medium-noreader]  n06 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium-noreader]   29 1.0 {'codename': 'correct'}
+[score linkup-medium-noreader]  n04 1.0 {'month': 'correct', 'rate_pct': 'correct'}
+[score linkup-medium-noreader]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[score linkup-medium-noreader]  n03 1.0 {'rate_pct': 'correct', 'effective_date': 'correct'}
+[score linkup-medium-noreader]  n08 1.0 {'register_number': 'correct', 'court': 'correct'}
+[score linkup-medium-noreader]  n01 0.0 {'version': 'incorrect', 'release_date': 'incorrect'}
+[score linkup-medium-noreader]  n11 1.0 {'kvk_number': 'correct', 'city': 'correct'}
+[score linkup-medium-noreader]  n09 1.0 {'year': 'correct', 'founders': 'correct'}
+[score linkup-medium-noreader]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[score linkup-medium-noreader]  n14 1.0 {'net_sales_usd': 'correct'}
+[score linkup-medium-noreader]  n15 1.0 {'net_sales_eur': 'correct'}
+[score linkup-medium-noreader]  n12 1.0 {'population': 'correct', 'year': 'correct'}
+[score linkup-medium-noreader]  n17 0.5 {'amount_usd': 'correct', 'declared': 'incorrect'}
+[score linkup-medium-noreader]  n18 1.0 {'name': 'correct'}
+[score linkup-medium-noreader]  n19 1.0 {'name': 'correct', 'since': 'correct'}
+[score linkup-medium-noreader]  n16 1.0 {'capex_range_usd': 'correct'}
+[score linkup-medium-noreader]  n22 1.0 {'hq_city': 'correct', 'founders': 'correct'}
+[score linkup-medium-noreader]  n21 1.0 {'amount_usd': 'correct', 'date': 'correct', 'lead_investor': 'correct'}
+[score linkup-medium-noreader]  n20 1.0 {'name': 'correct', 'previous_role': 'correct'}
+[score linkup-medium-noreader]  n24 1.0 {'revenue_eur': 'correct'}
+[score linkup-medium-noreader]  n26 1.0 {'revenue_usd': 'correct'}
+[score linkup-medium-noreader]  n25 1.0 {'gpu_count': 'correct'}
+[score linkup-medium-noreader]  n23 1.0 {'name': 'correct'}
+[score linkup-medium-noreader]  n10 1.0 {'partita_iva': 'correct'}
+[score linkup-medium-noreader]  n27 1.0 {'channel_name': 'correct'}
+[score linkup-medium-noreader]  n29 1.0 {'rows.0.founded_year': 'correct', 'rows.0.hq_country': 'correct', 'rows.1.founded_year': 'correct', 'rows.1.hq_country': 'correct', 'rows.2.founded_year': 'correct', 'rows.2.hq_country': 'correct', 'rows.3.founded_year': 'correct', 'rows.3.hq_country': 'correct', 'rows.4.founded_year': 'correct', 'rows.4.hq_country': 'correct'}
+[score linkup-medium-noreader]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+[score linkup-medium-noreader]  l05 1.0 5
+[score linkup-medium-noreader]  l01 0.6 3
+[score linkup-medium-noreader]  l04 0.8 4
+[score linkup-medium-noreader]  l03 0.6667 2
+[score linkup-medium-noreader]  l02 1.0 5
+[score linkup-medium-noreader]  n05 1.0 {'winner': 'correct', 'club': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium-noreader/scores_claude.jsonl

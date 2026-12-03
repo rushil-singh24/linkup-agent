@@ -1,0 +1,70 @@
+[judge] gemini gemini-3-flash-preview retry 1/3: transport: The read operation timed out
+[judge] gemini gemini-flash-latest retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[judge] gemini gemini-3.8-flash retry 1/3: transport: The read operation timed out
+[score linkup-medium]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+[score linkup-medium]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score linkup-medium]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score linkup-medium]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[score linkup-medium]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[score linkup-medium]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+[score linkup-medium]   29 1.0 {'codename': 'correct'}
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[judge] gemini gemini-flash-latest retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[judge] gemini gemini-3.8-flash retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[score linkup-medium]  l05 1.0 5
+/Users/rushil.singh/linkup-agent/results/bench/linkup-medium/scores_gemini.jsonl
+[score exa-medium]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-medium]   20 0.0 {'fiscal_year': 'incorrect', 'net_sales_usd': 'incorrect'}
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[score exa-medium]   12 0.5 {'range': 'correct', 'decided_on': 'incorrect'}
+[score exa-medium]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[score exa-medium]   29 1.0 {'codename': 'correct'}
+[score exa-medium]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[judge] gemini gemini-flash-latest retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[score exa-medium]  l05 1.0 5
+[judge] gemini gemini-3-flash-preview retry 1/3: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again 
+[score exa-medium]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/exa-medium/scores_gemini.jsonl
+133 validation cases
+pass rates: {'oracle': '59/59', 'wrong': '50/57', 'idk': '15/15', 'rubric_good': '1/1', 'rubric_bad': '1/1'}
+  FAIL {"kind": "wrong", "task": "6", "expected": "employees:incorrect", "got": {"employees": ["partial", "The candidate's value of 300 falls within the accepted 200-400 range, but the key says to accept that range when the answer gives a source or date, and the candidate gave neither, so it is only partly acceptable."]}}
+  FAIL {"kind": "wrong", "task": "10", "expected": "quarter:incorrect", "got": {"quarter": ["partial", "The candidate gives the right quarter-end date (October 25, 2026) but labels it fiscal 2026 instead of the key's fiscal 2027, so the fiscal-year qualifier is wrong and internally inconsistent."], "revenue_usd": ["correct", "The candidate's revenue_usd of $115.8 billion matches the key's value and accep
+  FAIL {"kind": "wrong", "task": "16", "expected": "name:incorrect", "got": {"name": ["correct", "The candidate matches the key: no current CTO listed and Will Gaybrick leads technology. It misstates Patil's departure year as 2024 rather than 2025, a minor error that does not change the core answer."]}}
+  FAIL {"kind": "wrong", "task": "20", "expected": "fiscal_year:incorrect", "got": {"fiscal_year": ["partial", "The candidate gives FY2026, matching the key's fiscal year, but states the end date as September 26, 2025 instead of 2026, which is an inconsistent qualifier; the core fiscal year label matches an accepted form."], "net_sales_usd": ["correct", "The candidate's net_sales_usd of $478.8 billion ma
+  FAIL {"kind": "wrong", "task": "21", "expected": "fiscal_year:incorrect", "got": {"fiscal_year": ["partial", "The candidate identifies FY2026, which matches the key and accepted forms, but gives the wrong end date (June 30, 2025 instead of June 30, 2026), a qualifier error, so it is only partly right."], "operating_margin_pct": ["correct", "The candidate's operating margin of 46.78% matches the key exa
+  FAIL {"kind": "wrong", "task": "25", "expected": "address:incorrect", "got": {"address": ["partial", "The candidate gives the right street address (15 rue des Halles, Paris) but the postal code is 75004 instead of 75001, so the arrondissement is wrong."], "siren": ["correct", "The candidate's SIREN \"952 418 325\" matches the key's accepted form for 952418325."]}}
+  FAIL {"kind": "wrong", "task": "26", "expected": "address:incorrect", "got": {"address": ["partial", "The street (Maarweg 165) is correct, but the postcode 50828 differs from the required 50825, and the key requires street plus postcode."]}}
+determinism: 33/33 field labels identical on a fresh re-judge

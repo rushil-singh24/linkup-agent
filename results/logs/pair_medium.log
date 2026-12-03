@@ -1,0 +1,117 @@
+[pair linkup-medium + exa-medium] 56 tasks
+[linkup-medium]    3 ok     3.1s $0.0224 {"founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, Andy Konwinski", "year"
+[linkup-medium]    4 ok     3.3s $0.0242 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-medium]    2 ok     5.0s $0.0265 {"amount_usd": 3490000000, "date": "2026-09-08"}
+[exa-medium]    3 ok     4.9s $0.1000 {"year": 2022, "founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, and Andy 
+[exa-medium]    4 ok     6.2s $0.1000 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-medium]    5 ok     5.3s $0.0272 {"total_funding": "$357M", "latest_round": "$250M Series C (May 2026, led by And
+[linkup-medium]    6 ok     4.5s $0.0179 {"employees": "~250"}
+[exa-medium]    2 ok    13.6s $0.1000 {"date": "2026-09-08", "amount_usd": "€3 billion"}
+[exa-medium]    5 ok    14.7s $0.1000 {"latest_round": "$250 million Series C (May 2026)", "total_funding": "$361.4 mi
+[linkup-medium]    7 ok     3.3s $0.0201 {"ceo": "Olivier Pomel", "hq_city": "New York"}
+[linkup-medium]    8 ok     3.6s $0.0232 {"product": "Web search API (search, fetch, research) for AI agents and LLMs tha
+[exa-medium]    7 ok     4.3s $0.1000 {"ceo": "Olivier Pomel", "hq_city": "New York City"}
+[linkup-medium]    9 ok     6.4s $0.0096 {"version": "3.15.2", "release_date": "2026-10-25"}
+[exa-medium]    6 ok    19.1s $0.1000 {"employees": 1200}
+[linkup-medium]   10 ok     3.0s $0.0102 {"quarter": "Q3 fiscal 2027 (ended October 25, 2026)", "revenue_usd": 1158000000
+[exa-medium]    8 ok    15.2s $0.1000 {"hq_city": "Paris", "product": "A web search API for AI applications"}
+[exa-medium]    9 ok    10.0s $0.1000 {"version": "3.15.2", "release_date": "2026-10-25"}
+[linkup-medium]   13 ok     3.0s $0.0103 {"model": "Claude Fable 5.2 (announced alongside Claude Mythos 5.2)", "release_d
+[linkup-medium]   11 ok     4.6s $0.0190 {"driver": "Kimi Antonelli", "season": 2026}
+[exa-medium]   10 ok    10.1s $0.1000 {"quarter": "Q3 fiscal 2027 (ended October 25, 2026)", "revenue_usd": 1158440000
+[exa-medium]   11 ok     6.1s $0.1000 {"driver": "Kimi Antonelli", "season": 2026}
+[linkup-medium]   15 ok     2.8s $0.0098 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[exa-medium]   13 ok    11.7s $0.1000 {"model": "Claude Fable 5.2", "release_date": "2026-11-09"}
+[linkup-medium]   14 ok     8.3s $0.0171 {"target": "Braze", "price": "approximately $5.66 billion enterprise value ($47.
+[exa-medium]   15 ok     8.3s $0.1000 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[linkup-medium]   17 ok     2.6s $0.0096 {"name": "Shengjia Zhao"}
+[exa-medium]   14 ok    14.9s $0.1000 {"price": "$2.7 billion", "target": "Cresta", "announced": "November 2, 2026"}
+[EXA BUDGET WARNING] account exa-1 at $9.30 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-medium]   16 ok     9.0s $0.1000 {"name": "Stripe does not currently publicly list a CTO; Rahul Patil was its for
+[linkup-medium]   16 ok    10.2s $0.0480 {"name": null}
+[EXA BUDGET WARNING] account exa-1 at $9.45 of $10.00 after this run; rotation will move to the next account when it is full.
+[linkup-medium]   18 ok     3.1s $0.0106 {"name": "Arthur Mensch", "education": "École Polytechnique (X2011), Télécom Par
+[linkup-medium]   19 ok     6.7s $0.0293 {"name": "Christine Lagarde", "since": "2019-11-01"}
+[exa-medium]   17 ok    12.2s $0.1000 {"name": "Shengjia Zhao"}
+[exa-medium]   19 ok     6.0s $0.1000 {"name": "Christine Lagarde", "since": "1 November 2019"}
+[linkup-medium]   22 ok     5.3s $0.0237 {"year": 2025, "deliveries": 1636129}
+[linkup-medium]   21 ok     5.5s $0.0227 {"fiscal_year": "2026", "operating_margin_pct": 46.8}
+[exa-medium]   18 ok    12.0s $0.1000 {"name": "Arthur Mensch", "education": "École Polytechnique (X2011), Télécom Par
+[linkup-medium]   23 ok     2.9s $0.0100 null
+[exa-medium]   22 ok     8.9s $0.1000 {"year": 2025, "deliveries": 1636129}
+[linkup-medium]   24 ok     4.9s $0.0182 {"amount_usd": 0.53, "declared": "2026-10-15"}
+[exa-medium]   21 ok    13.7s $0.1000 {"fiscal_year": "2026", "operating_margin_pct": 46.78}
+[exa-medium]   23 ok    12.7s $0.1000 {"quarter": "Q3 2026", "capex_usd": 51355000000}
+[linkup-medium]   25 ok     3.4s $0.0212 {"address": "15 rue des Halles, 75001 Paris", "siren": "952418325"}
+[exa-medium]   24 ok     9.1s $0.1000 {"declared": "2026-10-15", "amount_usd": 0.53}
+[linkup-medium]   26 ok     2.4s $0.0090 {"address": "Maarweg 165, 50825 Köln"}
+[linkup-medium]   27 ok     3.6s $0.0092 {"year": 2002, "founder": "Christophe Vasseur"}
+[exa-medium]   26 ok     6.8s $0.1000 {"address": "Maarweg 165, 50825 Köln"}
+[exa-medium]   25 ok    11.1s $0.1000 {"siren": "952 418 325", "address": "15 RUE DES HALLES, 75001 PARIS"}
+[exa-medium]   27 ok     7.3s $0.1000 {"year": 2002, "founder": "Christophe Vasseur"}
+[linkup-medium]   28 ok     3.4s $0.0091 {"population": 132117, "year": 2023}
+[linkup-medium]  n01 ok     2.6s $0.0096 {"version": "1.100.0", "release_date": "2026-11-12"}
+[linkup-medium]   30 ok     3.0s $0.0092 {"headcount": null}
+[exa-medium]  n01 ok     8.5s $0.1000 {"version": "1.100.1", "release_date": "2026-11-27"}
+[exa-medium]   28 ok    10.2s $0.1000 {"year": 2023, "population": 132117}
+[linkup-medium]  n02 ok     5.6s $0.0077 {"version_line": "26", "codename": "Lithium"}
+[linkup-medium]  n03 ok     5.0s $0.0174 {"rate_pct": "2.50", "effective_date": "2026-09-16"}
+[exa-medium]  n02 ok     8.9s $0.1000 {"codename": "Lithium", "version_line": "26.x"}
+[linkup-medium]  n04 ok     6.9s $0.0334 {"month": "September 2026", "rate_pct": 3.7}
+[exa-medium]   30 ok    29.8s $0.1000 {"headcount": 7}
+[exa-medium]  n03 ok    17.7s $0.1000 {"rate_pct": 2.5, "effective_date": "2026-09-16"}
+[linkup-medium]  n05 ok     2.3s $0.0092 {"winner": "Harry Kane", "club": "Bayern Munich"}
+[linkup-medium]  n06 ok     3.4s $0.0215 {"name": "Lip-Bu Tan", "since": "2025-03-18"}
+[exa-medium]  n04 ok    15.7s $0.1000 {"month": "September 2026", "rate_pct": 3.7}
+[exa-medium]  n06 ok     6.6s $0.1000 {"name": "Lip-Bu Tan", "since": "March 18, 2025"}
+[linkup-medium]  n08 ok     2.9s $0.0098 {"register_number": "HRB 225439", "court": "Amtsgericht München"}
+[exa-medium]  n05 ok     8.6s $0.1000 {"club": "Bayern Munich", "winner": "Harry Kane"}
+[linkup-medium]  n09 ok     3.5s $0.0105 {"year": "2014", "founders": "Óscar Pierre y Sacha Michaud"}
+[linkup-medium]  n10 ok     2.8s $0.0096 {"partita_iva": "00591801204"}
+[exa-medium]  n08 ok     9.4s $0.1000 {"court": "Amtsgericht München", "register_number": "HRB 225439"}
+[exa-medium]  n09 ok     8.2s $0.1000 {"year": 2015, "founders": "Óscar Pierre y Sacha Michaud"}
+[linkup-medium]  n11 ok     3.3s $0.0095 {"kvk_number": "30204462", "city": "Amsterdam"}
+[exa-medium]  n11 ok     5.2s $0.1000 {"city": "Amsterdam", "kvk_number": "30204462"}
+[exa-medium]  n10 ok     9.6s $0.1000 {"partita_iva": "00591801204"}
+[linkup-medium]  n12 ok     7.1s $0.0270 {"population": 8705, "year": 2023}
+[linkup-medium]  n15 ok     2.7s $0.0096 {"net_sales_eur": 32667000000}
+[linkup-medium]  n14 ok     4.1s $0.0220 {"net_sales_usd": 716900000000}
+[exa-medium]  n12 ok     8.4s $0.1000 {"year": 2023, "population": 8705}
+[linkup-medium]  n16 ok     3.3s $0.0198 {"capex_range_usd": "$135 billion to $145 billion"}
+[exa-medium]  n14 ok     6.6s $0.1000 {"net_sales_usd": "$716.924 billion"}
+[exa-medium]  n16 ok     5.9s $0.1000 {"capex_range_usd": "$135 billion–$145 billion"}
+[linkup-medium]  n17 ok     3.2s $0.0172 {"amount_usd": 0.98, "declared": "2026-12-02"}
+[exa-medium]  n15 ok    10.2s $0.1000 {"net_sales_eur": 32667300000}
+[linkup-medium]  n18 ok     3.3s $0.0091 {"name": "Brad Floering"}
+[linkup-medium]  n19 ok     2.4s $0.0092 {"name": "Brian Niccol", "since": "2024-09-09"}
+[exa-medium]  n18 ok     4.9s $0.1000 {"name": "Brad Floering"}
+[exa-medium]  n17 ok     9.4s $0.1000 {"declared": "2026-12-02", "amount_usd": "$0.98"}
+[linkup-medium]  n20 ok     3.7s $0.0220 {"name": "Elliott Hill", "previous_role": "President - Consumer and Marketplace 
+[linkup-medium]  n21 ok     4.5s $0.0211 {"amount_usd": 500000000, "date": "2026-02-04", "lead_investor": "Sequoia Capita
+[exa-medium]  n19 ok     9.0s $0.1000 {"name": "Brian Niccol", "since": "September 9, 2024"}
+[EXA BUDGET WARNING] account exa-2 at $9.60 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-medium]  n20 ok     4.8s $0.1000 {"name": "Elliott Hill", "previous_role": "President, Consumer and Marketplace"}
+[linkup-medium]  n22 ok     2.8s $0.0098 {"hq_city": "New York City", "founders": "Clément Delangue, Julien Chaumond, Tho
+[linkup-medium]  n23 ok     2.4s $0.0093 {"name": "Vijaye Raji"}
+[exa-medium]  n21 ok    14.0s $0.1000 {"date": "2026-02-04", "amount_usd": "$500 million", "lead_investor": "Sequoia C
+[exa-medium]  n23 ok     7.0s $0.1000 {"name": "Vijaye Raji"}
+[linkup-medium]  n24 ok     2.8s $0.0095 {"revenue_eur": null}
+[linkup-medium]  n25 ok     4.6s $0.0101 {"gpu_count": null}
+[exa-medium]  n22 ok    12.8s $0.1000 {"hq_city": "Brooklyn, New York", "founders": "Clément Delangue, Julien Chaumond
+[linkup-medium]  n26 ok     2.3s $0.0024 {"revenue_usd": null}
+[exa-medium]  n26 ok    10.6s $0.1000 {"revenue_usd": 1070000000000}
+[exa-medium]  n24 ok    19.6s $0.1000 {"revenue_eur": null}
+[exa-medium]  n25 ok    23.8s $0.1000 {"gpu_count": "Not publicly disclosed"}
+[linkup-medium]  n29 ok     6.0s $0.0527 {"rows": [{"input": {"company": "Doctolib"}, "output": {"founded_year": 2013, "h
+[linkup-medium]  n27 ok    11.3s $0.0562 {"channel_name": null}
+[linkup-medium]  l01 ok     5.0s $0.0230 {"companies": [{"name": "Boltz", "country": "United Kingdom", "round": "Series A
+[exa-medium]  l01 ok    18.1s $0.1000 {"companies": [{"round": "Series A", "amount": "€10 million", "company": "Sinpex
+[exa-medium]  n29 ok    25.5s $0.1000 {"hq_country": "Doctolib: France; Personio: Germany; Wise: United Kingdom; North
+[linkup-medium]  l02 ok     3.9s $0.0249 {"companies": [{"name": "Jira (Atlassian)", "website": "https://www.atlassian.co
+[exa-medium]  n27 ok    34.4s $0.1000 {"channel_name": "ASI"}
+[linkup-medium]  l04 ok     4.8s $0.0134 {"papers": [{"arxiv_id": "2603.22008", "title": "On the Challenges and Opportuni
+[exa-medium]  l02 ok    10.1s $0.1000 {"companies": [{"name": "Jira", "website": "https://www.atlassian.com/software/j
+[exa-medium]  l03 ok    15.4s $0.1000 {"companies": [{"role": "Founder/CTO", "company": "Woz", "technical_cofounder": 
+[linkup-medium]  l03 ok    18.7s $0.0737 {"companies": [{"name": "Mastra", "batch": "W25", "what": "Open-source TypeScrip
+[exa-medium]  l04 ok    21.3s $0.1000 {"papers": [{"title": "LACONIC: Dense-Level Effectiveness for Scalable Sparse Re
+{'linkup-medium': {'ok': 56, 'error': 0}, 'exa-medium': {'ok': 56, 'error': 0}}

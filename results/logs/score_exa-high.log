@@ -1,0 +1,21 @@
+[score exa-high]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-high]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-high]    4 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-high]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[score exa-high]   18 1.0 {'name': 'correct', 'education': 'correct'}
+[score exa-high]   25 1.0 {'address': 'correct', 'siren': 'correct'}
+[score exa-high]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score exa-high]   23 1.0 {'quarter': 'correct', 'capex_usd': 'correct'}
+[score exa-high]  n04 1.0 {'month': 'correct', 'rate_pct': 'correct'}
+[score exa-high]   29 1.0 {'codename': 'correct'}
+[score exa-high]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[score exa-high]  n13 1.0 {'fiscal_year_end': 'correct', 'revenue_usd': 'correct'}
+[score exa-high]  n18 1.0 {'name': 'correct'}
+[score exa-high]  n24 1.0 {'revenue_eur': 'correct'}
+[score exa-high]  n01 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-high]  n08 1.0 {'register_number': 'correct', 'court': 'correct'}
+[score exa-high]  l01 0.6 3
+[score exa-high]  l02 0.8 4
+[score exa-high]  n21 1.0 {'amount_usd': 'correct', 'date': 'correct', 'lead_investor': 'correct'}
+[score exa-high]   12 1.0 {'range': 'correct', 'decided_on': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/exa-high/scores_claude.jsonl

@@ -1,0 +1,38 @@
+[exa-medium-rep2] 33 to run (0 already done)
+[exa-medium-rep2]    1 ok     9.6s $0.1000 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-medium-rep2]    7 ok     5.5s $0.1000 {"ceo": "Olivier Pomel", "hq_city": "New York City"}
+[exa-medium-rep2]    5 ok    17.0s $0.1000 {"latest_round": "$250 million Series C", "total_funding": "$357 million"}
+[exa-medium-rep2]    3 ok    19.8s $0.1000 {"year": 2022, "founders": "Aravind Srinivas, Denis Yarats, Johnny Ho, and Andy 
+[exa-medium-rep2]    9 ok     5.9s $0.1000 {"version": "3.15.2", "release_date": "2026-10-25"}
+[exa-medium-rep2]   11 ok     8.6s $0.1000 {"driver": "Kimi Antonelli", "season": 2026}
+[exa-medium-rep2]   15 ok     6.7s $0.1000 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[exa-medium-rep2]   13 ok     9.8s $0.1000 {"model": "Claude Fable 5.2 and Claude Mythos 5.2", "release_date": "2026-11-09"
+[exa-medium-rep2]   17 ok     8.4s $0.1000 {"name": "Shengjia Zhao"}
+[exa-medium-rep2]   19 ok     5.1s $0.1000 {"name": "Christine Lagarde", "since": "1 November 2019"}
+[exa-medium-rep2]   20 ok    11.1s $0.1000 {"fiscal_year": "2026", "net_sales_usd": 478834000000}
+[EXA BUDGET WARNING] account exa-1 at $9.10 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-medium-rep2]   22 ok     7.4s $0.1000 {"year": 2025, "deliveries": 1636129}
+[EXA BUDGET WARNING] account exa-1 at $9.30 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-medium-rep2]   24 ok     9.1s $0.1000 {"declared": "2026-10-15", "amount_usd": 0.53}
+[EXA BUDGET WARNING] account exa-1 at $9.55 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-medium-rep2]   27 ok     8.0s $0.1000 {"year": 2002, "founder": "Christophe Vasseur"}
+[exa-medium-rep2]   25 ok    17.6s $0.1000 {"siren": "952 418 325", "address": "15 RUE DES HALLES, 75001 PARIS"}
+[exa-medium-rep2]  n01 ok     7.9s $0.1000 {"version": "1.100.1", "release_date": "2026-11-27"}
+[exa-medium-rep2]  n03 ok     8.9s $0.1000 {"rate_pct": "2.50%", "effective_date": "16 September 2026"}
+[exa-medium-rep2]  n05 ok     9.5s $0.1000 {"club": "Bayern Munich", "winner": "Harry Kane"}
+[exa-medium-rep2]   29 ok    26.6s $0.1000 {"codename": null}
+[exa-medium-rep2]  n07 ok     8.5s $0.1000 {"siren": "794598813", "address": "54 quai Charles Pasqua, 92300 Levallois-Perre
+[exa-medium-rep2]  n11 ok     8.5s $0.1000 {"city": "Amsterdam", "kvk_number": "30204462"}
+[exa-medium-rep2]  n09 ok     9.6s $0.1000 {"year": 2015, "founders": "Óscar Pierre y Sacha Michaud"}
+[exa-medium-rep2]  n14 ok     9.3s $0.1000 {"net_sales_usd": 716924000000}
+[exa-medium-rep2]  n16 ok     7.9s $0.1000 {"capex_range_usd": "$135–145 billion"}
+[exa-medium-rep2]  n19 ok     8.1s $0.1000 {"name": "Brian Niccol", "since": "September 9, 2024"}
+[exa-medium-rep2]  n23 ok     7.2s $0.1000 {"name": "Vijaye Raji"}
+[exa-medium-rep2]  n21 ok    17.1s $0.1000 {"date": "2026-09-30", "amount_usd": "$300 million", "lead_investor": "Wellingto
+[exa-medium-rep2]  n24 ok    19.3s $0.1000 {"revenue_eur": null}
+[exa-medium-rep2]  n26 ok    12.2s $0.1000 {"revenue_usd": "$1.07 trillion"}
+[exa-medium-rep2]  l03 ok    13.0s $0.1000 {"companies": [{"batch": "W25", "company": "Mastra", "cto_or_technical_cofounder
+[exa-medium-rep2]  l01 ok    16.7s $0.1000 {"companies": [{"round": "Series A", "amount": "€200 million", "company": "Eucly
+[exa-medium-rep2]  n28 ok    27.2s $0.1000 {"ceo": "Spotify: Alex Norström and Gustav Söderström; Klarna: Sebastian Siemiat
+[exa-medium-rep2]  l05 ok     8.5s $0.1000 {"databases": [{"name": "Milvus", "github_repository_url": "https://github.com/m
+{'ok': 33, 'error': 0}

@@ -1,0 +1,44 @@
+[pair linkup-high + exa-high] 20 tasks
+[linkup-high]    4 ok     8.0s $0.0481 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-high]    1 ok     9.6s $0.0818 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-high]    1 ok     7.9s $0.5000 {"ceo": "Dario Amodei", "hq_city": "San Francisco"}
+[exa-high]    4 ok     8.3s $0.5000 {"ceo": "Aidan Gomez", "hq_city": "Toronto"}
+[linkup-high]    9 ok     9.7s $0.0556 {"version": "3.15.2", "release_date": "2026-10-25"}
+[exa-high]    9 ok     9.9s $0.5000 {"version": "3.15.2", "release_date": "2026-10-25"}
+[exa-high]   12 ok     7.4s $0.5000 {"range": "3.75%–4.00%", "decided_on": "2026-10-28"}
+[linkup-high]   12 ok    16.7s $0.1412 {"range": "3.75% to 4.00% (3-3/4 to 4 percent)", "decided_on": "2026-10-28"}
+[linkup-high]   15 ok    11.1s $0.0829 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley"}
+[exa-high]   15 ok    11.8s $0.5000 {"name": "Jeff Hoffmeister", "previous_employer": "Morgan Stanley, where he was 
+[linkup-high]   18 ok    10.3s $0.0534 {"name": "Arthur Mensch", "education": "École Polytechnique (X2011); Télécom Par
+[exa-high]   18 ok    11.5s $0.5000 {"name": "Arthur Mensch", "education": "École Polytechnique; Télécom Paris; Univ
+[exa-high]   20 ok     7.1s $0.5000 {"fiscal_year": 2026, "net_sales_usd": 478834000000}
+[linkup-high]   20 ok    10.7s $0.0678 {"fiscal_year": "2026 (fiscal year ended September 26, 2026)", "net_sales_usd": 
+[exa-high]   23 ok     6.2s $0.5000 {"quarter": "Q3 2026", "capex_usd": 51355000000}
+[linkup-high]   23 ok     9.4s $0.0708 {"quarter": "Q3 2026 (quarter ended September 30, 2026)", "capex_usd": 513550000
+[exa-high]   25 ok     6.8s $0.5000 {"siren": "952418325", "address": "15 rue des Halles, 75001 Paris"}
+[exa-high]   27 ok     3.7s $0.5000 {"year": 2002, "founder": "Christophe Vasseur"}
+[linkup-high]   25 ok    14.0s $0.0716 {"address": "15 rue des Halles, 75001 Paris, France", "siren": "952418325"}
+[EXA BUDGET WARNING] account exa-1 at $9.38 of $10.00 after this run; rotation will move to the next account when it is full.
+[linkup-high]   27 ok     7.5s $0.0560 {"year": 2002, "founder": "Christophe Vasseur"}
+[EXA BUDGET WARNING] account exa-1 at $9.38 of $10.00 after this run; rotation will move to the next account when it is full.
+[exa-high]  n01 ok     5.9s $0.5000 {"version": "1.100.1", "release_date": "2026-11-27"}
+[linkup-high]  n01 ok    14.4s $0.0815 {"version": "1.100.1", "release_date": "2026-11-27"}
+[exa-high]  n04 ok     9.0s $0.5000 {"month": "September 2026", "rate_pct": 3.7}
+[exa-high]   29 ok    27.7s $0.5000 {"codename": null}
+[linkup-high]  n04 ok    15.8s $0.1267 {"month": "September 2026", "rate_pct": 3.7}
+[exa-high]  n08 ok     5.1s $0.5000 {"court": "Amtsgericht München", "register_number": "HRB 225439"}
+[linkup-high]  n08 ok     7.7s $0.0541 {"register_number": "HRB 225439", "court": "Amtsgericht München"}
+[exa-high]  n13 ok     3.8s $0.5000 {"revenue_usd": 215938000000, "fiscal_year_end": "2026-01-25"}
+[linkup-high]   29 ok    69.4s $0.3796 {"codename": null}
+[linkup-high]  n18 ok     8.9s $0.0548 {"name": "Brad Floering"}
+[linkup-high]  n13 ok    41.1s $0.1296 {"fiscal_year_end": "2026-01-25", "revenue_usd": 215938000000}
+[exa-high]  n18 ok     9.2s $0.5000 {"name": "Brad Floering"}
+[linkup-high]  n24 ok    12.3s $0.0781 {"revenue_eur": null}
+[exa-high]  n24 ok    11.4s $0.5000 {"revenue_eur": null}
+[exa-high]  n21 ok    15.6s $0.5000 {"date": "2026-02-04", "amount_usd": 500000000, "lead_investor": "Sequoia Capita
+[linkup-high]  n21 ok    17.7s $0.1117 {"amount_usd": "$500 million (Series D, at an $11B valuation)", "date": "2026-02
+[linkup-high]  l02 ok    19.3s $0.1076 {"companies": [{"name": "Atlassian (Jira)", "product": "Jira", "website": "https
+[linkup-high]  l01 ok    25.0s $0.2647 {"companies": [{"name": "Viktor", "country": "Poland", "round": "Series A", "amo
+[exa-high]  l01 ok    28.4s $0.5000 {"companies": [{"round": "Series A", "amount": "EUR 28 million", "country": "Fra
+[exa-high]  l02 ok    22.6s $0.5000 {"companies": [{"company": "Shortcut", "product": "Shortcut", "website": "https:
+{'linkup-high': {'ok': 20, 'error': 0}, 'exa-high': {'ok': 20, 'error': 0}}

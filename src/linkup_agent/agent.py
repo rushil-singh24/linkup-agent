@@ -246,8 +246,14 @@ def llm_call(client: anthropic.Anthropic, kwargs: dict) -> tuple[BetaMessage, di
     """One Claude call through the response cache. Live and cached paths both rebuild the message
     from its JSON dump, so the next request (and its cache key) is identical either way."""
     def call():
-        with client.beta.messages.stream(**kwargs) as s:
-            return s.get_final_message().model_dump(mode="json")
+        for attempt in range(3):
+            with client.beta.messages.stream(**kwargs) as s:
+                msg = s.get_final_message().model_dump(mode="json")
+            # Seen twice in ~1,500 calls: stop_reason "tool_use" with an empty content list. Treat as a
+            # transient API fault: retry, and never cache it (cost of the empty attempt is not counted).
+            if msg.get("content"):
+                return msg
+        raise RuntimeError("Anthropic returned an empty message 3 times")
     value, meta = cache.cached_call("anthropic_messages", kwargs, call)
     return BetaMessage.model_validate(value), meta
 

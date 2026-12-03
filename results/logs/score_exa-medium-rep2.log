@@ -1,0 +1,34 @@
+[score exa-medium-rep2]    3 1.0 {'founders': 'correct', 'year': 'correct'}
+[score exa-medium-rep2]    7 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-medium-rep2]    1 1.0 {'ceo': 'correct', 'hq_city': 'correct'}
+[score exa-medium-rep2]    9 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-medium-rep2]    5 1.0 {'total_funding': 'correct', 'latest_round': 'correct'}
+[score exa-medium-rep2]   17 1.0 {'name': 'correct'}
+[score exa-medium-rep2]   15 1.0 {'name': 'correct', 'previous_employer': 'correct'}
+[score exa-medium-rep2]   20 1.0 {'fiscal_year': 'correct', 'net_sales_usd': 'correct'}
+[score exa-medium-rep2]   11 1.0 {'driver': 'correct', 'season': 'correct'}
+[score exa-medium-rep2]   13 1.0 {'model': 'correct', 'release_date': 'correct'}
+[score exa-medium-rep2]   19 1.0 {'name': 'correct', 'since': 'correct'}
+[score exa-medium-rep2]   25 1.0 {'address': 'correct', 'siren': 'correct'}
+[score exa-medium-rep2]   27 1.0 {'year': 'correct', 'founder': 'correct'}
+[score exa-medium-rep2]   24 1.0 {'amount_usd': 'correct', 'declared': 'correct'}
+[score exa-medium-rep2]   22 1.0 {'year': 'correct', 'deliveries': 'correct'}
+[score exa-medium-rep2]   29 1.0 {'codename': 'correct'}
+[score exa-medium-rep2]  n07 1.0 {'siren': 'correct', 'address': 'correct'}
+[score exa-medium-rep2]  n01 1.0 {'version': 'correct', 'release_date': 'correct'}
+[score exa-medium-rep2]  n11 1.0 {'kvk_number': 'correct', 'city': 'correct'}
+[score exa-medium-rep2]  n03 1.0 {'rate_pct': 'correct', 'effective_date': 'correct'}
+[score exa-medium-rep2]  n14 1.0 {'net_sales_usd': 'correct'}
+[score exa-medium-rep2]  n05 1.0 {'winner': 'correct', 'club': 'correct'}
+[score exa-medium-rep2]  n19 1.0 {'name': 'correct', 'since': 'correct'}
+[score exa-medium-rep2]  n09 1.0 {'year': 'correct', 'founders': 'correct'}
+[score exa-medium-rep2]  n24 1.0 {'revenue_eur': 'correct'}
+[score exa-medium-rep2]  n23 1.0 {'name': 'correct'}
+[score exa-medium-rep2]  n16 1.0 {'capex_range_usd': 'correct'}
+[score exa-medium-rep2]  n26 0.5 {'revenue_usd': 'partial'}
+[score exa-medium-rep2]  l01 0.8 4
+[score exa-medium-rep2]  l03 0.6667 2
+[score exa-medium-rep2]  l05 1.0 5
+[score exa-medium-rep2]  n21 0.1667 {'amount_usd': 'incorrect', 'date': 'incorrect', 'lead_investor': 'partial'}
+[score exa-medium-rep2]  n28 1.0 {'rows.0.ceo': 'correct', 'rows.0.hq_city': 'correct', 'rows.1.ceo': 'correct', 'rows.1.hq_city': 'correct', 'rows.2.ceo': 'correct', 'rows.2.hq_city': 'correct', 'rows.3.ceo': 'correct', 'rows.3.hq_city': 'correct', 'rows.4.ceo': 'correct', 'rows.4.hq_city': 'correct'}
+/Users/rushil.singh/linkup-agent/results/bench/exa-medium-rep2/scores_claude.jsonl
