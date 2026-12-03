@@ -126,3 +126,27 @@ def test_support_unfetchable_excluded(monkeypatch):
     s = score_task(t, {"data": {"ceo": "Dario Amodei"}, "answer": "x",
                        "citations": [{"field": "ceo", "url": "https://a"}]})
     assert s["support"]["ceo"]["n_fetched"] == 0 and s["support"]["ceo"]["supported"] is None
+
+
+def test_blind_text_strips_agent_tells():
+    s = "Revenue was $5B [S3] per the filing (E1, E2) [P4]; see [10-K](https://sec.gov/x) and https://a.b/c."
+    out = score.blind_text(s)
+    assert "[S3]" not in out and "E1" not in out and "[P4]" not in out and "http" not in out and "10-K" in out
+
+
+def test_candidate_view_identical_shape_for_both_agents():
+    lk = score.candidate_view({"data": {"a": 1}, "answer": "x [E1]", "unanswerable": True, "agent": "linkup"})
+    ex = score.candidate_view({"data": {"a": 1}, "answer": "x", "unanswerable": None, "agent": "exa"})
+    assert lk == ex == {"structured": {"a": 1}, "prose": "x"}
+
+
+def test_gemini_schema_drops_additional_properties():
+    from linkup_agent.judge import _to_gemini_schema
+    g = _to_gemini_schema(score.CORRECTNESS_SCHEMA)
+    assert "additionalProperties" not in g and g["type"] == "OBJECT"
+
+
+def test_page_excerpt_fraction_rates():
+    text = "nav " * 3000 + "decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent." + " x" * 100
+    ex, found = page_excerpt(text, "3.75% to 4.00%")
+    assert found and "3-3/4 to 4 percent" in ex

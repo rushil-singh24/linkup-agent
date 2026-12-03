@@ -27,8 +27,8 @@ from linkup_agent.cache import REPO_ROOT
 from linkup_agent.score import parse_num, score_task
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--provider", default="gemini")
-ap.add_argument("--cross", default="claude")
+ap.add_argument("--provider", default="claude")
+ap.add_argument("--cross", default="gemini")
 ap.add_argument("--cross-n", type=int, default=40)
 ap.add_argument("--concurrency", type=int, default=4)
 a = ap.parse_args()

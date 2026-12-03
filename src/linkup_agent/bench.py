@@ -127,7 +127,7 @@ def run_closedbook(task: dict, arm: Arm) -> tuple[dict, dict]:
 
     def call():
         m = client.messages.create(**kwargs)
-        cost = usage_cost(CLOSEDBOOK_MODEL, m.usage)
+        _, cost = usage_cost(CLOSEDBOOK_MODEL, m.usage)
         record_anthropic(cost)
         return {"text": "".join(b.text for b in m.content if b.type == "text"), "model": m.model,
                 "usage": m.usage.model_dump(), "cost_usd": cost}
@@ -220,7 +220,7 @@ def load_results(name: str) -> list[dict]:
     return list(latest.values())
 
 
-def score_arm(name: str, provider: str = "gemini", ids: list[str] | None = None, concurrency: int = 4,
+def score_arm(name: str, provider: str = "claude", ids: list[str] | None = None, concurrency: int = 4,
               support: bool = True, log=print) -> Path:
     from .score import score_task
     tasks = {t["id"]: t for t in load_bench_tasks()}

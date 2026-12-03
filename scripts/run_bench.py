@@ -15,7 +15,7 @@ ap.add_argument("cmd", choices=["run", "score", "list"])
 ap.add_argument("--arm", action="append", default=[])
 ap.add_argument("--ids")
 ap.add_argument("--concurrency", type=int, default=4)
-ap.add_argument("--provider", default="gemini")
+ap.add_argument("--provider", default="claude")
 ap.add_argument("--no-support", action="store_true")
 a = ap.parse_args()
 ids = a.ids.split(",") if a.ids else None

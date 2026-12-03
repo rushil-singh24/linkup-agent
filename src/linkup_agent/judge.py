@@ -1,5 +1,7 @@
-"""LLM judges for scoring. Gemini is the primary judge (different model family from the agent under
-test, so no self-preference); Claude re-judges a sample as a cross-check.
+"""LLM judges for scoring. Claude Sonnet is the primary judge. It is the same model family as the agent
+under test, so (1) it is blind: it never sees which agent answered, and the candidate view is scrubbed of
+agent tells; (2) Gemini (a different family) re-judges a sample, paced to stay inside free-tier limits,
+and the agreement rate between the two judges is reported.
 
 Both return parsed JSON matching a schema and are cached like every other call, so re-scoring is free
 and deterministic. Judge spend is tracked in results/judge_spend.jsonl.
@@ -26,11 +28,23 @@ from .pricing import usage_cost
 load_dotenv(REPO_ROOT / ".env")
 
 GEMINI_MODEL = os.environ.get("JUDGE_GEMINI_MODEL", "gemini-3.5-flash")
-CLAUDE_MODEL = os.environ.get("JUDGE_CLAUDE_MODEL", "claude-opus-5-5")
+CLAUDE_MODEL = os.environ.get("JUDGE_CLAUDE_MODEL", "claude-sonnet-5-5")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 SPEND_LOG = REPO_ROOT / "results" / "judge_spend.jsonl"
 _lock = threading.Lock()
-_gemini_sem = threading.Semaphore(int(os.environ.get("JUDGE_GEMINI_CONCURRENCY", "4")))
+_gemini_sem = threading.Semaphore(int(os.environ.get("JUDGE_GEMINI_CONCURRENCY", "1")))
+# free tier: space requests out (seconds between request starts, across threads)
+GEMINI_MIN_INTERVAL_S = float(os.environ.get("JUDGE_GEMINI_MIN_INTERVAL_S", "8"))
+_pace = {"next": 0.0}
+
+
+def _gemini_pace() -> None:
+    with _lock:
+        now = time.monotonic()
+        wait = max(0.0, _pace["next"] - now)
+        _pace["next"] = max(now, _pace["next"]) + GEMINI_MIN_INTERVAL_S
+    if wait:
+        time.sleep(wait)
 
 
 class JudgeError(RuntimeError):
@@ -82,6 +96,7 @@ def gemini_json(system: str, prompt: str, schema: dict, model: str | None = None
         last = None
         for attempt in range(max_attempts):
             with _gemini_sem:
+                _gemini_pace()
                 try:
                     r = httpx.post(GEMINI_URL.format(model=model), headers={"x-goog-api-key": key},
                                    json=body, timeout=float(os.environ.get("JUDGE_TIMEOUT_S", "90")))
@@ -104,7 +119,8 @@ def gemini_json(system: str, prompt: str, schema: dict, model: str | None = None
                 if r.status_code not in (429, 500, 502, 503, 504):
                     break
             print(f"[judge] gemini retry {attempt + 1}/{max_attempts}: {(last or '')[:160]}", file=sys.stderr)
-            time.sleep(min(60, 2 ** attempt) + random.random())
+            backoff = 65 if (last or "").startswith("429") else min(60, 2 ** attempt)  # per-minute quota resets
+            time.sleep(backoff + random.random())
         raise JudgeError(f"gemini {model} failed: {last}")
 
     value, meta = cache.cached_call("judge_gemini", {"model": model, "body": body}, call)
@@ -128,7 +144,7 @@ def claude_json(system: str, prompt: str, schema: dict, model: str | None = None
     def call():
         m = _claude.messages.create(**kwargs)
         text = "".join(b.text for b in m.content if b.type == "text")
-        cost = usage_cost(model, m.usage)
+        _, cost = usage_cost(model, m.usage)
         record_anthropic(cost)
         _log("anthropic", model, m.usage.model_dump(), cost)
         return {"parsed": json.loads(text), "model_version": m.model}

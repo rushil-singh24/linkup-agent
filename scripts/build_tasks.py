@@ -18,6 +18,13 @@ MANUAL_KEYS = {  # verified by hand on the official site (lamborghini.com footer
             "sources": [{"url": "https://www.lamborghini.com/en-en", "quote": "VAT no. IT 00591801204", "primary": True}],
             "as_of": "2026-12-02", "confidence": "high", "research_notes": "Replaced Satispay task (entity renamed/unverifiable)."}}
 
+# Accept-list fixes found by judge validation (2026-12-02): these entries were spelling variants of ONE
+# founder, which reads as if a single name were a full answer. Replace with full-list variants.
+ACCEPT_FIXES = {
+    ("n09", "founders"): ["Óscar Pierre and Sacha Michaud", "Oscar Pierre, Sacha Michaud"],
+    ("n22", "founders"): ["Clement Delangue, Julien Chaumond, Thomas Wolf"],
+}
+
 out = []
 for t in load_tasks():
     out.append({"id": t["id"], "set": "sample", "category": t["category"], "target": "open", "task": t["task"],
@@ -46,6 +53,9 @@ for row in out:
         row["key"] = {kk: k.get(kk) for kk in ("key_type", "answer_key", "rows", "sources", "as_of", "confidence", "research_notes") if k.get(kk) is not None}
     else:
         raise SystemExit(f"missing key for {row['id']}")
+    for (tid, fld), acc in ACCEPT_FIXES.items():
+        if row["id"] == tid:
+            row["key"]["answer_key"][fld]["accept"] = acc
 with open("benchmarks/tasks.jsonl", "w") as f:
     for row in out:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
